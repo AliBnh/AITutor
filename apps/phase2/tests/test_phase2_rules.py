@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from content import Exercise, QUADRATIC_GUIDANCE, math_outcome
 from graph import advanced_unlocked, prerequisite_graph
 from rag import OUTSIDE, Retrieval, normalize, search
+from compile_curated import BASE, compile_chapter
 
 
 def test_prerequisites_allow_component_entry_and_require_external_mastery():
@@ -15,6 +16,16 @@ def test_prerequisites_allow_component_entry_and_require_external_mastery():
     assert not advanced_unlocked(graph, {"d": .59})
     assert advanced_unlocked(graph, {"d": .6})
     assert not advanced_unlocked(graph, {"a": 1, "b": 1, "c": 1})
+
+
+def test_curated_digest_ignores_checkout_line_endings_but_detects_text_changes(tmp_path):
+    source = BASE / "ch07-polynomes.md"
+    data = source.read_bytes().replace(b"\r\n", b"\n")
+    target = tmp_path / source.name
+    target.write_bytes(data.replace(b"\n", b"\r\n"))
+    assert compile_chapter(source)["source_sha256"] == compile_chapter(target)["source_sha256"]
+    target.write_bytes(data.replace(b"## Cours\n", b"## Cours\n\n", 1))
+    assert compile_chapter(source)["source_sha256"] != compile_chapter(target)["source_sha256"]
 
 
 def test_graph_does_not_recurse_over_long_paths():
