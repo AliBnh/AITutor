@@ -77,6 +77,15 @@ function Layout() {
     </>
   );
 }
+const CurriculumPage = lazy(() =>
+  import("./curriculum").then((module) => ({ default: module.CurriculumPage })),
+);
+const SkillPage = lazy(() =>
+  import("./curriculum").then((module) => ({ default: module.SkillPage })),
+);
+const ExercisePage = lazy(() =>
+  import("./curriculum").then((module) => ({ default: module.ExercisePage })),
+);
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing root element");
 createRoot(root).render(
@@ -106,6 +115,30 @@ createRoot(root).render(
             element={
               <Guard privatePage>
                 <AccountPage />
+              </Guard>
+            }
+          />
+          <Route
+            path="programme"
+            element={
+              <Guard privatePage>
+                <CurriculumPage />
+              </Guard>
+            }
+          />
+          <Route
+            path="programme/competences/:id"
+            element={
+              <Guard privatePage>
+                <SkillPage />
+              </Guard>
+            }
+          />
+          <Route
+            path="programme/exercices/:id"
+            element={
+              <Guard privatePage>
+                <ExercisePage />
               </Guard>
             }
           />

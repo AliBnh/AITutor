@@ -106,3 +106,49 @@ a {
 .panel > button {
   margin-top: 1rem;
 }
+.catalogue {
+  width: min(100%, 68rem);
+}
+.chapter {
+  margin-block: 0.65rem;
+  padding: 0.85rem 1rem;
+  background: #fffdfa;
+  border: 1px solid #d9ded2;
+  border-radius: 0.5rem;
+}
+.catalogue summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.catalogue ul,
+.catalogue ol {
+  list-style: revert;
+  padding-inline-start: 1.5rem;
+}
+.catalogue li,
+.math-content p {
+  margin-block: 0.6rem;
+}
+.catalogue-controls,
+.scope-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block: 1rem;
+}
+.scope-option input {
+  width: auto;
+}
+.catalogue h2 {
+  font-size: 1.3rem;
+  margin-block: 1rem 0.5rem;
+}
+.graph {
+  height: 20rem;
+  border: 1px solid #82948c;
+  margin-block: 1rem;
+}
+.math-content {
+  overflow-x: auto;
+}

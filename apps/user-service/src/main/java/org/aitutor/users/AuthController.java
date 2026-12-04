@@ -99,9 +99,14 @@ class AuthController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void check(@RequestHeader(value="X-AITutor-Internal", defaultValue="") String key,
                @RequestHeader(value="Authorization", required=false) String authorization) {
+        identity(key, authorization);
+    }
+    @GetMapping("/internal/identity")
+    Accounts.PublicUser identity(@RequestHeader(value="X-AITutor-Internal", defaultValue="") String key,
+                                 @RequestHeader(value="Authorization", required=false) String authorization) {
         if (!MessageDigest.isEqual(internalKey, key.getBytes(StandardCharsets.UTF_8)))
             throw Accounts.error(HttpStatus.UNAUTHORIZED, "invalid_service");
-        accounts.authorize(tokens.verify(authorization));
+        return accounts.authorize(tokens.verify(authorization)).view();
     }
     private ResponseEntity<Session> session(HttpStatus status, Accounts.Account account, String rotated) {
         if (rotated == null) rotated = refresh.create(account.id(), account.version());

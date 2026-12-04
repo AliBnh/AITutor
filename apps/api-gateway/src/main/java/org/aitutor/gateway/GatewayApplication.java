@@ -20,11 +20,18 @@ import reactor.netty.http.client.HttpClient;
 public class GatewayApplication {
     public static void main(String[] args) { SpringApplication.run(GatewayApplication.class, args); }
     @Bean Tokens tokens(@Value("${AITUTOR_JWT_KEY}") String key) { return new Tokens(key); }
-    @Bean RouteLocator routes(RouteLocatorBuilder builder, @Value("${AITUTOR_USER_URL}") String user) {
+    @Bean RouteLocator routes(RouteLocatorBuilder builder, @Value("${AITUTOR_USER_URL}") String user,
+                              @Value("${AITUTOR_CURRICULUM_URL:http://127.0.0.1:8082}") String curriculum,
+                              @Value("${AITUTOR_CONTENT_URL:http://127.0.0.1:8083}") String content) {
         return builder.routes().route("accounts", route -> route
             .path("/api/v1/auth/**", "/api/v1/users/**", "/api/v1/admin/users", "/api/v1/admin/users/**")
             .filters(f -> f.circuitBreaker(c -> c.setName("accounts").setFallbackUri("forward:/gateway-fallback")))
-            .uri(user)).build();
+            .uri(user))
+            .route("curriculum", route -> route.path("/api/v1/curriculum/**",
+                "/api/v1/admin/chapters", "/api/v1/admin/skills/**").uri(curriculum))
+            .route("content", route -> route.path("/api/v1/content/**", "/api/v1/admin/exercises",
+                "/api/v1/admin/exercises/**").uri(content))
+            .build();
     }
     @Bean WebClient accountsClient(@Value("${AITUTOR_USER_URL}") String user) {
         return WebClient.builder().baseUrl(user).clientConnector(new ReactorClientHttpConnector(
@@ -33,7 +40,7 @@ public class GatewayApplication {
     @Bean CorsWebFilter cors(@Value("${AITUTOR_WEB_ORIGIN}") String origin) {
         var config = new CorsConfiguration();
         config.setAllowedOrigins(List.of(origin));
-        config.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS"));
+        config.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));
         config.setAllowedHeaders(List.of("Content-Type","Authorization"));
         config.setExposedHeaders(List.of("X-Request-ID","Retry-After"));
         config.setAllowCredentials(true);

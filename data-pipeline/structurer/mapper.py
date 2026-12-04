@@ -35,7 +35,6 @@ from schema import DifficultyLevel
 
 SCHEMA_VERSION = "norm-0.3"
 STAGING = PIPELINE / "staging" / "normalized" / SCHEMA_VERSION
-STAGING.mkdir(parents=True, exist_ok=True)
 
 CHAPTERS = {
     1: ("Les ensembles de nombres ℕ, ℤ, ℚ, 𝔻 et ℝ", "CH1_NUMBER_SETS", 1),
@@ -83,6 +82,7 @@ def atomic_write_text(path: Path, content: str):
 
 
 def write_jsonl(name: str, records: list):
+    STAGING.mkdir(parents=True, exist_ok=True)
     path = STAGING / name
     atomic_write_text(path, "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records))
     return len(records)
