@@ -1,0 +1,14 @@
+beautifulsoup4==4.15.0
+lxml==6.1.0
+PyMuPDF==1.27.2.2
+pdfplumber==0.11.9
+requests==2.32.5
+sympy==1.14.0
+antlr4-python3-runtime==4.11.1
+pydantic==2.9.2
+SQLAlchemy==2.0.35
+psycopg2-binary==2.9.13
+qdrant-client==1.19.1
+fastembed==0.9.1
+minio==7.2.20
+pytest==9.0.3

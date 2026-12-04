@@ -1,0 +1,74 @@
+@startuml
+!theme plain
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 18
+skinparam BoxPadding 12
+skinparam sequence {
+ ArrowColor #34465E
+ LifeLineBorderColor #8795A9
+ LifeLineBackgroundColor #F3F6FB
+ ParticipantBackgroundColor #EDF3FB
+ ParticipantBorderColor #54739A
+ ParticipantFontColor #1E334E
+ ActorBorderColor #54739A
+ ActorFontColor #1E334E
+ GroupBorderColor #8292A8
+ GroupHeaderFontColor #263D59
+ GroupBackgroundColor #F8FAFD
+ NoteBackgroundColor #FFF8E5
+ NoteBorderColor #C8AF70
+ ReferenceBackgroundColor #F0EBF8
+ ReferenceBorderColor #A28AB8
+}
+hide footbox
+autonumber
+title SD01 - Login and protected access
+caption FN-01 | Security NFR | BR-04
+actor "Student / Admin" as A
+boundary "Web app" as UI
+participant "API Gateway" as GW
+participant "user-service" as U
+database "User DB" as DB
+database "Redis\nauth state" as R
+A -> UI : Enter credentials
+UI -> GW : POST /auth/login (TLS)
+activate GW
+note over GW : Login is a public, rate-limited route.\nJWT is required on protected routes.
+GW -> U : Authenticate credentials
+activate U
+U -> DB : Read account and password hash
+DB --> U : Account or absent
+U -> U : Verify bcrypt hash
+alt [credentials invalid]
+ U --> GW : 401 - generic login failure
+else [credentials valid]
+ U -> R : Persist refresh-token state (7 days)
+ R --> U : Stored
+ U --> GW : Access JWT (15 min) + refresh cookie\nHttpOnly; role from stored account
+end
+deactivate U
+GW --> UI : Login result
+deactivate GW
+opt [login succeeded: request a protected resource]
+ UI -> GW : Request + access JWT
+ activate GW
+ GW -> GW : Validate signature / expiry; apply rate limit
+ alt [token invalid or expired]
+  GW --> UI : 401 (refresh or login required)
+ else [token valid]
+  GW -> U : Authorized account request
+  activate U
+  U -> U : Enforce role and resource ownership
+  U --> GW : Authorized data or 403
+  deactivate U
+  GW --> UI : Response
+ end
+ deactivate GW
+end
+note over UI,R : Refresh validates server-side token state and rotates the pair.\nLogout invalidates refresh state; credentials never go to Groq.
+@enduml

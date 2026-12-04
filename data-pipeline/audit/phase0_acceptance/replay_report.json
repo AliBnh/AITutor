@@ -1,0 +1,14 @@
+{
+  "replay": "PASS",
+  "chapter_filter": null,
+  "exercises": 1127,
+  "summaries": 35,
+  "quarantined": 300,
+  "artifact_hashes": {
+    "chapters.jsonl": "3e231e6506b658f143d272070a82b547d8912e3e736bba09978c3356f4107820",
+    "exercises.jsonl": "e2c080766748f68fd815ab19022e758f44159fcf4705d5cc1b987bd46d42bc55",
+    "quarantine.jsonl": "831e9ed648357a0d38a2b9592c2659f194ff29a97cb749274a231b0a9893cc93",
+    "skills.jsonl": "24717daca4c2151cd58ae6e2206f0b0a41e251b342b498818edad44a3fc5a6e6",
+    "summaries.jsonl": "0f014991ae1445061d11c030d8a9cd0bb67040a24c98ee1e095c8c1d17838987"
+  }
+}

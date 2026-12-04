@@ -1,0 +1,82 @@
+@startuml
+!theme plain
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 18
+skinparam BoxPadding 12
+skinparam sequence {
+ ArrowColor #34465E
+ LifeLineBorderColor #8795A9
+ LifeLineBackgroundColor #F3F6FB
+ ParticipantBackgroundColor #EDF3FB
+ ParticipantBorderColor #54739A
+ ParticipantFontColor #1E334E
+ ActorBorderColor #54739A
+ ActorFontColor #1E334E
+ GroupBorderColor #8292A8
+ GroupHeaderFontColor #263D59
+ GroupBackgroundColor #F8FAFD
+ NoteBackgroundColor #FFF8E5
+ NoteBorderColor #C8AF70
+ ReferenceBackgroundColor #F0EBF8
+ ReferenceBorderColor #A28AB8
+}
+hide footbox
+autonumber
+title SD09 - Generate, validate and publish an exercise
+caption FN-08 + adaptive practice | UC14 / UC15 | BR-01 / BR-02 / BR-04
+participant "progress-service" as R
+participant "generator-service" as G
+participant "rag-service" as Q
+participant "Groq API" as L
+participant "content-service" as C
+participant "Content\noutbox relay" as O
+queue Kafka as K
+database Qdrant as V
+R -> G : Request targeted candidate (skills, difficulty)\nNo learner identity
+activate G
+G -> Q : Retrieve curriculum-grounded context
+Q -> V : Search with track / inProgram / current publication filters
+V --> Q : Eligible context
+Q --> G : Context
+G -> L : Generate statement, solution, hints and rubric\nSanitized TC BIOF context
+L --> G : Candidate or failure
+G -> G : Parse schema; run applicable SymPy checks
+G --> R : Candidate + validation findings, or generation failure
+deactivate G
+opt [candidate available]
+ R -> C : Submit candidate for publication checks
+ activate C
+ note over C : The same checks apply to imports,\nadmin edits and generated candidates.
+ C -> C : Check all linked skills and scope; complete content;\nsolution verification; sum of rubric points = total
+ alt [failed or inconclusive]
+  C -> C : Persist unpublished candidate and reasons
+  C --> R : Not published; excluded from all student access
+ else [all checks passed]
+  C -> C : Atomic local transaction: publish version\nand append exercise.updated to outbox
+  C --> R : Published exercise/version
+  O -> O : Read committed content outbox entries
+  O ->> K : exercise.updated (exerciseId, version, publication state)
+  K -->> O : Broker acknowledgement
+  O -> O : Mark delivered; retry safely after a crash
+  K ->> Q : exercise.updated
+  activate Q
+  Q -> C : Read authoritative current publication version
+  C --> Q : Current published content, or withdrawn
+  alt [current version is published]
+   Q -> V : Idempotent upsert with skill_codes[] + scope metadata
+  else [withdrawn / no longer eligible]
+   Q -> V : Remove or disable exercise vectors
+  end
+  V --> Q : Applied
+  Q ->> K : Commit offset after index update
+  deactivate Q
+ end
+ deactivate C
+end
+note over C,V : Reordered events cannot restore an obsolete version.\nRetrieval rechecks current eligibility; index lag never grants access.\nAutomatic publication checks remain mandatory.
+@enduml

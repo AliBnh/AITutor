@@ -1,0 +1,88 @@
+@startuml
+!theme plain
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 18
+skinparam BoxPadding 12
+skinparam sequence {
+ ArrowColor #34465E
+ LifeLineBorderColor #8795A9
+ LifeLineBackgroundColor #F3F6FB
+ ParticipantBackgroundColor #EDF3FB
+ ParticipantBorderColor #54739A
+ ParticipantFontColor #1E334E
+ ActorBorderColor #54739A
+ ActorFontColor #1E334E
+ GroupBorderColor #8292A8
+ GroupHeaderFontColor #263D59
+ GroupBackgroundColor #F8FAFD
+ NoteBackgroundColor #FFF8E5
+ NoteBorderColor #C8AF70
+ ReferenceBackgroundColor #F0EBF8
+ ReferenceBorderColor #A28AB8
+}
+hide footbox
+autonumber
+title SD06 - AI grading, symbolic checks and finalization
+caption FN-05 / FN-06 | UC08-UC10 | BR-01 / BR-02 / BR-04
+queue Kafka as K
+participant "grading-service\nLangGraph" as G
+participant "content-service" as C
+participant "SymPy\n<<in-process library>>" as Y
+participant "Groq API" as L
+database "Grading DB" as DB
+participant "Grading\noutbox relay" as O
+K ->> G : submission.created (submissionId, revision, rubricVersion)
+activate G
+G -> DB : Claim revision idempotently; verify current revision
+DB --> G : Processing claim or duplicate / stale
+break [duplicate completed revision or stale revision]
+ G ->> K : Commit consumer offset; no new effects
+end
+G -> C : Read pinned rubric and exercise domain
+C --> G : RubricStep criteria + worked solution + domain
+G -> G : Parse working; map criteria to 0..* learner lines
+loop [for each rubric criterion]
+ opt [symbolic check applicable]
+  G -> Y : Check equivalence within allowed domain
+  activate Y
+  Y --> G : EQUIVALENT / NOT_EQUIVALENT / INCONCLUSIVE
+  deactivate Y
+ end
+ G -> G : Record NOT_APPLICABLE when appropriate\nAllocate justified criterion points from working
+end
+G -> G : Sanitize context; withhold unsafe external payloads
+opt [safe payload and pedagogical explanation required]
+ G -> L : Explain errors / uncertainty in French\nTC BIOF context; authoritative symbolic verdicts
+ L --> G : Explanation or temporary failure
+end
+break [required dependency temporarily unavailable]
+ G -> DB : Retain PROCESSING and retry information
+ DB --> G : Durable retry state
+ note over G,K : Retry with backoff; do not lose the event.\nCommit offset only after durable successful handling.
+end
+G -> G : Check every score against rubric and supporting lines
+critical Serialize against revision changes and finalization
+ alt [required check unresolved or score unsupported]
+  G -> DB : Persist FLAGGED + provisional feedback + reasons\nOnly if this revision is still current
+  DB --> G : Committed or stale revision rejected
+ else [all required checks resolved and scores justified]
+  G -> DB : Atomic: persist GRADED + feedback\nInsert grading.completed into outbox\nOnly for current, not-yet-finalized submission
+  DB --> G : Committed or stale / duplicate rejected
+ end
+end
+G ->> K : Commit consumed offset after durable outcome
+deactivate G
+opt [a final result was committed]
+ O -> DB : Read unsent grading.completed
+ DB --> O : Final result and version identifiers
+ O ->> K : grading.completed (final grades only)
+ K -->> O : Broker acknowledgement
+ O -> DB : Mark outbox entry delivered
+end
+note over G,DB : A proven error may receive a final zero. Confidence alone cannot finalize.\nThe LLM cannot override a symbolic verdict. FLAGGED emits no completion event.
+@enduml

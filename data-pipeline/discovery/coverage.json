@@ -1,0 +1,299 @@
+{
+  "unique_resources": 706,
+  "resource_types": {
+    "pdf_document": 345,
+    "document": 20,
+    "premium_video": 101,
+    "html_mathml_document": 1,
+    "youtube_video": 239
+  },
+  "landing_checked": 14,
+  "pdf_samples": 0,
+  "source_sections": 20,
+  "chapters": [
+    {
+      "chapter_id": 1,
+      "resources": 39,
+      "types": {
+        "document": 1,
+        "premium_video": 7,
+        "pdf_document": 17,
+        "youtube_video": 14
+      },
+      "content_categories": {
+        "unclassified": 12,
+        "course": 13,
+        "summary": 3,
+        "mixed_course_exercises": 2,
+        "exercise_series": 1,
+        "series_correction": 1,
+        "corrected_exercises": 1,
+        "uncorrected_exercises": 6
+      }
+    },
+    {
+      "chapter_id": 2,
+      "resources": 51,
+      "types": {
+        "document": 1,
+        "premium_video": 7,
+        "pdf_document": 30,
+        "youtube_video": 13
+      },
+      "content_categories": {
+        "unclassified": 13,
+        "course": 13,
+        "summary": 2,
+        "mixed_course_exercises": 1,
+        "method_sheet": 1,
+        "exercise_series": 2,
+        "series_correction": 2,
+        "corrected_exercises": 5,
+        "uncorrected_exercises": 12
+      }
+    },
+    {
+      "chapter_id": 3,
+      "resources": 69,
+      "types": {
+        "document": 1,
+        "premium_video": 5,
+        "pdf_document": 22,
+        "youtube_video": 41
+      },
+      "content_categories": {
+        "unclassified": 18,
+        "course": 32,
+        "summary": 4,
+        "mixed_course_exercises": 1,
+        "exercise_series": 2,
+        "series_correction": 2,
+        "corrected_exercises": 1,
+        "uncorrected_exercises": 9
+      }
+    },
+    {
+      "chapter_id": 4,
+      "resources": 25,
+      "types": {
+        "document": 1,
+        "premium_video": 5,
+        "pdf_document": 13,
+        "youtube_video": 6
+      },
+      "content_categories": {
+        "unclassified": 6,
+        "course": 10,
+        "summary": 1,
+        "mixed_course_exercises": 1,
+        "corrected_exercises": 1,
+        "uncorrected_exercises": 6
+      }
+    },
+    {
+      "chapter_id": 5,
+      "resources": 41,
+      "types": {
+        "document": 1,
+        "premium_video": 5,
+        "pdf_document": 22,
+        "youtube_video": 13
+      },
+      "content_categories": {
+        "unclassified": 7,
+        "course": 16,
+        "summary": 1,
+        "mixed_course_exercises": 1,
+        "exercise_series": 2,
+        "series_correction": 2,
+        "corrected_exercises": 1,
+        "uncorrected_exercises": 11
+      }
+    },
+    {
+      "chapter_id": 6,
+      "resources": 46,
+      "types": {
+        "document": 1,
+        "premium_video": 5,
+        "pdf_document": 16,
+        "youtube_video": 24
+      },
+      "content_categories": {
+        "unclassified": 13,
+        "course": 20,
+        "summary": 2,
+        "mixed_course_exercises": 1,
+        "corrected_exercises": 2,
+        "uncorrected_exercises": 8
+      }
+    },
+    {
+      "chapter_id": 7,
+      "resources": 28,
+      "types": {
+        "html_mathml_document": 1,
+        "premium_video": 5,
+        "pdf_document": 13,
+        "youtube_video": 9
+      },
+      "content_categories": {
+        "mixed_course_exercises": 2,
+        "course": 13,
+        "unclassified": 4,
+        "summary": 3,
+        "corrected_exercises": 1,
+        "uncorrected_exercises": 5
+      }
+    },
+    {
+      "chapter_id": 8,
+      "resources": 81,
+      "types": {
+        "document": 1,
+        "premium_video": 5,
+        "pdf_document": 27,
+        "youtube_video": 48
+      },
+      "content_categories": {
+        "unclassified": 18,
+        "course": 39,
+        "summary": 4,
+        "mixed_course_exercises": 3,
+        "corrected_exercises": 5,
+        "uncorrected_exercises": 12
+      }
+    },
+    {
+      "chapter_id": 9,
+      "resources": 21,
+      "types": {
+        "document": 1,
+        "premium_video": 5,
+        "pdf_document": 15
+      },
+      "content_categories": {
+        "unclassified": 5,
+        "course": 3,
+        "summary": 2,
+        "mixed_course_exercises": 1,
+        "exercise_series": 1,
+        "series_correction": 1,
+        "corrected_exercises": 3,
+        "uncorrected_exercises": 5
+      }
+    },
+    {
+      "chapter_id": 10,
+      "resources": 31,
+      "types": {
+        "document": 1,
+        "premium_video": 5,
+        "pdf_document": 25
+      },
+      "content_categories": {
+        "unclassified": 5,
+        "course": 3,
+        "summary": 2,
+        "mixed_course_exercises": 1,
+        "exercise_series": 6,
+        "series_correction": 6,
+        "corrected_exercises": 3,
+        "uncorrected_exercises": 5
+      }
+    },
+    {
+      "chapter_id": 11,
+      "resources": 65,
+      "types": {
+        "document": 1,
+        "premium_video": 5,
+        "pdf_document": 27,
+        "youtube_video": 32
+      },
+      "content_categories": {
+        "unclassified": 17,
+        "course": 25,
+        "summary": 2,
+        "mixed_course_exercises": 1,
+        "exercise_series": 5,
+        "series_correction": 5,
+        "corrected_exercises": 1,
+        "uncorrected_exercises": 9
+      }
+    },
+    {
+      "chapter_id": 12,
+      "resources": 33,
+      "types": {
+        "document": 1,
+        "premium_video": 5,
+        "pdf_document": 14,
+        "youtube_video": 13
+      },
+      "content_categories": {
+        "unclassified": 9,
+        "course": 13,
+        "summary": 2,
+        "mixed_course_exercises": 1,
+        "corrected_exercises": 2,
+        "uncorrected_exercises": 6
+      }
+    },
+    {
+      "chapter_id": 13,
+      "resources": 39,
+      "types": {
+        "document": 1,
+        "premium_video": 5,
+        "pdf_document": 21,
+        "youtube_video": 12
+      },
+      "content_categories": {
+        "unclassified": 11,
+        "course": 10,
+        "summary": 3,
+        "mixed_course_exercises": 1,
+        "exercise_series": 2,
+        "series_correction": 2,
+        "corrected_exercises": 1,
+        "uncorrected_exercises": 9
+      }
+    },
+    {
+      "chapter_id": 14,
+      "resources": 14,
+      "types": {
+        "document": 1,
+        "premium_video": 5,
+        "pdf_document": 8
+      },
+      "content_categories": {
+        "unclassified": 5,
+        "course": 4,
+        "summary": 2,
+        "corrected_exercises": 1,
+        "uncorrected_exercises": 2
+      }
+    },
+    {
+      "chapter_id": 15,
+      "resources": 30,
+      "types": {
+        "document": 1,
+        "premium_video": 5,
+        "pdf_document": 10,
+        "youtube_video": 14
+      },
+      "content_categories": {
+        "unclassified": 8,
+        "course": 16,
+        "summary": 1,
+        "exercise_series": 1,
+        "series_correction": 1,
+        "corrected_exercises": 1,
+        "uncorrected_exercises": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+@startuml
+!theme plain
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 18
+skinparam BoxPadding 12
+skinparam sequence {
+ ArrowColor #34465E
+ LifeLineBorderColor #8795A9
+ LifeLineBackgroundColor #F3F6FB
+ ParticipantBackgroundColor #EDF3FB
+ ParticipantBorderColor #54739A
+ ParticipantFontColor #1E334E
+ ActorBorderColor #54739A
+ ActorFontColor #1E334E
+ GroupBorderColor #8292A8
+ GroupHeaderFontColor #263D59
+ GroupBackgroundColor #F8FAFD
+ NoteBackgroundColor #FFF8E5
+ NoteBorderColor #C8AF70
+ ReferenceBackgroundColor #F0EBF8
+ ReferenceBorderColor #A28AB8
+}
+hide footbox
+autonumber
+title SD04 - Explicit surrender and solution reveal
+caption FN-04 | UC16 | BR-03
+actor Student as S
+boundary "Web app" as UI
+participant "progress-service" as P
+participant "content-service" as C
+database "Progress DB" as DB
+note over UI,P : Public calls traverse the API Gateway.\nSurrender is explicit; requesting hint 3 does not invoke this flow.
+S -> UI : Choose surrender and confirm
+UI -> P : Surrender exercise attempt (request identity)
+activate P
+P -> P : Validate ownership and attempt state
+alt [already surrendered: same request]
+ P -> DB : Read existing surrendered attempt
+ DB --> P : Existing attempt
+else [attempt already submitted / finalized]
+ P --> UI : Reject invalid transition
+else [practice attempt can be surrendered]
+ group Local transaction
+  P -> DB : Create Submission(status=SURRENDERED)\nAttach any existing ordered lines (0..*)
+  DB --> P : Commit; retain request identity for retries
+ end
+end
+opt [surrendered attempt exists]
+ P -> C : Read worked solution for attempt's exercise
+ C --> P : Worked solution
+ P --> UI : SURRENDERED + worked solution
+ UI --> S : Show solution; close practice attempt
+end
+deactivate P
+note over P,DB : No submission.created; no grading.completed.\nNo AI grade and no mastery update.\nA failed solution read can be retried without creating another attempt.
+@enduml

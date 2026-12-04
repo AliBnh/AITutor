@@ -1,0 +1,6 @@
+<map id="04_SURRENDER_map" name="04_SURRENDER_map">
+<area shape="rect" id="id1" href="surrendered" title="surrendered" alt="" coords="178,1059,342,1087"/>
+<area shape="rect" id="id2" href="already" title="already" alt="" coords="644,552,958,580"/>
+<area shape="rect" id="id3" href="practice" title="practice" alt="" coords="512,777,833,805"/>
+<area shape="rect" id="id4" href="attempt" title="attempt" alt="" coords="512,691,839,719"/>
+</map>

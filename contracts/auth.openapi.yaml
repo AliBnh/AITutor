@@ -1,0 +1,147 @@
+openapi: 3.1.0
+info: {title: AITutor Phase 1 authentication, version: 1.0.0}
+servers: [{url: /api/v1}]
+paths:
+  /auth/register:
+    post:
+      description: Creates a student only. Returns a short-lived access token and sets the refresh cookie.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Registration'
+      responses:
+        '201': {$ref: '#/components/responses/Session'}
+        '409': {description: Account already exists}
+  /auth/login:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Credentials'}
+      responses:
+        '200': {$ref: '#/components/responses/Session'}
+        '401': {description: Invalid credentials}
+        '403': {description: Suspended account}
+  /auth/refresh:
+    post:
+      security: [{RefreshCookie: []}]
+      responses:
+        '200': {$ref: '#/components/responses/Session'}
+        '401': {description: Invalid or replayed refresh token}
+        '403': {description: Suspended account}
+  /auth/logout:
+    post:
+      security: [{RefreshCookie: []}]
+      responses:
+        '204': {description: Session revoked and cookie cleared}
+  /users/me:
+    get:
+      security: [{Bearer: []}]
+      responses:
+        '200': {description: Public UUID and account profile}
+    delete:
+      security: [{Bearer: []}]
+      responses:
+        '204': {description: Account anonymized and sessions revoked}
+  /admin/users:
+    post:
+      security: [{Bearer: []}]
+      description: Administrator creates an account with explicitly assigned roles.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/RegistrationFields'
+                - $ref: '#/components/schemas/RoleChange'
+              unevaluatedProperties: false
+      responses:
+        '201': {description: Account created}
+  /admin/users/{id}/roles:
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+    put:
+      security: [{Bearer: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RoleChange'}
+      responses:
+        '204': {description: Explicit roles updated}
+  /admin/users/{id}/suspension:
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+    put:
+      security: [{Bearer: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [suspended, reason]
+              properties:
+                suspended: {type: boolean}
+                reason: {type: string, minLength: 1, maxLength: 500}
+      responses:
+        '204': {description: Suspension audited and effective immediately}
+components:
+  securitySchemes:
+    Bearer: {type: http, scheme: bearer, bearerFormat: JWT}
+    RefreshCookie: {type: apiKey, in: cookie, name: aitutor_refresh}
+  schemas:
+    Credentials:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email: {type: string, format: email, maxLength: 255}
+        password: {type: string, minLength: 1, maxLength: 72}
+    Registration:
+      allOf:
+        - $ref: '#/components/schemas/RegistrationFields'
+      unevaluatedProperties: false
+    RegistrationFields:
+      type: object
+      required: [email, password, firstName, lastName]
+      properties:
+        email: {type: string, format: email, maxLength: 255}
+        password: {type: string, minLength: 12, maxLength: 72, description: At most 72 UTF-8 bytes}
+        firstName: {type: string, minLength: 1, maxLength: 100}
+        lastName: {type: string, minLength: 1, maxLength: 100}
+    RoleChange:
+      type: object
+      required: [roles]
+      properties:
+        roles:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items: {enum: [STUDENT, PROFESSOR, ADMIN]}
+    PublicUser:
+      type: object
+      required: [id, firstName, lastName, roles]
+      properties:
+        id: {type: string, format: uuid}
+        firstName: {type: string}
+        lastName: {type: string}
+        roles: {type: array, items: {enum: [STUDENT, PROFESSOR, ADMIN]}}
+  responses:
+    Session:
+      description: Access token and current public user. Refresh token is in an HttpOnly cookie.
+      headers:
+        Set-Cookie: {schema: {type: string}}
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [accessToken, user]
+            properties:
+              accessToken: {type: string}
+              user: {$ref: '#/components/schemas/PublicUser'}

@@ -1,0 +1,7 @@
+{
+  "d575b416ddd268a3b1466d2dd2fdf1fcfd70e2c10adefbc19951d0c28e0aad49": {
+    "reason": "source_math_counterexample",
+    "resources": ["alloschool-element-78423", "alloschool-element-78437"],
+    "evidence": "PDF page 1, exercise 3 question 3: n=7 satisfies n≥4 and 4 divides n−3, but 5 does not divide n²−1=48. Both observed fetch jobs resolve to the same verified bytes."
+  }
+}

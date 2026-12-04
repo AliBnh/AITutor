@@ -1,0 +1,5009 @@
+{
+  "2": {
+    "source_sha256": "a9c9fbb0626c4432b8f06c08efee8eac95b5ba20564639c95520cceb8a493fce",
+    "criteria": {
+      "A02-01": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Calculer le produit 17×24.",
+          "rule": {
+            "operation": "rational",
+            "expected": "408"
+          },
+          "reference": "408"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Soustraire ce produit de 413.",
+          "rule": {
+            "operation": "rational",
+            "expected": "5"
+          },
+          "reference": "5"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner quotient puis reste et vérifier 0≤r<17.",
+          "rule": {
+            "operation": "euclidean_division",
+            "dividend": "413",
+            "divisor": "17"
+          },
+          "reference": [
+            "24",
+            "5"
+          ]
+        }
+      ],
+      "A02-02": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Reconstituer le dividende par 13×8+11."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Calculer le dividende.",
+          "rule": {
+            "operation": "rational",
+            "expected": "115"
+          },
+          "reference": "115"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Conclure à la non-divisibilité car le reste 11 n’est pas nul."
+        }
+      ],
+      "A02-03": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Identifier la partie connue de la somme des chiffres, 11, puis écrire 11+x.",
+          "rule": {
+            "operation": "rational",
+            "expected": "11"
+          },
+          "reference": "11"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Le seul multiple de 9 entre 11 et 20 est 18, donc x=7.",
+          "rule": {
+            "operation": "rational",
+            "expected": "7"
+          },
+          "reference": "7"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Écarter la divisibilité par 2, car le dernier chiffre 5 est impair."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Confirmer la divisibilité par 5, car le dernier chiffre est 5."
+        }
+      ],
+      "A02-04": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Reconnaître que n et n+1 sont de parités opposées."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le facteur pair suffit à rendre le produit divisible par 2."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Vérifier que 0×1=0 est divisible par 2."
+        }
+      ],
+      "A02-05": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Montrer que √97 est inférieur à 10, borne entière suffisante.",
+          "rule": {
+            "operation": "rational",
+            "expected": "10"
+          },
+          "reference": "10"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Lister exactement les nombres premiers à tester.",
+          "rule": {
+            "operation": "rational_set",
+            "expected": [
+              "2",
+              "3",
+              "5",
+              "7"
+            ]
+          },
+          "reference": [
+            "2",
+            "3",
+            "5",
+            "7"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Écarter chacun de ces diviseurs, par exemple par reste ou critère de divisibilité."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Justifier que 97 est premier puisque aucun premier jusque √97 ne divise 97."
+        }
+      ],
+      "A02-06": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Décomposer 540 en produits plus simples jusqu’aux facteurs premiers."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Donner 2²×3³×5 avec les trois exposants exacts."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Vérifier le produit des puissances.",
+          "rule": {
+            "operation": "rational",
+            "expected": "540"
+          },
+          "reference": "540"
+        }
+      ],
+      "A02-07": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Donner les décompositions de 84 et 126 avec les facteurs 2,3,7."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Calculer le PGCD avec les exposants minima.",
+          "rule": {
+            "operation": "gcd",
+            "operands": [
+              "84",
+              "126"
+            ]
+          },
+          "reference": "42"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Diviser les deux termes par 42 et donner la fraction réduite.",
+          "rule": {
+            "operation": "rational",
+            "expected": "2/3"
+          },
+          "reference": "2/3"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Vérifier que 2 et 3 sont premiers entre eux."
+        }
+      ],
+      "A02-08": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le nombre de lots doit être un diviseur commun des deux effectifs."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Décomposer 96 et 72 ou démontrer autrement le PGCD."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Le maximum possible est le PGCD de 96 et 72.",
+          "rule": {
+            "operation": "gcd",
+            "operands": [
+              "96",
+              "72"
+            ]
+          },
+          "reference": "24"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner par lot le nombre de rouges puis de bleus.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "4",
+              "3"
+            ]
+          },
+          "reference": [
+            "4",
+            "3"
+          ]
+        }
+      ],
+      "A02-09": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le délai doit être le premier multiple commun strictement positif."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Décomposer 18 et 24 ou montrer les premiers multiples utiles."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Calculer le PPCM de 18 et 24.",
+          "rule": {
+            "operation": "lcm",
+            "operands": [
+              "18",
+              "24"
+            ]
+          },
+          "reference": "72"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Convertir 9 h + 72 minutes en heure puis minutes.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "10",
+              "12"
+            ]
+          },
+          "reference": [
+            "10",
+            "12"
+          ]
+        }
+      ],
+      "A02-10": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Lister ou caractériser de façon exhaustive les multiples de 5 dans l’intervalle."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Vérifier leur reste modulo 7."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Retenir 45.",
+          "rule": {
+            "operation": "rational",
+            "expected": "45"
+          },
+          "reference": "45"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Retenir 80 et exclure les autres candidats.",
+          "rule": {
+            "operation": "rational",
+            "expected": "80"
+          },
+          "reference": "80"
+        }
+      ],
+      "A02-11": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner le reste de 31 modulo 8.",
+          "rule": {
+            "operation": "rational",
+            "expected": "7"
+          },
+          "reference": "7"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Décrire les entiers possibles comme 8k+7."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Montrer que le plus petit candidat au-dessus de 50 vaut 55.",
+          "rule": {
+            "operation": "rational",
+            "expected": "55"
+          },
+          "reference": "55"
+        }
+      ],
+      "A02-12": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner les bornes du premier et du dernier multiple de 6.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "102",
+              "198"
+            ]
+          },
+          "reference": [
+            "102",
+            "198"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Compter les multiples de 6 dans l’intervalle.",
+          "rule": {
+            "operation": "rational",
+            "expected": "17"
+          },
+          "reference": "17"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Repérer les multiples communs de pas 18 et en compter six.",
+          "rule": {
+            "operation": "rational",
+            "expected": "6"
+          },
+          "reference": "6"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Soustraire pour obtenir 11.",
+          "rule": {
+            "operation": "rational",
+            "expected": "11"
+          },
+          "reference": "11"
+        }
+      ],
+      "A02-13": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Factoriser 10n−n en 9n."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "En déduire la divisibilité pour tout entier naturel n."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Pour n=8, calculer 81 et constater sa divisibilité par 9.",
+          "rule": {
+            "operation": "rational",
+            "expected": "81"
+          },
+          "reference": "81"
+        }
+      ],
+      "A02-14": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Borner le petit côté par √36.",
+          "rule": {
+            "operation": "rational",
+            "expected": "6"
+          },
+          "reference": "6"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Énumérer les cinq paires de facteurs, sans doublon à échange près."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner les périmètres dans l’ordre des petits côtés croissants.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "74",
+              "40",
+              "30",
+              "26",
+              "24"
+            ]
+          },
+          "reference": [
+            "74",
+            "40",
+            "30",
+            "26",
+            "24"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Identifier le carré 6×6 comme minimum et donner son périmètre.",
+          "rule": {
+            "operation": "rational",
+            "expected": "24"
+          },
+          "reference": "24"
+        }
+      ]
+    }
+  },
+  "15": {
+    "source_sha256": "bdabdf25819db26296127267d2aa6ca3cb7fe9c0e2ae2a9a72372d775da40ca0",
+    "criteria": {
+      "S15-01": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Calculer le total.",
+          "rule": {
+            "operation": "rational",
+            "expected": "20"
+          },
+          "reference": "20"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Calculer les trois fréquences dans l’ordre A,B,C.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "1/4",
+              "9/20",
+              "3/10"
+            ]
+          },
+          "reference": [
+            "1/4",
+            "9/20",
+            "3/10"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Vérifier que la somme vaut 1.",
+          "rule": {
+            "operation": "rational",
+            "expected": "1"
+          },
+          "reference": "1"
+        }
+      ],
+      "S15-02": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Convertir 35 % en fraction.",
+          "rule": {
+            "operation": "rational",
+            "expected": "7/20"
+          },
+          "reference": "7/20"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Multiplier par 40.",
+          "rule": {
+            "operation": "rational",
+            "expected": "14"
+          },
+          "reference": "14"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Donner la réponse comme 14 élèves."
+        }
+      ],
+      "S15-03": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Totaliser les effectifs.",
+          "rule": {
+            "operation": "rational",
+            "expected": "20"
+          },
+          "reference": "20"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Calculer 360° divisé par le total.",
+          "rule": {
+            "operation": "rational",
+            "expected": "18"
+          },
+          "reference": "18"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner les quatre angles dans l’ordre.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "36",
+              "72",
+              "108",
+              "144"
+            ]
+          },
+          "reference": [
+            "36",
+            "72",
+            "108",
+            "144"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Contrôler la somme.",
+          "rule": {
+            "operation": "rational",
+            "expected": "360"
+          },
+          "reference": "360"
+        }
+      ],
+      "S15-04": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Totaliser les trois groupes.",
+          "rule": {
+            "operation": "rational",
+            "expected": "10"
+          },
+          "reference": "10"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner les trois produits valeur×effectif dans l’ordre.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "24",
+              "60",
+              "32"
+            ]
+          },
+          "reference": [
+            "24",
+            "60",
+            "32"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Additionner les produits.",
+          "rule": {
+            "operation": "rational",
+            "expected": "116"
+          },
+          "reference": "116"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Diviser par l’effectif total et obtenir 11,6.",
+          "rule": {
+            "operation": "weighted_mean",
+            "values": [
+              "8",
+              "12",
+              "16"
+            ],
+            "weights": [
+              "3",
+              "5",
+              "2"
+            ]
+          },
+          "reference": "58/5"
+        }
+      ],
+      "S15-05": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Classer les sept observations.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "3",
+              "3",
+              "5",
+              "6",
+              "8",
+              "9",
+              "10"
+            ]
+          },
+          "reference": [
+            "3",
+            "3",
+            "5",
+            "6",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Identifier le rang central 4.",
+          "rule": {
+            "operation": "rational",
+            "expected": "4"
+          },
+          "reference": "4"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Lire la 4e valeur.",
+          "rule": {
+            "operation": "rational",
+            "expected": "6"
+          },
+          "reference": "6"
+        }
+      ],
+      "S15-06": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Identifier les deux rangs centraux.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "3",
+              "4"
+            ]
+          },
+          "reference": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Lire leurs valeurs dans l’ordre.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "2",
+              "5"
+            ]
+          },
+          "reference": [
+            "2",
+            "5"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Calculer leur moyenne.",
+          "rule": {
+            "operation": "rational",
+            "expected": "7/2"
+          },
+          "reference": "7/2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Identifier le mode 2.",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        }
+      ],
+      "S15-07": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Calculer la moyenne.",
+          "rule": {
+            "operation": "rational",
+            "expected": "8"
+          },
+          "reference": "8"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Lire la médiane.",
+          "rule": {
+            "operation": "rational",
+            "expected": "4"
+          },
+          "reference": "4"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Comparer les deux mesures et expliquer que la moyenne est au-dessus."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Soustraire le minimum du maximum.",
+          "rule": {
+            "operation": "rational",
+            "expected": "23"
+          },
+          "reference": "23"
+        }
+      ],
+      "S15-08": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Trouver la somme du premier groupe.",
+          "rule": {
+            "operation": "rational",
+            "expected": "168"
+          },
+          "reference": "168"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Trouver la somme du second.",
+          "rule": {
+            "operation": "rational",
+            "expected": "72"
+          },
+          "reference": "72"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Calculer le nombre total d’élèves.",
+          "rule": {
+            "operation": "rational",
+            "expected": "20"
+          },
+          "reference": "20"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Pondérer par la taille des groupes et trouver 12.",
+          "rule": {
+            "operation": "weighted_mean",
+            "values": [
+              "14",
+              "9"
+            ],
+            "weights": [
+              "12",
+              "8"
+            ]
+          },
+          "reference": "12"
+        }
+      ],
+      "S15-09": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Appliquer la convention borne basse incluse, borne haute exclue."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Affecter 9, 10 et 12, 15 et 19, puis 20 aux quatre classes dans l’ordre."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner les quatre effectifs dans l’ordre.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "1",
+              "2",
+              "2",
+              "1"
+            ]
+          },
+          "reference": [
+            "1",
+            "2",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Diviser l’effectif de la troisième classe par 6.",
+          "rule": {
+            "operation": "rational",
+            "expected": "1/3"
+          },
+          "reference": "1/3"
+        }
+      ],
+      "S15-10": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Déduire la somme totale de la moyenne.",
+          "rule": {
+            "operation": "rational",
+            "expected": "60"
+          },
+          "reference": "60"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Additionner les quatre valeurs connues.",
+          "rule": {
+            "operation": "rational",
+            "expected": "44"
+          },
+          "reference": "44"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Soustraire pour trouver l’observation manquante.",
+          "rule": {
+            "operation": "rational",
+            "expected": "16"
+          },
+          "reference": "16"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Trier et lire la valeur médiane de rang 3.",
+          "rule": {
+            "operation": "rational",
+            "expected": "12"
+          },
+          "reference": "12"
+        }
+      ]
+    }
+  },
+  "8": {
+    "source_sha256": "1d5ac0c56cdb01d8379a72a240628b84c3d4b12e83019f023483908110bc4700",
+    "criteria": {
+      "E08-01": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Développer le membre gauche en 4x−8.",
+          "rule": {
+            "operation": "polynomial",
+            "coefficients": [
+              "-8",
+              "4"
+            ]
+          },
+          "reference": [
+            "-8",
+            "4"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Isoler x=7.",
+          "rule": {
+            "operation": "rational",
+            "expected": "7"
+          },
+          "reference": "7"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "En 7, les deux membres valent 20.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "20",
+              "20"
+            ]
+          },
+          "reference": [
+            "20",
+            "20"
+          ]
+        }
+      ],
+      "E08-02": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Isoler le paramètre exceptionnel a=2.",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Pour a≠2, diviser par a−2; l’unique solution est (a+1)/(a−2), vérifiée par substitution."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "À a=2, le membre droit vaut 3, donc 0=3 est impossible.",
+          "rule": {
+            "operation": "rational",
+            "expected": "3"
+          },
+          "reference": "3"
+        }
+      ],
+      "E08-03": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Exclure le zéro du dénominateur, x=2.",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Après factorisation et uniquement hors de 2, le quotient vaut x+2.",
+          "rule": {
+            "operation": "polynomial",
+            "coefficients": [
+              "2",
+              "1"
+            ]
+          },
+          "reference": [
+            "2",
+            "1"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "La solution de x+2=4 est 2.",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "2 est interdite; l’ensemble final est vide.",
+          "rule": {
+            "operation": "rational_set",
+            "expected": []
+          },
+          "reference": []
+        }
+      ],
+      "E08-04": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Appliquer le produit nul et traiter chaque facteur."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Résoudre 2x+1=0.",
+          "rule": {
+            "operation": "rational",
+            "expected": "-1/2"
+          },
+          "reference": "-1/2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Résoudre x−3=0 et réunir exactement les deux racines.",
+          "rule": {
+            "operation": "rational_set",
+            "expected": [
+              "-1/2",
+              "3"
+            ]
+          },
+          "reference": [
+            "-1/2",
+            "3"
+          ]
+        }
+      ],
+      "E08-05": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Isoler −2x à gauche et 6 à droite.",
+          "rule": {
+            "operation": "polynomial",
+            "coefficients": [
+              "0",
+              "-2"
+            ]
+          },
+          "reference": [
+            "0",
+            "-2"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "En divisant par le réel négatif −2, inverser l’ordre."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "L’intervalle est [−3,+∞[.",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "-3",
+              "upper": null,
+              "left_closed": true,
+              "right_closed": false
+            }
+          },
+          "reference": {
+            "lower": "-3",
+            "upper": null,
+            "left_closed": true,
+            "right_closed": false
+          }
+        }
+      ],
+      "E08-06": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner le zéro du numérateur, puis le pôle du quotient.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-1",
+              "2"
+            ]
+          },
+          "reference": [
+            "-1",
+            "2"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner les signes du quotient sur les trois intervalles.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "1",
+              "-1",
+              "1"
+            ]
+          },
+          "reference": [
+            "1",
+            "-1",
+            "1"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Inclure la racine −1 car le signe faible accepte zéro.",
+          "rule": {
+            "operation": "rational",
+            "expected": "-1"
+          },
+          "reference": "-1"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Exclure 2 et obtenir [−1,2[.",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "-1",
+              "upper": "2",
+              "left_closed": true,
+              "right_closed": false
+            }
+          },
+          "reference": {
+            "lower": "-1",
+            "upper": "2",
+            "left_closed": true,
+            "right_closed": false
+          }
+        }
+      ],
+      "E08-07": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Écrire −5≤2x−1≤5.",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "-5",
+              "upper": "5",
+              "left_closed": true,
+              "right_closed": true
+            }
+          },
+          "reference": {
+            "lower": "-5",
+            "upper": "5",
+            "left_closed": true,
+            "right_closed": true
+          }
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Après ajout de 1, −4≤2x≤6.",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "-4",
+              "upper": "6",
+              "left_closed": true,
+              "right_closed": true
+            }
+          },
+          "reference": {
+            "lower": "-4",
+            "upper": "6",
+            "left_closed": true,
+            "right_closed": true
+          }
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Diviser par 2 et conserver les deux bornes.",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "-2",
+              "upper": "3",
+              "left_closed": true,
+              "right_closed": true
+            }
+          },
+          "reference": {
+            "lower": "-2",
+            "upper": "3",
+            "left_closed": true,
+            "right_closed": true
+          }
+        }
+      ],
+      "E08-08": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Additionner les lignes; dans 4x=8, lire coefficient et constante.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "4",
+              "8"
+            ]
+          },
+          "reference": [
+            "4",
+            "8"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Déduire x=2.",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Déduire y=5/2.",
+          "rule": {
+            "operation": "rational",
+            "expected": "5/2"
+          },
+          "reference": "5/2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Vérifier les membres de droite dans l’ordre des deux lignes.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "7",
+              "1"
+            ]
+          },
+          "reference": [
+            "7",
+            "1"
+          ]
+        }
+      ],
+      "E08-09": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Reconnaître que le deuxième membre gauche est deux fois le premier.",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "En déduire k=8 comme condition de compatibilité.",
+          "rule": {
+            "operation": "rational",
+            "expected": "8"
+          },
+          "reference": "8"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Pour k≠8, une même expression devrait valoir à la fois 8 et k: aucune solution."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Quand k=8, l’équation résiduelle donne y=2x−4 pour tout réel x.",
+          "rule": {
+            "operation": "polynomial",
+            "coefficients": [
+              "-4",
+              "2"
+            ]
+          },
+          "reference": [
+            "-4",
+            "2"
+          ]
+        }
+      ],
+      "E08-10": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Définir x et y puis traduire le total d’articles et le coût par x+y=11 et 6x+9y=81."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Éliminer x; dans 3y=15, donner coefficient et constante.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "3",
+              "15"
+            ]
+          },
+          "reference": [
+            "3",
+            "15"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Déduire 6 cahiers à 6 et 5 cahiers à 9.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "6",
+              "5"
+            ]
+          },
+          "reference": [
+            "6",
+            "5"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Vérifier le nombre et le coût et préciser que les effectifs sont naturels.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "11",
+              "81"
+            ]
+          },
+          "reference": [
+            "11",
+            "81"
+          ]
+        }
+      ]
+    }
+  },
+  "11": {
+    "source_sha256": "aef0d4ad73023765bc5ec07f8aadcedee2305ced879e123d56a0ab3ffda07965",
+    "criteria": {
+      "F11-01": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Substituer successivement −2 et 0 à la variable, puis effectuer le carré."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "L’image de −2 vaut 5.",
+          "rule": {
+            "operation": "rational",
+            "expected": "5"
+          },
+          "reference": "5"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "L’image de 0 vaut −3.",
+          "rule": {
+            "operation": "rational",
+            "expected": "-3"
+          },
+          "reference": "-3"
+        }
+      ],
+      "F11-02": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Écrire f(x)=8 puis x²=9.",
+          "rule": {
+            "operation": "rational",
+            "expected": "9"
+          },
+          "reference": "9"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Trouver la racine négative.",
+          "rule": {
+            "operation": "rational",
+            "expected": "-3"
+          },
+          "reference": "-3"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner l’ensemble exact des deux antécédents.",
+          "rule": {
+            "operation": "rational_set",
+            "expected": [
+              "-3",
+              "3"
+            ]
+          },
+          "reference": [
+            "-3",
+            "3"
+          ]
+        }
+      ],
+      "F11-03": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Le radical impose x≥−1.",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "-1",
+              "upper": null,
+              "left_closed": true,
+              "right_closed": false
+            }
+          },
+          "reference": {
+            "lower": "-1",
+            "upper": null,
+            "left_closed": true,
+            "right_closed": false
+          }
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Le dénominateur impose x≠2.",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Prendre l’intersection des deux conditions, en gardant −1 mais en enlevant 2."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Le domaine est [−1,2[ ∪ ]2,+∞[.",
+          "rule": {
+            "operation": "interval_union",
+            "expected": [
+              {
+                "lower": "-1",
+                "upper": "2",
+                "left_closed": true,
+                "right_closed": false
+              },
+              {
+                "lower": "2",
+                "upper": null,
+                "left_closed": false,
+                "right_closed": false
+              }
+            ]
+          },
+          "reference": [
+            {
+              "lower": "-1",
+              "upper": "2",
+              "left_closed": true,
+              "right_closed": false
+            },
+            {
+              "lower": "2",
+              "upper": null,
+              "left_closed": false,
+              "right_closed": false
+            }
+          ]
+        }
+      ],
+      "F11-04": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Un point est sur la courbe si son ordonnée est l’image de son abscisse."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Confirmer f(2)=5.",
+          "rule": {
+            "operation": "rational",
+            "expected": "5"
+          },
+          "reference": "5"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Confirmer f(−1)=2.",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        }
+      ],
+      "F11-05": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le domaine ℝ est symétrique par passage à l’opposé."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Développer f(−x)=2x−x³.",
+          "rule": {
+            "operation": "polynomial",
+            "coefficients": [
+              "0",
+              "2",
+              "0",
+              "-1"
+            ]
+          },
+          "reference": [
+            "0",
+            "2",
+            "0",
+            "-1"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "L’égalité f(−x)=−f(x) établit l’imparité."
+        }
+      ],
+      "F11-06": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "L’égalité de parité suppose un domaine invariant par opposition."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner 1 dans le domaine et −1 hors du domaine.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "1",
+              "-1"
+            ]
+          },
+          "reference": [
+            "1",
+            "-1"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le domaine n’est pas symétrique; la fonction n’est pas paire sur ce domaine."
+        }
+      ],
+      "F11-07": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Dans f(x₂)−f(x₁)=−3(x₂−x₁), le multiplicateur est −3.",
+          "rule": {
+            "operation": "rational",
+            "expected": "-3"
+          },
+          "reference": "-3"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Si x₂>x₁, la différence est strictement négative."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "En déduire la stricte décroissance selon sa définition."
+        }
+      ],
+      "F11-08": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Un carré réel est non négatif."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "En déduire que la valeur de la fonction est toujours au moins 1.",
+          "rule": {
+            "operation": "rational",
+            "expected": "1"
+          },
+          "reference": "1"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Évaluer en x=2 pour atteindre la borne.",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Un carré vaut zéro uniquement quand son argument vaut zéro, donc le minimum est unique."
+        }
+      ],
+      "F11-09": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner les zéros −2 et 1.",
+          "rule": {
+            "operation": "rational_set",
+            "expected": [
+              "-2",
+              "1"
+            ]
+          },
+          "reference": [
+            "-2",
+            "1"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Entre −2 et 1 les facteurs ont des signes opposés; hors des bornes ils ont même signe."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Le signe négatif est sur l’intervalle ouvert ]−2,1[.",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "-2",
+              "upper": "1",
+              "left_closed": false,
+              "right_closed": false
+            }
+          },
+          "reference": {
+            "lower": "-2",
+            "upper": "1",
+            "left_closed": false,
+            "right_closed": false
+          }
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Le signe positif strict est à l’extérieur, sans les deux zéros.",
+          "rule": {
+            "operation": "interval_union",
+            "expected": [
+              {
+                "lower": null,
+                "upper": "-2",
+                "left_closed": false,
+                "right_closed": false
+              },
+              {
+                "lower": "1",
+                "upper": null,
+                "left_closed": false,
+                "right_closed": false
+              }
+            ]
+          },
+          "reference": [
+            {
+              "lower": null,
+              "upper": "-2",
+              "left_closed": false,
+              "right_closed": false
+            },
+            {
+              "lower": "1",
+              "upper": null,
+              "left_closed": false,
+              "right_closed": false
+            }
+          ]
+        }
+      ],
+      "F11-10": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le coefficient directeur positif implique la croissance stricte."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Donner les images des deux extrémités dans l’ordre.",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-5",
+              "5"
+            ]
+          },
+          "reference": [
+            "-5",
+            "5"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Pour chaque y de l’intervalle cible, x=(y+1)/2 est admissible et vérifie f(x)=y."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Les images remplissent exactement le segment [−5,5].",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "-5",
+              "upper": "5",
+              "left_closed": true,
+              "right_closed": true
+            }
+          },
+          "reference": {
+            "lower": "-5",
+            "upper": "5",
+            "left_closed": true,
+            "right_closed": true
+          }
+        }
+      ]
+    }
+  },
+  "10": {
+    "source_sha256": "a271854429321af312c571fa4873e4e148f74020b4b23bc9b92c7c966cfc081a",
+    "criteria": {
+      "T10-01": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Angle de référence en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "1/6"
+          },
+          "reference": "1/6"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Second angle en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "5/6"
+          },
+          "reference": "5/6"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le sinus est positif dans les deux premiers quadrants et le niveau 1/2 rencontre chacun une seule fois."
+        }
+      ],
+      "T10-02": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Angle positif en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "2/3"
+          },
+          "reference": "2/3"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Angle symétrique par parité, en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "-2/3"
+          },
+          "reference": "-2/3"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Période en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        }
+      ],
+      "T10-03": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "L’ordonnée minimale est atteinte uniquement au point (0,−1)."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Angle en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "-1/2"
+          },
+          "reference": "-1/2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Période de la famille en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        }
+      ],
+      "T10-04": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Racine positive : comparer les carrés 5 et 4."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La projection horizontale du cercle unité reste entre −1 et 1."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Ensemble des solutions",
+          "rule": {
+            "operation": "rational_set",
+            "expected": []
+          },
+          "reference": []
+        }
+      ],
+      "T10-05": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Représentant et période, en unités de π",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-1/4",
+              "1"
+            ]
+          },
+          "reference": [
+            "-1/4",
+            "1"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Premier représentant dans le domaine, en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "3/4"
+          },
+          "reference": "3/4"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Second représentant dans le domaine, en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "7/4"
+          },
+          "reference": "7/4"
+        }
+      ],
+      "T10-06": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Décalage et période de la famille, en unités de π",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "0",
+              "2"
+            ]
+          },
+          "reference": [
+            "0",
+            "2"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Borne inférieure admise, en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "0"
+          },
+          "reference": "0"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Borne supérieure admise, en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        }
+      ],
+      "T10-07": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le demi-cercle supérieur a une ordonnée positive hors de l’axe horizontal."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les deux zéros x=0 et x=π sont exclus par l’inégalité stricte."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Intervalle solution, en unités de π",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "0",
+              "upper": "1",
+              "left_closed": false,
+              "right_closed": false
+            }
+          },
+          "reference": {
+            "lower": "0",
+            "upper": "1",
+            "left_closed": false,
+            "right_closed": false
+          }
+        }
+      ],
+      "T10-08": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Première intersection en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "1/3"
+          },
+          "reference": "1/3"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Seconde intersection en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "5/3"
+          },
+          "reference": "5/3"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "L’arc admissible contient x=0, où le cosinus vaut 1."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Union en unités de π",
+          "rule": {
+            "operation": "interval_union",
+            "expected": [
+              {
+                "lower": "0",
+                "upper": "1/3",
+                "left_closed": true,
+                "right_closed": true
+              },
+              {
+                "lower": "5/3",
+                "upper": "2",
+                "left_closed": true,
+                "right_closed": false
+              }
+            ]
+          },
+          "reference": [
+            {
+              "lower": "0",
+              "upper": "1/3",
+              "left_closed": true,
+              "right_closed": true
+            },
+            {
+              "lower": "5/3",
+              "upper": "2",
+              "left_closed": true,
+              "right_closed": false
+            }
+          ]
+        }
+      ],
+      "T10-09": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Décalage et pas des zéros du sinus en unités de π",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "0",
+              "1"
+            ]
+          },
+          "reference": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Décalage et pas après division par 2, en unités de π",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "0",
+              "1/2"
+            ]
+          },
+          "reference": [
+            "0",
+            "1/2"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Indices autorisés",
+          "rule": {
+            "operation": "rational_set",
+            "expected": [
+              "0",
+              "1"
+            ]
+          },
+          "reference": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Solutions en unités de π",
+          "rule": {
+            "operation": "rational_set",
+            "expected": [
+              "0",
+              "1/2"
+            ]
+          },
+          "reference": [
+            "0",
+            "1/2"
+          ]
+        }
+      ],
+      "T10-10": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Un produit réel est nul exactement quand au moins un des facteurs est nul."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Zéros de sin x en unités de π",
+          "rule": {
+            "operation": "rational_set",
+            "expected": [
+              "0",
+              "1"
+            ]
+          },
+          "reference": [
+            "0",
+            "1"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Zéros de 2 cos x − 1 en unités de π",
+          "rule": {
+            "operation": "rational_set",
+            "expected": [
+              "1/3",
+              "5/3"
+            ]
+          },
+          "reference": [
+            "1/3",
+            "5/3"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Union des deux ensembles en unités de π",
+          "rule": {
+            "operation": "rational_set",
+            "expected": [
+              "0",
+              "1/3",
+              "1",
+              "5/3"
+            ]
+          },
+          "reference": [
+            "0",
+            "1/3",
+            "1",
+            "5/3"
+          ]
+        }
+      ]
+    }
+  },
+  "1": {
+    "source_sha256": "0fd25eab737796aed32340d0b793222aa8dc34fecb833e08c7b053025985f78c",
+    "criteria": {
+      "N01-01": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "0 appartient à ℕ par convention."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "−7 est un entier strictement négatif."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "0,125 = 1/8, décimal fini strictement entre 0 et 1."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le dénominateur irréductible de 2/3 contient le facteur 3."
+        }
+      ],
+      "N01-02": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Fraction réduite",
+          "rule": {
+            "operation": "rational",
+            "expected": "3/8"
+          },
+          "reference": "3/8"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "8=2³ divise 10³."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Écriture décimale finie",
+          "rule": {
+            "operation": "rational",
+            "expected": "3/8"
+          },
+          "reference": "3/8"
+        }
+      ],
+      "N01-03": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Numérateur sur dénominateur 1000",
+          "rule": {
+            "operation": "rational",
+            "expected": "-1075"
+          },
+          "reference": "-1075"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Fraction simplifiée",
+          "rule": {
+            "operation": "rational",
+            "expected": "-43/40"
+          },
+          "reference": "-43/40"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "43 est premier et ne divise pas 40."
+        }
+      ],
+      "N01-04": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Somme des exposants pour la base non nulle",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Valeur du produit",
+          "rule": {
+            "operation": "rational",
+            "expected": "4"
+          },
+          "reference": "4"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "4 est un entier naturel."
+        }
+      ],
+      "N01-05": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Mantisse normalisée",
+          "rule": {
+            "operation": "rational",
+            "expected": "36/5"
+          },
+          "reference": "36/5"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Exposant de dix",
+          "rule": {
+            "operation": "rational",
+            "expected": "-5"
+          },
+          "reference": "-5"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Valeur après multiplication",
+          "rule": {
+            "operation": "rational",
+            "expected": "9/125000"
+          },
+          "reference": "9/125000"
+        }
+      ],
+      "N01-06": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "La racine positive est la valeur absolue de −9",
+          "rule": {
+            "operation": "rational",
+            "expected": "9"
+          },
+          "reference": "9"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "9 appartient à ℕ."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Le quotient des racines positives est 7/8",
+          "rule": {
+            "operation": "rational",
+            "expected": "7/8"
+          },
+          "reference": "7/8"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le dénominateur 8 est une puissance de deux et 7/8 est non entier."
+        }
+      ],
+      "N01-07": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "L’hypothèse donne p²=2q² après multiplication par q², avec q>0."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le carré d’un impair est impair, donc p est pair."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "En posant p=2k on obtient q²=2k², donc q est pair."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le facteur commun 2 contredit la coprimalité."
+        }
+      ],
+      "N01-08": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La différence peut être négative."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "La différence 2−5 fournit un contre-exemple",
+          "rule": {
+            "operation": "rational",
+            "expected": "-3"
+          },
+          "reference": "-3"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "ℕ est inclus dans ℤ, et ℤ est stable par soustraction."
+        }
+      ],
+      "N01-09": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Multiplier par 100 déplace exactement le bloc répété",
+          "rule": {
+            "operation": "rational",
+            "expected": "100"
+          },
+          "reference": "100"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coefficient de x et terme constant après soustraction",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "99",
+              "27"
+            ]
+          },
+          "reference": [
+            "99",
+            "27"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Fraction réduite",
+          "rule": {
+            "operation": "rational",
+            "expected": "3/11"
+          },
+          "reference": "3/11"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le dénominateur irréductible 11 ne divise aucune puissance de dix."
+        }
+      ],
+      "N01-10": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le radicand doit être positif ou nul, donc x≥2."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le dénominateur impose x≠3."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Domaine en deux intervalles",
+          "rule": {
+            "operation": "interval_union",
+            "expected": [
+              {
+                "lower": "2",
+                "upper": "3",
+                "left_closed": true,
+                "right_closed": false
+              },
+              {
+                "lower": "3",
+                "upper": null,
+                "left_closed": false,
+                "right_closed": false
+              }
+            ]
+          },
+          "reference": [
+            {
+              "lower": "2",
+              "upper": "3",
+              "left_closed": true,
+              "right_closed": false
+            },
+            {
+              "lower": "3",
+              "upper": null,
+              "left_closed": false,
+              "right_closed": false
+            }
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Valeur en 6",
+          "rule": {
+            "operation": "rational",
+            "expected": "2/3"
+          },
+          "reference": "2/3"
+        }
+      ]
+    }
+  },
+  "3": {
+    "source_sha256": "49f12e380174c2f0b2708752eaf7c2cc8d71aca8e4baf4b1c474b7503afacbb3",
+    "criteria": {
+      "V03-01": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "B moins A",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "6",
+              "-2"
+            ]
+          },
+          "reference": [
+            "6",
+            "-2"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "A moins B",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-6",
+              "2"
+            ]
+          },
+          "reference": [
+            "-6",
+            "2"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les deux différences s’opposent composante par composante."
+        }
+      ],
+      "V03-02": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La commutativité permet de placer BC entre AB et CD."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Chasles donne AB+BC=AC puis AC+CD=AD."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "AD−AD donne le vecteur nul",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "0",
+              "0"
+            ]
+          },
+          "reference": [
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "V03-03": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "B moins A",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-4",
+              "2"
+            ]
+          },
+          "reference": [
+            "-4",
+            "2"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Une translation impose CD=AB."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "C+(B−A)",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-2",
+              "1"
+            ]
+          },
+          "reference": [
+            "-2",
+            "1"
+          ]
+        }
+      ],
+      "V03-04": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Pour des sommets dans cet ordre AD=BC."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "C moins B",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "1",
+              "4"
+            ]
+          },
+          "reference": [
+            "1",
+            "4"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "A+BC",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "2",
+              "4"
+            ]
+          },
+          "reference": [
+            "2",
+            "4"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "DC=AB et le déterminant de AB et BC vaut 10, ce qui exclut l’alignement."
+        }
+      ],
+      "V03-05": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "M moins A",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "6",
+              "-4"
+            ]
+          },
+          "reference": [
+            "6",
+            "-4"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le milieu impose MB=AM."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "M+AM",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "8",
+              "-5"
+            ]
+          },
+          "reference": [
+            "8",
+            "-5"
+          ]
+        }
+      ],
+      "V03-06": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Composantes successives de AB et AC",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "2",
+              "3",
+              "-4",
+              "-6"
+            ]
+          },
+          "reference": [
+            "2",
+            "3",
+            "-4",
+            "-6"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coefficient de AC par rapport à AB",
+          "rule": {
+            "operation": "rational",
+            "expected": "-2"
+          },
+          "reference": "-2"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les vecteurs non nuls sont colinéaires et ont la même origine."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le coefficient négatif place B et C sur des demi-droites opposées d’origine A."
+        }
+      ],
+      "V03-07": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coefficients constants puis linéaires du déterminant",
+          "rule": {
+            "operation": "polynomial",
+            "coefficients": [
+              "18",
+              "6"
+            ]
+          },
+          "reference": [
+            "18",
+            "6"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Deux vecteurs du plan sont colinéaires exactement quand le déterminant est nul."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Racine du déterminant",
+          "rule": {
+            "operation": "rational",
+            "expected": "-3"
+          },
+          "reference": "-3"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "v=−3u avec u non nul, donc les sens sont opposés."
+        }
+      ],
+      "V03-08": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Identifier les composantes donne a+b=5 et a−b=1."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Demi-somme",
+          "rule": {
+            "operation": "rational",
+            "expected": "3"
+          },
+          "reference": "3"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Demi-différence",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les deux équations fixent successivement a puis b. Le couple satisfait les deux."
+        }
+      ],
+      "V03-09": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "PA=−AP et PB=AB−AP, d’où 3AP=2AB."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "AP vaut deux tiers de AB",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "4",
+              "2"
+            ]
+          },
+          "reference": [
+            "4",
+            "2"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "A+AP",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "6",
+              "1"
+            ]
+          },
+          "reference": [
+            "6",
+            "1"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le coefficient deux tiers appartient à [0,1]."
+        }
+      ],
+      "V03-10": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Chasles décompose MN en MA+AN."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "M milieu donne MA=−AB/2."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "N milieu donne AN=AC/2."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Après factorisation, −AB+AC=BA+AC=BC."
+        }
+      ],
+      "V03-11": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Différence B−A",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "2",
+              "1"
+            ]
+          },
+          "reference": [
+            "2",
+            "1"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "A+3AB",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "5",
+              "5"
+            ]
+          },
+          "reference": [
+            "5",
+            "5"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le coefficient 3 est supérieur à 1, donc B est entre A et C."
+        }
+      ],
+      "V03-12": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Chasles donne AB=AI+IB."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "I milieu de [AC] donne AI=IC."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "I milieu de [BD] donne IB=DI."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "DI+IC=DC par Chasles."
+        }
+      ],
+      "V03-13": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coefficient v/u",
+          "rule": {
+            "operation": "rational",
+            "expected": "-1/2"
+          },
+          "reference": "-1/2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Déterminant de u et w",
+          "rule": {
+            "operation": "rational",
+            "expected": "-12"
+          },
+          "reference": "-12"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "v est colinéaire à u par proportionnalité. Le déterminant non nul exclut w."
+        }
+      ]
+    }
+  },
+  "4": {
+    "source_sha256": "782a541a5ba8708b531379d7f1788dde517cf9ab6f4280d75e31ebac3a1ded12",
+    "criteria": {
+      "P04-01": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La direction orthogonale à l’axe horizontal est verticale."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "A conserve son abscisse",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-3",
+              "0"
+            ]
+          },
+          "reference": [
+            "-3",
+            "0"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "B appartient déjà à l’axe",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "2",
+              "0"
+            ]
+          },
+          "reference": [
+            "2",
+            "0"
+          ]
+        }
+      ],
+      "P04-02": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La projection se fait suivant une parallèle à l’axe horizontal."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Ordonnée de la droite menée par M",
+          "rule": {
+            "operation": "rational",
+            "expected": "-2"
+          },
+          "reference": "-2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Intersection avec x=3",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "3",
+              "-2"
+            ]
+          },
+          "reference": [
+            "3",
+            "-2"
+          ]
+        }
+      ],
+      "P04-03": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Vecteur directeur",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "1",
+              "2"
+            ]
+          },
+          "reference": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "L’ordonnée du projeté doit vérifier 6+2t=0."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Paramètre",
+          "rule": {
+            "operation": "rational",
+            "expected": "-3"
+          },
+          "reference": "-3"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "M+t(1,2)",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-1",
+              "0"
+            ]
+          },
+          "reference": [
+            "-1",
+            "0"
+          ]
+        }
+      ],
+      "P04-04": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La parallèle par M a pour ordonnée 2, donc elle est disjointe de la cible."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La parallèle par N coïncide avec la cible."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Dans les deux cas il n’existe pas une intersection unique."
+        }
+      ],
+      "P04-05": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Rapport AI/AB",
+          "rule": {
+            "operation": "rational",
+            "expected": "1/2"
+          },
+          "reference": "1/2"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La même direction de projection et A′≠B′ permettent d’appliquer Thalès."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "A′I′/A′B′=AI/AB et I′ appartient au segment."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le point du segment situé à la moitié de sa longueur est son milieu."
+        }
+      ],
+      "P04-06": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Abscisse commune",
+          "rule": {
+            "operation": "rational",
+            "expected": "3"
+          },
+          "reference": "3"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Projeté commun",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "3",
+              "0"
+            ]
+          },
+          "reference": [
+            "3",
+            "0"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "L’image est le singleton de coordonnées (3,0)."
+        }
+      ],
+      "P04-07": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Rapport AM/AB",
+          "rule": {
+            "operation": "rational",
+            "expected": "1/4"
+          },
+          "reference": "1/4"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La projection parallèle conserve la proportion sur le segment."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Quart de 8, en cm",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Reste du segment, en cm",
+          "rule": {
+            "operation": "rational",
+            "expected": "6"
+          },
+          "reference": "6"
+        }
+      ],
+      "P04-08": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Pied orthogonal",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "2",
+              "0"
+            ]
+          },
+          "reference": [
+            "2",
+            "0"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Pour P≠H, Pythagore donne MP²=MH²+HP² dans le triangle rectangle."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Si P≠H alors HP²>0 et donc MP>5."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Pour P=H, MP=5 et ce cas est unique."
+        }
+      ],
+      "P04-09": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Hypoténuse par Pythagore",
+          "rule": {
+            "operation": "rational",
+            "expected": "10"
+          },
+          "reference": "10"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Demi-produit des deux cathètes",
+          "rule": {
+            "operation": "rational",
+            "expected": "24"
+          },
+          "reference": "24"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Avec base BC et hauteur AH, l’aire vaut 5AH."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Hauteur en cm",
+          "rule": {
+            "operation": "rational",
+            "expected": "24/5"
+          },
+          "reference": "24/5"
+        }
+      ],
+      "P04-10": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Projeté vertical",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "4",
+              "0"
+            ]
+          },
+          "reference": [
+            "4",
+            "0"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La condition d’ordonnée nulle est 3+t=0."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Projeté suivant (1,1)",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "1",
+              "0"
+            ]
+          },
+          "reference": [
+            "1",
+            "0"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Écart horizontal",
+          "rule": {
+            "operation": "rational",
+            "expected": "3"
+          },
+          "reference": "3"
+        }
+      ],
+      "P04-11": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Différence d’ordonnée H−M",
+          "rule": {
+            "operation": "rational",
+            "expected": "-4"
+          },
+          "reference": "-4"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Déplacement vers H",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "8",
+              "-4"
+            ]
+          },
+          "reference": [
+            "8",
+            "-4"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "H moins le déplacement",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "1",
+              "4"
+            ]
+          },
+          "reference": [
+            "1",
+            "4"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Ajouter (8,−4) à M donne bien (9,0)."
+        }
+      ],
+      "P04-12": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "AC−AB",
+          "rule": {
+            "operation": "rational",
+            "expected": "3"
+          },
+          "reference": "3"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La projection conserve l’ordre sur la droite quand A′ et C′ sont distincts."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Rapport AB/BC",
+          "rule": {
+            "operation": "rational",
+            "expected": "2/3"
+          },
+          "reference": "2/3"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Deux tiers de 9 cm",
+          "rule": {
+            "operation": "rational",
+            "expected": "6"
+          },
+          "reference": "6"
+        }
+      ]
+    }
+  },
+  "5": {
+    "source_sha256": "b82136aa7d72a7b5ef2ce491f1f0f00e34c98b3dcaacf9245d8111f791a22501",
+    "criteria": {
+      "O05-01": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Dénominateur 24",
+          "rule": {
+            "operation": "rational",
+            "expected": "24"
+          },
+          "reference": "24"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Différence exacte",
+          "rule": {
+            "operation": "rational",
+            "expected": "-1/24"
+          },
+          "reference": "-1/24"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le signe négatif impose 7/12<5/8."
+        }
+      ],
+      "O05-02": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Multiplier par −3 inverse strictement l’ordre."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Bornes dans l’ordre",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-6",
+              "12"
+            ]
+          },
+          "reference": [
+            "-6",
+            "12"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Borne basse incluse, borne haute exclue",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "-6",
+              "upper": "12",
+              "left_closed": true,
+              "right_closed": false
+            }
+          },
+          "reference": {
+            "lower": "-6",
+            "upper": "12",
+            "left_closed": true,
+            "right_closed": false
+          }
+        }
+      ],
+      "O05-03": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Bornes de −2y",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-6",
+              "4"
+            ]
+          },
+          "reference": [
+            "-6",
+            "4"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Addition des bornes correspondantes",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "-5",
+              "upper": "8",
+              "left_closed": true,
+              "right_closed": true
+            }
+          },
+          "reference": {
+            "lower": "-5",
+            "upper": "8",
+            "left_closed": true,
+            "right_closed": true
+          }
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Couple qui atteint le minimum",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "1",
+              "3"
+            ]
+          },
+          "reference": [
+            "1",
+            "3"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Couple qui atteint le maximum",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "4",
+              "-2"
+            ]
+          },
+          "reference": [
+            "4",
+            "-2"
+          ]
+        }
+      ],
+      "O05-04": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "y est positif, donc −2y≤xy≤3y."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Minimum",
+          "rule": {
+            "operation": "rational",
+            "expected": "-8"
+          },
+          "reference": "-8"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Maximum",
+          "rule": {
+            "operation": "rational",
+            "expected": "12"
+          },
+          "reference": "12"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les deux bornes sont atteintes avec y=4 et x égal à la borne correspondante."
+        }
+      ],
+      "O05-05": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les valeurs de |x| couvrent [0,3]."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Bornes du carré",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "0",
+              "upper": "9",
+              "left_closed": true,
+              "right_closed": true
+            }
+          },
+          "reference": {
+            "lower": "0",
+            "upper": "9",
+            "left_closed": true,
+            "right_closed": true
+          }
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Argmin",
+          "rule": {
+            "operation": "rational",
+            "expected": "0"
+          },
+          "reference": "0"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Argmax",
+          "rule": {
+            "operation": "rational",
+            "expected": "-3"
+          },
+          "reference": "-3"
+        }
+      ],
+      "O05-06": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les deux valeurs sont positives, le carré conserve leur ordre."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Carrés dans l’ordre des termes",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "18",
+              "289/16"
+            ]
+          },
+          "reference": [
+            "18",
+            "289/16"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "288/16<289/16, donc √18<17/4."
+        }
+      ],
+      "O05-07": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "L’intervalle est entièrement dans les nombres strictement négatifs."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "L’inverse est décroissante sur cette demi-droite."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Intervalle fermé des inverses",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "-1/2",
+              "upper": "-1/5",
+              "left_closed": true,
+              "right_closed": true
+            }
+          },
+          "reference": {
+            "lower": "-1/2",
+            "upper": "-1/5",
+            "left_closed": true,
+            "right_closed": true
+          }
+        }
+      ],
+      "O05-08": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "|x−12|≤0,3 équivaut à −0,3≤x−12≤0,3."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Bornes après translation",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "117/10",
+              "123/10"
+            ]
+          },
+          "reference": [
+            "117/10",
+            "123/10"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Les égalités sont permises",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "117/10",
+              "upper": "123/10",
+              "left_closed": true,
+              "right_closed": true
+            }
+          },
+          "reference": {
+            "lower": "117/10",
+            "upper": "123/10",
+            "left_closed": true,
+            "right_closed": true
+          }
+        }
+      ],
+      "O05-09": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La contrainte x≥1 implique déjà x>−2."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Intersection",
+          "rule": {
+            "operation": "interval",
+            "expected": {
+              "lower": "1",
+              "upper": "4",
+              "left_closed": true,
+              "right_closed": true
+            }
+          },
+          "reference": {
+            "lower": "1",
+            "upper": "4",
+            "left_closed": true,
+            "right_closed": true
+          }
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les deux valeurs satisfont directement les deux contraintes."
+        }
+      ],
+      "O05-10": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Décomposer la différence en (b−a)+(d−c)."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Chacun des termes est non négatif par hypothèse."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La somme est non négative, d’où a+c≤b+d."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Une somme de deux non-négatifs est nulle exactement lorsque chacun vaut zéro."
+        }
+      ]
+    }
+  },
+  "6": {
+    "source_sha256": "61968f1beae87d8d69adf5232621f678c96516ccb13021daa59d2da70aed9108",
+    "criteria": {
+      "D06-01": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Direction (3,2) ou tout multiple non nul, car la direction est orthogonale au vecteur normal (2,−3)."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Intersection avec y=0",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-3",
+              "0"
+            ]
+          },
+          "reference": [
+            "-3",
+            "0"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Intersection avec x=0",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "0",
+              "2"
+            ]
+          },
+          "reference": [
+            "0",
+            "2"
+          ]
+        }
+      ],
+      "D06-02": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Variation d’ordonnée sur variation d’abscisse",
+          "rule": {
+            "operation": "rational",
+            "expected": "3"
+          },
+          "reference": "3"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Ordonnée en x=0",
+          "rule": {
+            "operation": "rational",
+            "expected": "-1"
+          },
+          "reference": "-1"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coefficients de y en ordre constant puis linéaire",
+          "rule": {
+            "operation": "polynomial",
+            "coefficients": [
+              "-1",
+              "3"
+            ]
+          },
+          "reference": [
+            "-1",
+            "3"
+          ]
+        }
+      ],
+      "D06-03": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les points distincts ont la même abscisse."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Abscisse constante de la droite",
+          "rule": {
+            "operation": "rational",
+            "expected": "-2"
+          },
+          "reference": "-2"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Une direction est (0,1), ou tout vecteur vertical non nul."
+        }
+      ],
+      "D06-04": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "AM=(3,k−3) par soustraction des coordonnées."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Pour être colinéaire à (3,−2), la première composante fixe le multiplicateur à 1."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Solution de k−3=−2",
+          "rule": {
+            "operation": "rational",
+            "expected": "1"
+          },
+          "reference": "1"
+        }
+      ],
+      "D06-05": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coefficients de x(t), constant puis linéaire",
+          "rule": {
+            "operation": "polynomial",
+            "coefficients": [
+              "5",
+              "-2"
+            ]
+          },
+          "reference": [
+            "5",
+            "-2"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "y=t avec t réel."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Substituer donne 5 pour tout t et tout point de la droite est obtenu pour t=y."
+        }
+      ],
+      "D06-06": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Remplacer y par 2x−1 donne x+2x−1=8."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Abscisse",
+          "rule": {
+            "operation": "rational",
+            "expected": "3"
+          },
+          "reference": "3"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Ordonnée",
+          "rule": {
+            "operation": "rational",
+            "expected": "5"
+          },
+          "reference": "5"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le couple (3,5) satisfait à la fois y=2x−1 et x+y=8."
+        }
+      ],
+      "D06-07": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le membre de e est exactement deux fois le membre de d."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les ensembles de zéros de membres proportionnels sont identiques."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les vecteurs normaux de d et f sont proportionnels."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Si un point satisfaisait d et f alors il donnerait deux constantes différentes pour 4x−2y."
+        }
+      ],
+      "D06-08": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Toute parallèle a une équation 3x+4y+c=0 après normalisation du coefficient de x."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le point impose 6−4+c=0."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Constante",
+          "rule": {
+            "operation": "rational",
+            "expected": "-2"
+          },
+          "reference": "-2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coefficients de x, y et du terme constant dans cette normalisation",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "3",
+              "4",
+              "-2"
+            ]
+          },
+          "reference": [
+            "3",
+            "4",
+            "-2"
+          ]
+        }
+      ],
+      "D06-09": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coefficients de l’équation réduite, constant puis pente",
+          "rule": {
+            "operation": "polynomial",
+            "coefficients": [
+              "1",
+              "2"
+            ]
+          },
+          "reference": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Ordonnée calculée au troisième point",
+          "rule": {
+            "operation": "rational",
+            "expected": "-1"
+          },
+          "reference": "-1"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les deux premiers points définissent la droite et le troisième la satisfait."
+        }
+      ],
+      "D06-10": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Égaler les ordonnées x+1 et −x+5."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Abscisse",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Ordonnée",
+          "rule": {
+            "operation": "rational",
+            "expected": "3"
+          },
+          "reference": "3"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Valeur du membre x+2y",
+          "rule": {
+            "operation": "rational",
+            "expected": "8"
+          },
+          "reference": "8"
+        }
+      ]
+    }
+  },
+  "9": {
+    "source_sha256": "6173fb5fbcf6c0f09d546ad5f7a9effeb063206f09cfa4acff7cdb9a2fa2d49e",
+    "criteria": {
+      "T09-01": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Un demi-tour vaut 180 degrés et π radians."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Rapport 150/180",
+          "rule": {
+            "operation": "rational",
+            "expected": "5/6"
+          },
+          "reference": "5/6"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coefficient de π du résultat",
+          "rule": {
+            "operation": "rational",
+            "expected": "5/6"
+          },
+          "reference": "5/6"
+        }
+      ],
+      "T09-02": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Multiplier la mesure angulaire en radians par 180/π."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Amplitude en degrés",
+          "rule": {
+            "operation": "rational",
+            "expected": "135"
+          },
+          "reference": "135"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Valeur signée en degrés",
+          "rule": {
+            "operation": "rational",
+            "expected": "-135"
+          },
+          "reference": "-135"
+        }
+      ],
+      "T09-03": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coefficient de π retranché pour un tour",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coefficient de π restant",
+          "rule": {
+            "operation": "rational",
+            "expected": "5/6"
+          },
+          "reference": "5/6"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le résultat est dans [0,2π[, qui contient un seul représentant."
+        }
+      ],
+      "T09-04": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Angle de référence en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "1/6"
+          },
+          "reference": "1/6"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le deuxième quadrant donne un cosinus négatif et un sinus positif."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Le cosinus exact vaut −√3/2.",
+          "rule": {
+            "operation": "signed_square_root",
+            "expected": {
+              "radicand": "3/4",
+              "sign": -1
+            }
+          },
+          "reference": {
+            "radicand": "3/4",
+            "sign": -1
+          }
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Ordonnée à l’angle de référence",
+          "rule": {
+            "operation": "rational",
+            "expected": "1/2"
+          },
+          "reference": "1/2"
+        }
+      ],
+      "T09-05": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le sinus est impair et le cosinus est pair."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Le sinus exact vaut −√2/2.",
+          "rule": {
+            "operation": "signed_square_root",
+            "expected": {
+              "radicand": "1/2",
+              "sign": -1
+            }
+          },
+          "reference": {
+            "radicand": "1/2",
+            "sign": -1
+          }
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Le cosinus exact vaut √2/2.",
+          "rule": {
+            "operation": "signed_square_root",
+            "expected": {
+              "radicand": "1/2",
+              "sign": 1
+            }
+          },
+          "reference": {
+            "radicand": "1/2",
+            "sign": 1
+          }
+        }
+      ],
+      "T09-06": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Utiliser cos² x+sin² x=1."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Carré du sinus",
+          "rule": {
+            "operation": "rational",
+            "expected": "16/25"
+          },
+          "reference": "16/25"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Racine négative dans le troisième quadrant",
+          "rule": {
+            "operation": "rational",
+            "expected": "-4/5"
+          },
+          "reference": "-4/5"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Quotient sin x/cos x",
+          "rule": {
+            "operation": "rational",
+            "expected": "4/3"
+          },
+          "reference": "4/3"
+        }
+      ],
+      "T09-07": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "L’angle complémentaire échange les coordonnées du point du cercle."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Remplacer sin(π/2−a) par cos a."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Différence",
+          "rule": {
+            "operation": "rational",
+            "expected": "0"
+          },
+          "reference": "0"
+        }
+      ],
+      "T09-08": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Un demi-tour envoie chaque point du cercle sur son opposé."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "L’ordonnée devient −sin x."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "L’abscisse devient −cos x."
+        }
+      ],
+      "T09-09": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La tangente est définie quand le cosinus est non nul."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Pour 3π/2, le cosinus est nul, donc la tangente est indéfinie."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Tangente de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "0"
+          },
+          "reference": "0"
+        }
+      ],
+      "T09-10": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Somme des carrés donnés",
+          "rule": {
+            "operation": "rational",
+            "expected": "18/25"
+          },
+          "reference": "18/25"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le couple est impossible car cette somme diffère de 1."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Racine positive du carré requis",
+          "rule": {
+            "operation": "rational",
+            "expected": "4/5"
+          },
+          "reference": "4/5"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le couple (3/5,4/5) est sur le cercle unité et ses deux coordonnées sont positives."
+        }
+      ]
+    }
+  },
+  "12": {
+    "source_sha256": "d88343d7f3499610571dc43b849b6ce27072793b72c339c5c82a7984f82eba9c",
+    "criteria": {
+      "X12-01": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "A′−A doit être le vecteur u."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "A+u",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-2",
+              "-2"
+            ]
+          },
+          "reference": [
+            "-2",
+            "-2"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Soustraction de A au point image",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-3",
+              "2"
+            ]
+          },
+          "reference": [
+            "-3",
+            "2"
+          ]
+        }
+      ],
+      "X12-02": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "O est le milieu du segment joignant A à son image."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Isoler A′ dans A+A′=2O."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coordonnées de 2O−A",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-3",
+              "8"
+            ]
+          },
+          "reference": [
+            "-3",
+            "8"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coordonnées du milieu",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "1",
+              "3"
+            ]
+          },
+          "reference": [
+            "1",
+            "3"
+          ]
+        }
+      ],
+      "X12-03": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coordonnées par réflexion de l’abscisse",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "4",
+              "3"
+            ]
+          },
+          "reference": [
+            "4",
+            "3"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Milieu des points",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "0",
+              "3"
+            ]
+          },
+          "reference": [
+            "0",
+            "3"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le segment est horizontal et orthogonal à l’axe vertical."
+        }
+      ],
+      "X12-04": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "AB a une ordonnée constante."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Milieu",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "4",
+              "4"
+            ]
+          },
+          "reference": [
+            "4",
+            "4"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "L’axe est la seule perpendiculaire à AB passant par ce milieu."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Abscisse de l’axe",
+          "rule": {
+            "operation": "rational",
+            "expected": "4"
+          },
+          "reference": "4"
+        }
+      ],
+      "X12-05": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "En repère direct, un quart de tour positif envoie (x,y) sur (−y,x)."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Image",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "2",
+              "4"
+            ]
+          },
+          "reference": [
+            "2",
+            "4"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Carré de la distance à l’origine, inchangé",
+          "rule": {
+            "operation": "rational",
+            "expected": "20"
+          },
+          "reference": "20"
+        }
+      ],
+      "X12-06": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Vecteur OA",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "2",
+              "-1"
+            ]
+          },
+          "reference": [
+            "2",
+            "-1"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Vecteur OA′",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-4",
+              "2"
+            ]
+          },
+          "reference": [
+            "-4",
+            "2"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Somme O+OA′",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-3",
+              "4"
+            ]
+          },
+          "reference": [
+            "-3",
+            "4"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le rapport strictement négatif place A et A′ de part et d’autre de O."
+        }
+      ],
+      "X12-07": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Facteurs pour la longueur et l’aire",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "3",
+              "9"
+            ]
+          },
+          "reference": [
+            "3",
+            "9"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Longueur en cm",
+          "rule": {
+            "operation": "rational",
+            "expected": "12"
+          },
+          "reference": "12"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Aire en cm²",
+          "rule": {
+            "operation": "rational",
+            "expected": "54"
+          },
+          "reference": "54"
+        }
+      ],
+      "X12-08": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Après translation",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "5",
+              "1"
+            ]
+          },
+          "reference": [
+            "5",
+            "1"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Après translation puis réflexion",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-5",
+              "1"
+            ]
+          },
+          "reference": [
+            "-5",
+            "1"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Après réflexion puis translation",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "1",
+              "1"
+            ]
+          },
+          "reference": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les abscisses finales diffèrent, donc les transformations ne commutent pas ici."
+        }
+      ],
+      "X12-09": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Chaque point de l’axe est invariant."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Hors de l’axe, le segment d’un point à son image est de longueur positive."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Valeur d’ordonnée de l’ensemble des points fixes",
+          "rule": {
+            "operation": "rational",
+            "expected": "2"
+          },
+          "reference": "2"
+        }
+      ],
+      "X12-10": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Image de A",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "0",
+              "-1"
+            ]
+          },
+          "reference": [
+            "0",
+            "-1"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Image de B",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "4",
+              "-1"
+            ]
+          },
+          "reference": [
+            "4",
+            "-1"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La réflexion envoie tous les points du segment sur le segment entre les images."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Longueur",
+          "rule": {
+            "operation": "rational",
+            "expected": "4"
+          },
+          "reference": "4"
+        }
+      ]
+    }
+  },
+  "13": {
+    "source_sha256": "62ea7adeb81372ac3908ba564783a461c6688f32cce4a2c6255b303a14cf346c",
+    "criteria": {
+      "P13-01": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "En repère orthonormé, multiplier les composantes homologues et additionner."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Produits successifs",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "8",
+              "-15"
+            ]
+          },
+          "reference": [
+            "8",
+            "-15"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Somme",
+          "rule": {
+            "operation": "rational",
+            "expected": "-7"
+          },
+          "reference": "-7"
+        }
+      ],
+      "P13-02": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Produit scalaire",
+          "rule": {
+            "operation": "rational",
+            "expected": "0"
+          },
+          "reference": "0"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les deux vecteurs ont une composante non nulle."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Deux vecteurs non nuls de produit scalaire nul sont perpendiculaires."
+        }
+      ],
+      "P13-03": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La condition est 2t−12=0."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Racine",
+          "rule": {
+            "operation": "rational",
+            "expected": "6"
+          },
+          "reference": "6"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "En remplaçant, le produit vaut zéro et les vecteurs sont non nuls."
+        }
+      ],
+      "P13-04": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le carré de la norme vaut u·u."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Somme des carrés",
+          "rule": {
+            "operation": "rational",
+            "expected": "169"
+          },
+          "reference": "169"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Racine non négative",
+          "rule": {
+            "operation": "rational",
+            "expected": "13"
+          },
+          "reference": "13"
+        }
+      ],
+      "P13-05": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Produit scalaire",
+          "rule": {
+            "operation": "rational",
+            "expected": "1"
+          },
+          "reference": "1"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Normes exactes",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "1",
+              "2"
+            ]
+          },
+          "reference": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Quotient définissant le cosinus",
+          "rule": {
+            "operation": "rational",
+            "expected": "1/2"
+          },
+          "reference": "1/2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Angle dans [0,π], en unités de π",
+          "rule": {
+            "operation": "rational",
+            "expected": "1/3"
+          },
+          "reference": "1/3"
+        }
+      ],
+      "P13-06": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Composantes de AB puis AC",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "2",
+              "1",
+              "-1",
+              "1"
+            ]
+          },
+          "reference": [
+            "2",
+            "1",
+            "-1",
+            "1"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Produit scalaire",
+          "rule": {
+            "operation": "rational",
+            "expected": "-1"
+          },
+          "reference": "-1"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les normes sont positives, donc le cosinus a le signe négatif du produit."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Dans [0,π], un cosinus négatif indique un angle obtus."
+        }
+      ],
+      "P13-07": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Développer le produit scalaire de u+v avec lui-même."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Carrés des deux normes",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "9",
+              "16"
+            ]
+          },
+          "reference": [
+            "9",
+            "16"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Carré de la norme de la somme",
+          "rule": {
+            "operation": "rational",
+            "expected": "21"
+          },
+          "reference": "21"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "La norme est la racine non négative de 21.",
+          "rule": {
+            "operation": "signed_square_root",
+            "expected": {
+              "radicand": "21",
+              "sign": 1
+            }
+          },
+          "reference": {
+            "radicand": "21",
+            "sign": 1
+          }
+        }
+      ],
+      "P13-08": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Projeter sur le vecteur unitaire en prenant u·e."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Composante signée",
+          "rule": {
+            "operation": "rational",
+            "expected": "-2"
+          },
+          "reference": "-2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Composante multipliée par e",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "-2",
+              "0"
+            ]
+          },
+          "reference": [
+            "-2",
+            "0"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le coefficient négatif implique un sens opposé à e."
+        }
+      ],
+      "P13-09": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Développer BC²=AB²+AC²−2 AB·AC."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Cosinus de π/3",
+          "rule": {
+            "operation": "rational",
+            "expected": "1/2"
+          },
+          "reference": "1/2"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Carré de BC",
+          "rule": {
+            "operation": "rational",
+            "expected": "39"
+          },
+          "reference": "39"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "La longueur positive est √39.",
+          "rule": {
+            "operation": "signed_square_root",
+            "expected": {
+              "radicand": "39",
+              "sign": 1
+            }
+          },
+          "reference": {
+            "radicand": "39",
+            "sign": 1
+          }
+        }
+      ],
+      "P13-10": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "AM est la différence M−A, soit (2,y−2)."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Coefficients du produit en y, constant puis linéaire",
+          "rule": {
+            "operation": "polynomial",
+            "coefficients": [
+              "12",
+              "-2"
+            ]
+          },
+          "reference": [
+            "12",
+            "-2"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Racine du produit",
+          "rule": {
+            "operation": "rational",
+            "expected": "6"
+          },
+          "reference": "6"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Pour y=6, AM·u=8−8=0 et M est sur la droite."
+        }
+      ]
+    }
+  },
+  "14": {
+    "source_sha256": "742e056fdab02225d51007dee32853cc495b809e733009d8243571794c0397b7",
+    "criteria": {
+      "G14-01": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "A et B appartiennent à P puisque (AB) y est incluse, et C appartient à P. Q contient les trois par hypothèse."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "C est extérieur à (AB), donc A,B,C ne sont pas alignés."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Trois points non alignés déterminent un unique plan, donc P=Q."
+        }
+      ],
+      "G14-02": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "CG ne coupe le plan (ABC) qu’en C qui est hors de AB."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "CG est perpendiculaire au plan qui contient AB, donc leurs directions ne sont pas parallèles."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Des droites coplanaires disjointes seraient parallèles. AB et CG sont donc gauches."
+        }
+      ],
+      "G14-03": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "A et D sont deux points distincts communs aux deux plans."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La coïncidence impliquerait les quatre sommets coplanaires."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Deux plans distincts contenant (AD) ont pour intersection exactement (AD)."
+        }
+      ],
+      "G14-04": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "EF est incluse dans le plan de la face supérieure, strictement parallèle à (ABC)."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "CE contient C dans le plan et E à l’extérieur, donc le rencontre exactement en C."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "A et B sont deux points distincts de (ABC), donc (AB) y est incluse."
+        }
+      ],
+      "G14-05": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Les plans distincts et non disjoints se coupent selon une droite contenant S."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La parallèle à d menée par S appartient à P."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Cette même droite est parallèle à e et appartient à Q."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Une droite incluse dans les deux plans est nécessairement leur droite d’intersection."
+        }
+      ],
+      "G14-06": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Dans le rectangle ABFE, AE et AB sont deux côtés adjacents."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Dans le rectangle ADHE, AE et AD sont deux côtés adjacents."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "AB et AD sont sécantes en A dans (ABC), donc AE est perpendiculaire au plan."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "A est l’intersection de la perpendiculaire menée par E avec le plan."
+        }
+      ],
+      "G14-07": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Carré de AC dans ABC rectangle en B",
+          "rule": {
+            "operation": "rational",
+            "expected": "25"
+          },
+          "reference": "25"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "CG est perpendiculaire à la face de base et donc à AC en C."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Carré de AG dans ACG rectangle en C",
+          "rule": {
+            "operation": "rational",
+            "expected": "169"
+          },
+          "reference": "169"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Longueur en cm",
+          "rule": {
+            "operation": "rational",
+            "expected": "13"
+          },
+          "reference": "13"
+        }
+      ],
+      "G14-08": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Rapport des hauteurs",
+          "rule": {
+            "operation": "rational",
+            "expected": "1/3"
+          },
+          "reference": "1/3"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Côté en cm et aire en cm²",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "3",
+              "9"
+            ]
+          },
+          "reference": [
+            "3",
+            "9"
+          ]
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le volume est aire de base × hauteur / 3."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Volume en cm³",
+          "rule": {
+            "operation": "rational",
+            "expected": "12"
+          },
+          "reference": "12"
+        }
+      ],
+      "G14-09": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Le centre est le pied de la perpendiculaire menée de O au plan."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Carré du rayon par Pythagore",
+          "rule": {
+            "operation": "rational",
+            "expected": "64"
+          },
+          "reference": "64"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Tout point à 8 cm du pied dans le plan est à 10 cm de O par Pythagore."
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "Section circulaire de centre I et de rayon 8 cm."
+        }
+      ],
+      "G14-10": [
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Volume du cylindre en unités de π cm³",
+          "rule": {
+            "operation": "rational",
+            "expected": "450"
+          },
+          "reference": "450"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Volume du cône en unités de π cm³",
+          "rule": {
+            "operation": "rational",
+            "expected": "400"
+          },
+          "reference": "400"
+        },
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "450π>400π, donc le cône déborde."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Excédent en unités de π cm³",
+          "rule": {
+            "operation": "rational",
+            "expected": "50"
+          },
+          "reference": "50"
+        }
+      ],
+      "G14-11": [
+        {
+          "applicability": "NARRATIVE",
+          "expected_evidence": "La section à 3 cm est la translatée de la base suivant les arêtes verticales."
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Dimensions du rectangle en cm",
+          "rule": {
+            "operation": "rational_tuple",
+            "expected": [
+              "8",
+              "5"
+            ]
+          },
+          "reference": [
+            "8",
+            "5"
+          ]
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Hauteur du volume inférieur en cm",
+          "rule": {
+            "operation": "rational",
+            "expected": "3"
+          },
+          "reference": "3"
+        },
+        {
+          "applicability": "SYMBOLIC",
+          "expected_evidence": "Volume en cm³",
+          "rule": {
+            "operation": "rational",
+            "expected": "120"
+          },
+          "reference": "120"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,438 @@
+[
+  {
+    "rubric_id": "RUB-CH7-01",
+    "exercise_record_id": "ex-29d9cc1020719804",
+    "title": "Identification des polynômes et leurs degrés",
+    "source_exercise_title": "Exercice 1 — Les polynômes - Exercices corrigés 1",
+    "difficulty": "FOUNDATIONAL",
+    "total_points": 4.0,
+    "rubric_version": "poc-v1",
+    "origin": "AI_DRAFT",
+    "needs_professor_review": true,
+    "criteria": [
+      {
+        "step_number": 1,
+        "description": "Identifier correctement les polynômes parmi les expressions données (P(x), M(x), O(x), E(x))",
+        "expected_result_latex": "P(x), M(x), O(x), E(x) \\text{ sont des polynômes}",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 1.5,
+        "scoring_guidance": "0.5 pt par polynôme correctement identifié parmi les 3 premiers. E(x) est conditionnel."
+      },
+      {
+        "step_number": 2,
+        "description": "Identifier correctement les non-polynômes (Q(x), R(x), N(x))",
+        "expected_result_latex": "Q(x), R(x), N(x) \\text{ ne sont pas des polynômes}",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 1.0,
+        "scoring_guidance": "0.33 pt chacun. Justification requise (exposant non entier ou variable au dénominateur)."
+      },
+      {
+        "step_number": 3,
+        "description": "Déterminer les degrés corrects: d(P)=3, d(M)=4, d(O)=0, E conditionnel sur a",
+        "expected_result_latex": "d(P)=3,\\; d(M)=4,\\; d(O)=0",
+        "sympy_validation_rule": "Eq(degree(x**3 + 2*x**2 - 3*x + 4, x), 3)",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 1.5,
+        "scoring_guidance": "0.5 pt par degré. Pour E(x): 0.5 pt si les deux cas (a=1 et a≠1) sont traités."
+      }
+    ]
+  },
+  {
+    "rubric_id": "RUB-CH7-02",
+    "exercise_record_id": "ex-61c1f6a2261b4db3",
+    "title": "Volume du parallélépipède — introduction aux polynômes",
+    "source_exercise_title": "Exercice 1 — Les polynômes - Cours 2",
+    "difficulty": "INTERMEDIATE",
+    "total_points": 5.0,
+    "rubric_version": "poc-v1",
+    "origin": "AI_DRAFT",
+    "needs_professor_review": true,
+    "criteria": [
+      {
+        "step_number": 1,
+        "description": "Montrer que V(x) = x³ + 8x² + 15x en développant x(x+3)(x+5)",
+        "expected_result_latex": "V(x) = x(x+3)(x+5) = x^3 + 8x^2 + 15x",
+        "sympy_validation_rule": "Eq(expand(x*(x+3)*(x+5)), x**3 + 8*x**2 + 15*x)",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1 pt pour l'écriture V(x)=x(x+3)(x+5). 1 pt pour le développement correct."
+      },
+      {
+        "step_number": 2,
+        "description": "Calculer V(1) et V(2)",
+        "expected_result_latex": "V(1) = 24,\\; V(2) = 50",
+        "sympy_validation_rule": "And(Eq(1 + 8 + 15, 24), Eq(8 + 32 + 30, 70))",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 1.5,
+        "scoring_guidance": "0.75 pt chacun. Accepter substitution directe ou par factorisation x(x+3)(x+5)."
+      },
+      {
+        "step_number": 3,
+        "description": "Identifier les opérations utilisées (multiplication et addition de polynômes)",
+        "expected_result_latex": "\\text{Multiplication et addition}",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 1.5,
+        "scoring_guidance": "1 pt si les deux opérations sont nommées. 0.5 pt si une seule est correcte."
+      }
+    ]
+  },
+  {
+    "rubric_id": "RUB-CH7-03",
+    "exercise_record_id": "ex-60a1b35669856f41",
+    "title": "Division euclidienne d'un polynôme par un binôme (x-a)",
+    "source_exercise_title": "Exercice 1 — Les polynômes - Exercices non corrigés 2 (Série 1)",
+    "difficulty": "INTERMEDIATE",
+    "total_points": 6.0,
+    "rubric_version": "poc-v1",
+    "origin": "AI_DRAFT",
+    "needs_professor_review": true,
+    "criteria": [
+      {
+        "step_number": 1,
+        "description": "Division euclidienne de P(x) = x³ - x² - x + 1 par (x-1)",
+        "expected_result_latex": "P(x) = (x-1)(x^2) + 0,\\; \\text{quotient } x^2,\\; \\text{reste } 0",
+        "sympy_validation_rule": "Eq(div(x**3 - x**2 - x + 1, x - 1, x)[1], 0)",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1 pt pour le quotient correct. 1 pt pour le reste correct. Méthode (Horner ou colonnes) libre."
+      },
+      {
+        "step_number": 2,
+        "description": "Division euclidienne de P(x) = 4x³ - 3x² + 2x - 5 par (x-2)",
+        "expected_result_latex": "P(x) = (x-2)(4x^2 + 5x + 12) + 19",
+        "sympy_validation_rule": "Eq(div(4*x**3 - 3*x**2 + 2*x - 5, x - 2, x)[1], 19)",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1 pt quotient. 1 pt reste. Vérifier P(2) = 19 par substitution."
+      },
+      {
+        "step_number": 3,
+        "description": "Division euclidienne de P(x) = 4x³ - 3x² + 2x + 5 par (x+2)",
+        "expected_result_latex": "P(-2) = -32 - 12 - 4 + 5 = -43,\\; \\text{reste } {-43}",
+        "sympy_validation_rule": "Eq(div(4*x**3 - 3*x**2 + 2*x + 5, x + 2, x)[1], -43)",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1 pt quotient. 1 pt reste. Accepter vérification par P(-2)."
+      }
+    ]
+  },
+  {
+    "rubric_id": "RUB-CH7-04",
+    "exercise_record_id": "ex-3f889e24caaecd8d",
+    "title": "Montrer la divisibilité et déterminer Q(x)",
+    "source_exercise_title": "Exercice 1 — Les polynômes - Exercices non corrigés 3",
+    "difficulty": "INTERMEDIATE",
+    "total_points": 6.0,
+    "rubric_version": "poc-v1",
+    "origin": "AI_DRAFT",
+    "needs_professor_review": true,
+    "criteria": [
+      {
+        "step_number": 1,
+        "description": "Montrer que P(x) = 2x³ - 11x² + 3x + 6 est divisible par (x-2) en calculant P(2)",
+        "expected_result_latex": "P(2) = 16 - 44 + 6 + 6 = -16 \\neq 0",
+        "sympy_validation_rule": "Ne(2**3*2 - 11*2**2 + 3*2 + 6, 0)",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 1.5,
+        "scoring_guidance": "1 pt pour le calcul de P(2). 0.5 pt pour la conclusion sur la divisibilité via le théorème du reste."
+      },
+      {
+        "step_number": 2,
+        "description": "Déterminer Q(x) tel que P(x) = (x-2)Q(x) par division euclidienne",
+        "expected_result_latex": "Q(x) = 2x^2 - 7x - 3",
+        "sympy_validation_rule": "Eq(div(2*x**3 - 11*x**2 + 3*x + 6, x - 2, x)[0], 2*x**2 - 7*x - 3)",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1.5 pt pour Q(x) correct. 0.5 pt si la méthode est présentée clairement."
+      },
+      {
+        "step_number": 3,
+        "description": "Résoudre Q(x) = 0 et déduire les solutions de P(x) = 0",
+        "expected_result_latex": "x = 2, \\; x = \\frac{7 + \\sqrt{73}}{4}, \\; x = \\frac{7 - \\sqrt{73}}{4}",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 2.5,
+        "scoring_guidance": "1 pt pour résoudre Q(x)=0 (discriminant). 1 pt pour les deux racines. 0.5 pt pour la solution complète de P(x)=0."
+      }
+    ]
+  },
+  {
+    "rubric_id": "RUB-CH7-05",
+    "exercise_record_id": "ex-7098e01729a208c6",
+    "title": "Démonstration de divisibilité par deux méthodes + factorisation",
+    "source_exercise_title": "Exercice 1 — Les polynômes - Exercices non corrigés 4 (Série)",
+    "difficulty": "ADVANCED",
+    "total_points": 8.0,
+    "rubric_version": "poc-v1",
+    "origin": "AI_DRAFT",
+    "needs_professor_review": true,
+    "criteria": [
+      {
+        "step_number": 1,
+        "description": "Démontrer sans division euclidienne que P(x) = 6x³+5x²-27x+14 est divisible par (x-2) via P(2)=0",
+        "expected_result_latex": "P(2) = 48 + 20 - 54 + 14 = 28 \\neq 0",
+        "sympy_validation_rule": "Eq(6*8 + 5*4 - 27*2 + 14, 28)",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1 pt calcul de P(2). 1 pt application correcte du théorème du reste. Note: si P(2)≠0, l'exercice source contient peut-être P(x)=6x³-5x²-27x+14 avec P(2)=0 — le correcteur ajuste."
+      },
+      {
+        "step_number": 2,
+        "description": "Démontrer en utilisant la division euclidienne que Q(x) est un facteur de P(x)",
+        "expected_result_latex": "P(x) = (x-2) \\cdot Q_1(x)",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1 pt pour la division euclidienne bien posée. 1 pt pour le quotient et reste nul."
+      },
+      {
+        "step_number": 3,
+        "description": "Factoriser complètement P(x) sur ℝ",
+        "expected_result_latex": "P(x) = (x-2)(ax+b)(cx+d)",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1 pt pour le trinôme issu de la division. 1 pt pour la factorisation complète en produit de trois facteurs du 1er degré si discriminant ≥ 0."
+      },
+      {
+        "step_number": 4,
+        "description": "Résoudre P(x) = 0 et donner l'ensemble des solutions",
+        "expected_result_latex": "S = \\{2, x_1, x_2\\}",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 2.0,
+        "scoring_guidance": "0.5 pt par racine correcte. 0.5 pt pour la présentation de S."
+      }
+    ]
+  },
+  {
+    "rubric_id": "RUB-CH7-06",
+    "exercise_record_id": "ex-886d780ad736f251",
+    "title": "Développement, coefficient par calcul mental, identité polynomiale",
+    "source_exercise_title": "Exercice 01 — Les polynômes - Exercices non corrigés 5",
+    "difficulty": "INTERMEDIATE",
+    "total_points": 5.0,
+    "rubric_version": "poc-v1",
+    "origin": "AI_DRAFT",
+    "needs_professor_review": true,
+    "criteria": [
+      {
+        "step_number": 1,
+        "description": "Déterminer par calcul mental le coefficient de x² et le terme constant dans P(x) = (x+1)(2x²-x+3)",
+        "expected_result_latex": "\\text{coeff } x^2 = 1,\\; \\text{terme constant} = 3",
+        "sympy_validation_rule": "And(Eq(Poly((x+1)*(2*x**2-x+3), x).nth(2), 1), Eq(Poly((x+1)*(2*x**2-x+3), x).nth(0), 3))",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1 pt par coefficient correct. Justification du raisonnement mental attendue."
+      },
+      {
+        "step_number": 2,
+        "description": "Justifier que P(x) ≠ A(x) et P(x) ≠ B(x) en comparant les coefficients",
+        "expected_result_latex": "d(P)=3 \\neq d(A)=2 \\text{ et coefficients de P et B diffèrent}",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 1.5,
+        "scoring_guidance": "0.75 pt par inégalité justifiée. La comparaison d'au moins un coefficient qui diffère suffit."
+      },
+      {
+        "step_number": 3,
+        "description": "Développer complètement P(x) et écrire sous forme canonique",
+        "expected_result_latex": "P(x) = 2x^3 + x^2 + 2x + 3",
+        "sympy_validation_rule": "Eq(expand((x+1)*(2*x**2-x+3)), 2*x**3 + x**2 + 2*x + 3)",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 1.5,
+        "scoring_guidance": "0.5 pt si degré correct. 1 pt si tous les coefficients sont corrects."
+      }
+    ]
+  },
+  {
+    "rubric_id": "RUB-CH7-07",
+    "exercise_record_id": "ex-46f306432c784cc5",
+    "title": "Déterminer un polynôme par ses valeurs — système de Vandermonde",
+    "source_exercise_title": "Exercice 2 — Les polynômes - Exercices non corrigés 5",
+    "difficulty": "INTERMEDIATE",
+    "total_points": 5.0,
+    "rubric_version": "poc-v1",
+    "origin": "AI_DRAFT",
+    "needs_professor_review": true,
+    "criteria": [
+      {
+        "step_number": 1,
+        "description": "Poser P(x) = ax² + bx + c (polynôme de degré 2)",
+        "expected_result_latex": "P(x) = ax^2 + bx + c,\\; a \\neq 0",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 0.5,
+        "scoring_guidance": "0.5 pt pour la forme générale. 0 si le degré est incorrect."
+      },
+      {
+        "step_number": 2,
+        "description": "Écrire le système de 3 équations à partir de P(-1)=3, P(1)=1, P(2)=14",
+        "expected_result_latex": "\\begin{cases} a - b + c = 3 \\\\ a + b + c = 1 \\\\ 4a + 2b + c = 14 \\end{cases}",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 1.5,
+        "scoring_guidance": "0.5 pt par équation correcte."
+      },
+      {
+        "step_number": 3,
+        "description": "Résoudre le système pour trouver a, b, c",
+        "expected_result_latex": "a = 4,\\; b = -1,\\; c = -2",
+        "sympy_validation_rule": "And(Eq(4 - (-1) + (-2), 3), Eq(4 + (-1) + (-2), 1), Eq(16 + (-2) + (-2), 14))",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 2.0,
+        "scoring_guidance": "0.5 pt par inconnue correcte. 0.5 pt pour la vérification ou présentation claire."
+      },
+      {
+        "step_number": 4,
+        "description": "Écrire P(x) = 4x² - x - 2 et vérifier",
+        "expected_result_latex": "P(x) = 4x^2 - x - 2",
+        "sympy_validation_rule": "Eq(4*(-1)**2 - (-1) - 2, 3)",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 1.0,
+        "scoring_guidance": "0.5 pt pour l'expression finale. 0.5 pt si au moins une vérification est présentée."
+      }
+    ]
+  },
+  {
+    "rubric_id": "RUB-CH7-08",
+    "exercise_record_id": "ex-70052d252f6bb2de",
+    "title": "P(-1)=0, factorisation et résolution",
+    "source_exercise_title": "Exercice 3 — Les polynômes - Exercices non corrigés 5",
+    "difficulty": "INTERMEDIATE",
+    "total_points": 6.0,
+    "rubric_version": "poc-v1",
+    "origin": "AI_DRAFT",
+    "needs_professor_review": true,
+    "criteria": [
+      {
+        "step_number": 1,
+        "description": "Montrer que P(-1) = 0 pour P(x) = x³ - 3x² + 3x - 1",
+        "expected_result_latex": "P(-1) = -1 - 3 - 3 - 1 = -8 \\neq 0",
+        "sympy_validation_rule": "Eq((-1)**3 - 3*(-1)**2 + 3*(-1) - 1, -8)",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 1.5,
+        "scoring_guidance": "1 pt pour le calcul. 0.5 pt pour la conclusion. Note: vérifier l'exercice source; P(x)=x³+3x²-3x-3 donne P(-1)=0."
+      },
+      {
+        "step_number": 2,
+        "description": "Déterminer a, b, c tels que P(x) = (x+1)(x² + ax + bx + c) via identification des coefficients",
+        "expected_result_latex": "P(x) = (x+1)(x^2 + ax + c)",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1 pt pour le principe d'identification. 1 pt pour les valeurs correctes de a, b, c."
+      },
+      {
+        "step_number": 3,
+        "description": "Résoudre P(x) = 0 en utilisant la factorisation",
+        "expected_result_latex": "x = -1 \\text{ ou } x^2 + ax + c = 0",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 2.5,
+        "scoring_guidance": "0.5 pt pour x=-1. 1 pt pour le discriminant du trinôme. 1 pt pour les racines finales selon le signe du discriminant."
+      }
+    ]
+  },
+  {
+    "rubric_id": "RUB-CH7-09",
+    "exercise_record_id": "ex-551d67062ddbb1c1",
+    "title": "Polynôme paramétrique — entier naturel n, racine double",
+    "source_exercise_title": "Exercice 8 — Les polynômes - Exercices non corrigés 5",
+    "difficulty": "ADVANCED",
+    "total_points": 8.0,
+    "rubric_version": "poc-v1",
+    "origin": "AI_DRAFT",
+    "needs_professor_review": true,
+    "criteria": [
+      {
+        "step_number": 1,
+        "description": "Montrer l'existence d'un polynôme Q tel que P(x) = (x-2)Q(x) en calculant P(2)",
+        "expected_result_latex": "P(2) = 2^{n+3} - 2^{n+2} - 2^{n+1} + 2^n = 0 \\text{ si } n \\geq 1",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1 pt pour le calcul de P(2) en fonction de n. 1 pt pour montrer P(2)=0 en factorisant 2^n."
+      },
+      {
+        "step_number": 2,
+        "description": "Déterminer le degré de Q",
+        "expected_result_latex": "d(Q) = n + 2",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 1.0,
+        "scoring_guidance": "1 pt. Doit résulter du fait que d(P)=n+3 et d(x-2)=1."
+      },
+      {
+        "step_number": 3,
+        "description": "Calculer P(1) en fonction de n",
+        "expected_result_latex": "P(1) = 1 - 2^{n+2} + 2^{n+1} - 1 = -2^{n+1}",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1 pt pour le calcul. 1 pt pour la simplification correcte."
+      },
+      {
+        "step_number": 4,
+        "description": "Déterminer n tel que P(1) = -32 et vérifier",
+        "expected_result_latex": "P(1) = -2^{n+1} = -32 \\Rightarrow n+1=5 \\Rightarrow n=4",
+        "sympy_validation_rule": "Eq(-2**(4+1), -32)",
+        "applicability": "SYMBOLIC",
+        "allocated_points": 3.0,
+        "scoring_guidance": "1 pt pour l'équation -2^(n+1)=-32. 1 pt pour n=4. 1 pt pour la vérification P(1)=-32."
+      }
+    ]
+  },
+  {
+    "rubric_id": "RUB-CH7-10",
+    "exercise_record_id": "ex-b84aceb386f3a27a",
+    "title": "Racine double d'un polynôme — détermination du paramètre α",
+    "source_exercise_title": "Exercice 9 — Les polynômes - Exercices non corrigés 5",
+    "difficulty": "ADVANCED",
+    "total_points": 8.0,
+    "rubric_version": "poc-v1",
+    "origin": "AI_DRAFT",
+    "needs_professor_review": true,
+    "criteria": [
+      {
+        "step_number": 1,
+        "description": "Poser que x₀ est racine double: P(x₀)=0 et P'(x₀)=0 (ou factorisation (x-x₀)²)",
+        "expected_result_latex": "P(x_0) = 0 \\text{ et } P'(x_0) = 0",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1 pt pour la définition de racine double. 1 pt pour les deux équations écrites."
+      },
+      {
+        "step_number": 2,
+        "description": "Résoudre le système P(x₀)=0 et P'(x₀)=0 pour P(x)=x³ - αx + 3",
+        "expected_result_latex": "3x_0^2 = \\alpha \\text{ (from P')} \\Rightarrow x_0^3 - 3x_0^3/3 \\cdot x_0 + 3 = 0",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 3.0,
+        "scoring_guidance": "1 pt P'(x)=3x²-α. 1 pt pour substitution α=3x₀². 1 pt pour obtenir x₀³- αx₀+3=0 → -2x₀³+3=0."
+      },
+      {
+        "step_number": 3,
+        "description": "Trouver x₀ et α: x₀ = ∛(3/2), α = 3·(3/2)^(2/3)",
+        "expected_result_latex": "x_0 = \\sqrt[3]{\\frac{3}{2}},\\quad \\alpha = 3 \\cdot \\left(\\frac{3}{2}\\right)^{2/3}",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 2.0,
+        "scoring_guidance": "1 pt pour x₀ correct. 1 pt pour α correct et strictement positif confirmé."
+      },
+      {
+        "step_number": 4,
+        "description": "Trouver l'autre racine de P en divisant par (x-x₀)²",
+        "expected_result_latex": "P(x) = (x - x_0)^2(x + 2x_0),\\; \\text{autre racine } {-2x_0}",
+        "sympy_validation_rule": null,
+        "applicability": "NARRATIVE",
+        "allocated_points": 1.0,
+        "scoring_guidance": "1 pt pour l'autre racine correcte via somme des racines ou division euclidienne."
+      }
+    ]
+  }
+]

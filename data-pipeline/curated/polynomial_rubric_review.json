@@ -1,0 +1,477 @@
+{
+  "source_sha256": "f9efbf671240b4763176cc9569d8a8aaa41c7d5ed59dc5632ded1ec640fbe75d",
+  "criteria": {
+    "L07-01": [
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Identifier le premier polynôme et justifier que le terme dominant non nul est x⁴.",
+        "rule": {
+          "operation": "rational",
+          "expected": "4"
+        },
+        "reference": "4"
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Identifier la constante non nulle et donner son degré zéro.",
+        "rule": {
+          "operation": "rational",
+          "expected": "0"
+        },
+        "reference": "0"
+      },
+      {
+        "applicability": "NARRATIVE",
+        "expected_evidence": "Expliquer que x⁻¹+1 est non défini en 0 et ne peut être un polynôme réel."
+      }
+    ],
+    "L07-02": [
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Distribuer les deux facteurs pour obtenir les quatre termes du développement.",
+        "rule": {
+          "operation": "polynomial_product",
+          "left": [
+            "-2",
+            "1"
+          ],
+          "right": [
+            "3",
+            "1"
+          ]
+        },
+        "reference": [
+          "-6",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Réduire 3x−2x à x et conserver la constante −6.",
+        "rule": {
+          "operation": "polynomial",
+          "coefficients": [
+            "-6",
+            "1",
+            "1"
+          ]
+        },
+        "reference": [
+          "-6",
+          "1",
+          "1"
+        ]
+      },
+      {
+        "applicability": "NARRATIVE",
+        "expected_evidence": "Conclure à l’égalité pour tout réel puisque les polynômes réduits coïncident."
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Évaluer en −1 en gardant le signe du terme linéaire.",
+        "rule": {
+          "operation": "polynomial_value",
+          "coefficients": [
+            "-6",
+            "1",
+            "1"
+          ],
+          "at": "-1"
+        },
+        "reference": "-6"
+      }
+    ],
+    "L07-03": [
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Donner le coefficient de x³ comme le polynôme a−2 en a.",
+        "rule": {
+          "operation": "polynomial",
+          "coefficients": [
+            "-2",
+            "1"
+          ]
+        },
+        "reference": [
+          "-2",
+          "1"
+        ]
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Établir que le degré est 3 lorsque a≠2.",
+        "rule": {
+          "operation": "rational",
+          "expected": "3"
+        },
+        "reference": "3"
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "En a=2, le coefficient de x² est 3.",
+        "rule": {
+          "operation": "rational",
+          "expected": "3"
+        },
+        "reference": "3"
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Comme ce coefficient est non nul, le degré exceptionnel est 2.",
+        "rule": {
+          "operation": "rational",
+          "expected": "2"
+        },
+        "reference": "2"
+      }
+    ],
+    "L07-04": [
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Identifier la somme a+b et le produit ab, dans cet ordre.",
+        "rule": {
+          "operation": "rational_tuple",
+          "expected": [
+            "5",
+            "6"
+          ]
+        },
+        "reference": [
+          "5",
+          "6"
+        ]
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Déduire (a−b)²=1 et retenir a−b=−1 grâce à a≤b.",
+        "rule": {
+          "operation": "rational",
+          "expected": "-1"
+        },
+        "reference": "-1"
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Donner a=2, b=3 dans l’ordre imposé.",
+        "rule": {
+          "operation": "rational_tuple",
+          "expected": [
+            "2",
+            "3"
+          ]
+        },
+        "reference": [
+          "2",
+          "3"
+        ]
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Vérifier que le couple reconstitue le polynôme x²+5x+6.",
+        "rule": {
+          "operation": "polynomial",
+          "coefficients": [
+            "6",
+            "5",
+            "1"
+          ]
+        },
+        "reference": [
+          "6",
+          "5",
+          "1"
+        ]
+      }
+    ],
+    "L07-05": [
+      {
+        "applicability": "NARRATIVE",
+        "expected_evidence": "Justifier que le reste par x−2 est P(2), par le théorème du reste ou l’identité de division."
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Calculer 8−4+7.",
+        "rule": {
+          "operation": "polynomial_value",
+          "coefficients": [
+            "7",
+            "-2",
+            "0",
+            "1"
+          ],
+          "at": "2"
+        },
+        "reference": "11"
+      },
+      {
+        "applicability": "NARRATIVE",
+        "expected_evidence": "Le reste 11 est non nul, donc x−2 ne divise pas le polynôme."
+      }
+    ],
+    "L07-06": [
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Identifier x+2 comme quotient.",
+        "rule": {
+          "operation": "polynomial",
+          "coefficients": [
+            "2",
+            "1"
+          ]
+        },
+        "reference": [
+          "2",
+          "1"
+        ]
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Retrancher le produit du dividende pour obtenir −2x+2.",
+        "rule": {
+          "operation": "polynomial",
+          "coefficients": [
+            "2",
+            "-2"
+          ]
+        },
+        "reference": [
+          "2",
+          "-2"
+        ]
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Le reste est de degré 1, strictement inférieur à 2.",
+        "rule": {
+          "operation": "rational",
+          "expected": "1"
+        },
+        "reference": "1"
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Vérifier que (x²+1)(x+2)+(−2x+2) redonne le dividende.",
+        "rule": {
+          "operation": "polynomial",
+          "coefficients": [
+            "4",
+            "-1",
+            "2",
+            "1"
+          ]
+        },
+        "reference": [
+          "4",
+          "-1",
+          "2",
+          "1"
+        ]
+      }
+    ],
+    "L07-07": [
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Évaluer P(3) comme polynôme 3+3k en k et l’annuler.",
+        "rule": {
+          "operation": "polynomial",
+          "coefficients": [
+            "3",
+            "3"
+          ]
+        },
+        "reference": [
+          "3",
+          "3"
+        ]
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Résoudre 3+3k=0.",
+        "rule": {
+          "operation": "rational",
+          "expected": "-1"
+        },
+        "reference": "-1"
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Identifier les deux racines 3 et −2 et leurs facteurs.",
+        "rule": {
+          "operation": "rational_set",
+          "expected": [
+            "3",
+            "-2"
+          ]
+        },
+        "reference": [
+          "3",
+          "-2"
+        ]
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Vérifier le produit (x−3)(x+2) et ses trois coefficients.",
+        "rule": {
+          "operation": "polynomial_product",
+          "left": [
+            "-3",
+            "1"
+          ],
+          "right": [
+            "2",
+            "1"
+          ]
+        },
+        "reference": [
+          "-6",
+          "-1",
+          "1"
+        ]
+      }
+    ],
+    "L07-08": [
+      {
+        "applicability": "NARRATIVE",
+        "expected_evidence": "Appliquer le produit nul en tenant compte du facteur carré et du facteur 2x+6."
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Donner 1 comme racine du facteur x−1.",
+        "rule": {
+          "operation": "rational",
+          "expected": "1"
+        },
+        "reference": "1"
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Donner −3 comme racine du facteur 2x+6.",
+        "rule": {
+          "operation": "rational",
+          "expected": "-3"
+        },
+        "reference": "-3"
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Donner la multiplicité de 1 puis de −3.",
+        "rule": {
+          "operation": "rational_tuple",
+          "expected": [
+            "2",
+            "1"
+          ]
+        },
+        "reference": [
+          "2",
+          "1"
+        ]
+      }
+    ],
+    "L07-09": [
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Choisir x=4 comme contre-exemple de référence; une autre valeur qui réfute convient.",
+        "rule": {
+          "operation": "rational",
+          "expected": "4"
+        },
+        "reference": "4"
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "En x=4, obtenir 0 à gauche et 32 à droite.",
+        "rule": {
+          "operation": "rational_tuple",
+          "expected": [
+            "0",
+            "32"
+          ]
+        },
+        "reference": [
+          "0",
+          "32"
+        ]
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Développer avec le terme croisé −8x.",
+        "rule": {
+          "operation": "polynomial_product",
+          "left": [
+            "-4",
+            "1"
+          ],
+          "right": [
+            "-4",
+            "1"
+          ]
+        },
+        "reference": [
+          "16",
+          "-8",
+          "1"
+        ]
+      }
+    ],
+    "L07-10": [
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Poser P=ax²+bx+c puis déduire c=2 de P(0).",
+        "rule": {
+          "operation": "rational",
+          "expected": "2"
+        },
+        "reference": "2"
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Faire apparaître a+b=2 puis a−b=4.",
+        "rule": {
+          "operation": "rational_tuple",
+          "expected": [
+            "2",
+            "4"
+          ]
+        },
+        "reference": [
+          "2",
+          "4"
+        ]
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Résoudre pour a puis b.",
+        "rule": {
+          "operation": "rational_tuple",
+          "expected": [
+            "3",
+            "-1"
+          ]
+        },
+        "reference": [
+          "3",
+          "-1"
+        ]
+      },
+      {
+        "applicability": "SYMBOLIC",
+        "expected_evidence": "Vérifier par substitution les images de 0,1,−1 dans cet ordre.",
+        "rule": {
+          "operation": "rational_tuple",
+          "expected": [
+            "2",
+            "4",
+            "6"
+          ]
+        },
+        "reference": [
+          "2",
+          "4",
+          "6"
+        ]
+      }
+    ]
+  }
+}

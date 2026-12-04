@@ -1,0 +1,384 @@
+{
+  "generated_at": "2026-12-01T22:56:10.912969+00:00",
+  "totals": {
+    "exercises": 998,
+    "summaries": 20,
+    "skills_seeded": 15,
+    "quarantined": 21,
+    "with_solution": 104,
+    "needs_solution": 894,
+    "needs_review": 998,
+    "in_program": 992
+  },
+  "per_chapter": {
+    "1": {
+      "exercises": 65,
+      "with_solution": 6,
+      "needs_solution": 59,
+      "in_program": 65,
+      "out_of_program": 0,
+      "with_hints": 2,
+      "with_criteria": 6,
+      "difficulties": {
+        "FOUNDATIONAL": 37,
+        "ADVANCED": 28
+      },
+      "needs_review": 65
+    },
+    "2": {
+      "exercises": 174,
+      "with_solution": 7,
+      "needs_solution": 167,
+      "in_program": 174,
+      "out_of_program": 0,
+      "with_hints": 4,
+      "with_criteria": 7,
+      "difficulties": {
+        "FOUNDATIONAL": 35,
+        "ADVANCED": 137,
+        "INTERMEDIATE": 2
+      },
+      "needs_review": 174
+    },
+    "3": {
+      "exercises": 119,
+      "with_solution": 16,
+      "needs_solution": 103,
+      "in_program": 119,
+      "out_of_program": 0,
+      "with_hints": 7,
+      "with_criteria": 16,
+      "difficulties": {
+        "INTERMEDIATE": 2,
+        "ADVANCED": 94,
+        "FOUNDATIONAL": 23
+      },
+      "needs_review": 119
+    },
+    "4": {
+      "exercises": 20,
+      "with_solution": 3,
+      "needs_solution": 17,
+      "in_program": 20,
+      "out_of_program": 0,
+      "with_hints": 3,
+      "with_criteria": 3,
+      "difficulties": {
+        "ADVANCED": 19,
+        "INTERMEDIATE": 1
+      },
+      "needs_review": 20
+    },
+    "5": {
+      "exercises": 91,
+      "with_solution": 9,
+      "needs_solution": 82,
+      "in_program": 91,
+      "out_of_program": 0,
+      "with_hints": 9,
+      "with_criteria": 9,
+      "difficulties": {
+        "ADVANCED": 57,
+        "FOUNDATIONAL": 31,
+        "INTERMEDIATE": 3
+      },
+      "needs_review": 91
+    },
+    "6": {
+      "exercises": 56,
+      "with_solution": 4,
+      "needs_solution": 52,
+      "in_program": 56,
+      "out_of_program": 0,
+      "with_hints": 4,
+      "with_criteria": 4,
+      "difficulties": {
+        "ADVANCED": 42,
+        "FOUNDATIONAL": 13,
+        "INTERMEDIATE": 1
+      },
+      "needs_review": 56
+    },
+    "7": {
+      "exercises": 22,
+      "with_solution": 4,
+      "needs_solution": 18,
+      "in_program": 22,
+      "out_of_program": 0,
+      "with_hints": 0,
+      "with_criteria": 4,
+      "difficulties": {
+        "ADVANCED": 19,
+        "FOUNDATIONAL": 3
+      },
+      "needs_review": 22
+    },
+    "8": {
+      "exercises": 61,
+      "with_solution": 15,
+      "needs_solution": 46,
+      "in_program": 61,
+      "out_of_program": 0,
+      "with_hints": 13,
+      "with_criteria": 15,
+      "difficulties": {
+        "FOUNDATIONAL": 35,
+        "ADVANCED": 25,
+        "EXAM_CHALLENGE": 1
+      },
+      "needs_review": 61
+    },
+    "9": {
+      "exercises": 44,
+      "with_solution": 3,
+      "needs_solution": 41,
+      "in_program": 44,
+      "out_of_program": 0,
+      "with_hints": 2,
+      "with_criteria": 3,
+      "difficulties": {
+        "ADVANCED": 24,
+        "INTERMEDIATE": 1,
+        "FOUNDATIONAL": 19
+      },
+      "needs_review": 44
+    },
+    "10": {
+      "exercises": 82,
+      "with_solution": 4,
+      "needs_solution": 78,
+      "in_program": 76,
+      "out_of_program": 6,
+      "with_hints": 1,
+      "with_criteria": 4,
+      "difficulties": {
+        "FOUNDATIONAL": 47,
+        "ADVANCED": 33,
+        "INTERMEDIATE": 2
+      },
+      "needs_review": 82
+    },
+    "11": {
+      "exercises": 44,
+      "with_solution": 3,
+      "needs_solution": 41,
+      "in_program": 44,
+      "out_of_program": 0,
+      "with_hints": 3,
+      "with_criteria": 3,
+      "difficulties": {
+        "ADVANCED": 23,
+        "FOUNDATIONAL": 18,
+        "EXAM_CHALLENGE": 3
+      },
+      "needs_review": 44
+    },
+    "12": {
+      "exercises": 29,
+      "with_solution": 11,
+      "needs_solution": 18,
+      "in_program": 29,
+      "out_of_program": 0,
+      "with_hints": 8,
+      "with_criteria": 11,
+      "difficulties": {
+        "INTERMEDIATE": 1,
+        "FOUNDATIONAL": 10,
+        "ADVANCED": 18
+      },
+      "needs_review": 29
+    },
+    "13": {
+      "exercises": 44,
+      "with_solution": 5,
+      "needs_solution": 39,
+      "in_program": 44,
+      "out_of_program": 0,
+      "with_hints": 4,
+      "with_criteria": 5,
+      "difficulties": {
+        "ADVANCED": 30,
+        "INTERMEDIATE": 7,
+        "FOUNDATIONAL": 7
+      },
+      "needs_review": 44
+    },
+    "14": {
+      "exercises": 14,
+      "with_solution": 2,
+      "needs_solution": 12,
+      "in_program": 14,
+      "out_of_program": 0,
+      "with_hints": 1,
+      "with_criteria": 2,
+      "difficulties": {
+        "ADVANCED": 12,
+        "INTERMEDIATE": 2
+      },
+      "needs_review": 14
+    },
+    "15": {
+      "exercises": 17,
+      "with_solution": 3,
+      "needs_solution": 14,
+      "in_program": 17,
+      "out_of_program": 0,
+      "with_hints": 0,
+      "with_criteria": 3,
+      "difficulties": {
+        "ADVANCED": 10,
+        "FOUNDATIONAL": 6,
+        "EXAM_CHALLENGE": 1
+      },
+      "needs_review": 17
+    },
+    "cross": {
+      "exercises": 116,
+      "with_solution": 9,
+      "needs_solution": 107,
+      "in_program": 116,
+      "out_of_program": 0,
+      "with_hints": 4,
+      "with_criteria": 9,
+      "difficulties": {
+        "INTERMEDIATE": 2,
+        "FOUNDATIONAL": 10,
+        "ADVANCED": 29,
+        "EXAM_CHALLENGE": 75
+      },
+      "needs_review": 116
+    }
+  },
+  "exit_gate": {
+    "all_15_chapters_ingested": true,
+    "chapters_with_10plus_exercises": [
+      1,
+      7,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "sympy_gate_pass": false,
+    "sympy_per_chapter": {
+      "1": {
+        "rate_pct": 0.0,
+        "symbolic": 2,
+        "symbolic_ok": 0,
+        "not_applicable": 4,
+        "gate": "PENDING_SOLUTIONS"
+      },
+      "2": {
+        "rate_pct": 0.0,
+        "symbolic": 3,
+        "symbolic_ok": 0,
+        "not_applicable": 4,
+        "gate": "PENDING_SOLUTIONS"
+      },
+      "3": {
+        "rate_pct": 0.0,
+        "symbolic": 2,
+        "symbolic_ok": 0,
+        "not_applicable": 14,
+        "gate": "NARRATIVE_DOMINATED_REPORT_ONLY"
+      },
+      "4": {
+        "symbolic": 0,
+        "symbolic_ok": 0,
+        "not_applicable": 3,
+        "gate": "NO_SYMBOLIC_CONTENT"
+      },
+      "5": {
+        "rate_pct": 14.3,
+        "symbolic": 7,
+        "symbolic_ok": 1,
+        "not_applicable": 2,
+        "gate": "FAIL"
+      },
+      "6": {
+        "rate_pct": 0.0,
+        "symbolic": 2,
+        "symbolic_ok": 0,
+        "not_applicable": 2,
+        "gate": "NARRATIVE_DOMINATED_REPORT_ONLY"
+      },
+      "7": {
+        "rate_pct": 100.0,
+        "symbolic": 3,
+        "symbolic_ok": 3,
+        "not_applicable": 1,
+        "gate": "PASS"
+      },
+      "8": {
+        "rate_pct": 61.5,
+        "symbolic": 13,
+        "symbolic_ok": 8,
+        "not_applicable": 2,
+        "gate": "FAIL"
+      },
+      "9": {
+        "rate_pct": 0.0,
+        "symbolic": 2,
+        "symbolic_ok": 0,
+        "not_applicable": 1,
+        "gate": "PENDING_SOLUTIONS"
+      },
+      "10": {
+        "rate_pct": 0.0,
+        "symbolic": 4,
+        "symbolic_ok": 0,
+        "not_applicable": 0,
+        "gate": "PENDING_SOLUTIONS"
+      },
+      "11": {
+        "rate_pct": 33.3,
+        "symbolic": 3,
+        "symbolic_ok": 1,
+        "not_applicable": 0,
+        "gate": "FAIL"
+      },
+      "12": {
+        "rate_pct": 0.0,
+        "symbolic": 5,
+        "symbolic_ok": 0,
+        "not_applicable": 6,
+        "gate": "NARRATIVE_DOMINATED_REPORT_ONLY"
+      },
+      "13": {
+        "rate_pct": 0.0,
+        "symbolic": 1,
+        "symbolic_ok": 0,
+        "not_applicable": 4,
+        "gate": "PENDING_SOLUTIONS"
+      },
+      "14": {
+        "symbolic": 0,
+        "symbolic_ok": 0,
+        "not_applicable": 2,
+        "gate": "NO_SYMBOLIC_CONTENT"
+      },
+      "15": {
+        "rate_pct": 50.0,
+        "symbolic": 2,
+        "symbolic_ok": 1,
+        "not_applicable": 1,
+        "gate": "FAIL"
+      }
+    },
+    "exercises_with_hints": 65,
+    "exercises_needing_hint_authoring": 989,
+    "golden_set_cases": 70,
+    "golden_set_target_met": true,
+    "published_only_validated": true,
+    "quarantine_count": 21
+  }
+}

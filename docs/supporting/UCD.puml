@@ -1,0 +1,113 @@
+@startuml
+!theme plain
+skinparam dpi 240
+skinparam shadowing false
+skinparam roundcorner 8
+left to right direction
+
+' Styling
+skinparam actor {
+    BackgroundColor #E8EEF8
+    BorderColor #29417A
+    FontName "Segoe UI", Arial, sans-serif
+    FontSize 13
+    FontStyle bold
+}
+
+skinparam usecase {
+    BackgroundColor #FFFFFF
+    BorderColor #29417A
+    BorderThickness 1.2
+    ArrowColor #29417A
+    FontName "Segoe UI", Arial, sans-serif
+    FontSize 12
+    ArrowFontSize 11
+    ArrowFontColor #444444
+}
+
+skinparam rectangle {
+    BackgroundColor #FAFCFF
+    BorderColor #29417A
+    BorderThickness 1.5
+    FontName "Segoe UI", Arial, sans-serif
+    FontSize 14
+    FontStyle bold
+    FontColor #29417A
+}
+
+' ====================================================================
+' ACTORS (Both on Left - No Stereotype Labels on Top)
+' ====================================================================
+actor "Student" as student
+actor "Professor" as professor
+actor "Admin" as admin
+rectangle "<<actor>>\nAI Agent" as aiagent
+
+
+' ====================================================================
+' SYSTEM BOUNDARY (Single Boundary - Sequential UC01 to UC15)
+' ====================================================================
+rectangle "AI Tutoring Platform" {
+
+    ' --- Student Functional Capabilities ---
+    usecase "UC01: Browse Curriculum Syllabus" as UC01
+    usecase "UC02: Filter Out-of-Program Topics" as UC02
+    usecase "UC03: Inspect Prerequisite Skill Graph" as UC03
+    usecase "UC04: Consult Concept Summaries\n& Worked Examples" as UC04
+
+    usecase "UC05: Solve Practice Exercise in Steps" as UC05
+    usecase "UC06: Request Progressive Hint" as UC06
+
+    usecase "UC16: Surrender & View Solution" as UC16
+    usecase "UC07: Submit Ordered Steps for AI Grading" as UC07
+    usecase "UC08: Verify Symbolic Equivalence\n(SymPy Engine)" as UC08
+    usecase "UC09: Receive Line-by-Line\nBarème Scoring" as UC09
+    usecase "UC10: Review Error Feedback or\nProvisional Mark and Reason" as UC10
+
+    usecase "UC11: Consult Skill Mastery Dashboard" as UC11
+    usecase "UC12: Diagnose Weak Prerequisite Concepts" as UC12
+
+    ' --- Content Validator (Professor) Functional Capabilities ---
+    usecase "UC13: Manage Curriculum Nodes\n& Prerequisites" as UC13
+    usecase "UC14: Curate Question & Exercise Bank" as UC14
+    usecase "UC15: Configure Examination Barèmes" as UC15
+    ' --- Admin Functional Capabilities ---
+    usecase "UC17: Manage users and accounts" as UC17
+    
+}
+
+' ====================================================================
+' STUDENT RELATIONSHIPS
+' ====================================================================
+student -- UC01
+student -- UC04
+student -- UC05
+student -- UC07
+student -- UC11
+
+' Extensions & Includes
+UC01 <.down. UC02 : <<extends>>\n[filter active]
+UC01 <.down. UC03 : <<extends>>\n[view graph]
+
+UC05 <.down. UC06 : <<extends>>\n[on demand]
+
+UC05 <.down. UC16 : <<extends>>\n[explicit surrender]
+UC07 ..> UC08 : <<includes>>
+UC07 ..> UC09 : <<includes>>
+UC09 <.down. UC10 : <<extends>>\n[error or uncertain step]
+
+UC11 <.down. UC12 : <<extends>>\n[weak skill identified]
+
+' ====================================================================
+' CONTENT VALIDATOR (ADMIN) RELATIONSHIPS (From Left)
+' ====================================================================
+professor -- UC13
+professor -- UC14
+professor -- UC15
+
+
+UC07 ---- aiagent
+UC10 -- aiagent
+
+admin -- UC17
+@enduml

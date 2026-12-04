@@ -1,0 +1,26 @@
+================================================================
+PHASE 0 PIPELINE AUDIT REPORT
+================================================================
+Exercises: 998 | with solution: 104 | needs solution: 894
+Summaries: 20 | Skills seeded: 15 | Quarantined: 21
+
+Per chapter:
+  ch 1: ex= 65 sol=  6 hints=  2 criteria=  6 sympy=0.0%(PENDING_SOLUTIONS)
+  ch 2: ex=174 sol=  7 hints=  4 criteria=  7 sympy=0.0%(PENDING_SOLUTIONS)
+  ch 3: ex=119 sol= 16 hints=  7 criteria= 16 sympy=0.0%(NARRATIVE_DOMINATED_REPORT_ONLY)
+  ch 4: ex= 20 sol=  3 hints=  3 criteria=  3 sympy=n/a%(NO_SYMBOLIC_CONTENT)
+  ch 5: ex= 91 sol=  9 hints=  9 criteria=  9 sympy=14.3%(FAIL)
+  ch 6: ex= 56 sol=  4 hints=  4 criteria=  4 sympy=0.0%(NARRATIVE_DOMINATED_REPORT_ONLY)
+  ch 7: ex= 22 sol=  4 hints=  0 criteria=  4 sympy=100.0%(PASS)
+  ch 8: ex= 61 sol= 15 hints= 13 criteria= 15 sympy=61.5%(FAIL)
+  ch 9: ex= 44 sol=  3 hints=  2 criteria=  3 sympy=0.0%(PENDING_SOLUTIONS)
+  ch10: ex= 82 sol=  4 hints=  1 criteria=  4 sympy=0.0%(PENDING_SOLUTIONS)
+  ch11: ex= 44 sol=  3 hints=  3 criteria=  3 sympy=33.3%(FAIL)
+  ch12: ex= 29 sol= 11 hints=  8 criteria= 11 sympy=0.0%(NARRATIVE_DOMINATED_REPORT_ONLY)
+  ch13: ex= 44 sol=  5 hints=  4 criteria=  5 sympy=0.0%(PENDING_SOLUTIONS)
+  ch14: ex= 14 sol=  2 hints=  1 criteria=  2 sympy=n/a%(NO_SYMBOLIC_CONTENT)
+  ch15: ex= 17 sol=  3 hints=  0 criteria=  3 sympy=50.0%(FAIL)
+
+Sympy gate pass: False
+Golden set: 70/50
+All 15 chapters: True

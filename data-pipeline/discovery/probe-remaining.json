@@ -1,0 +1,702 @@
+[
+  {
+    "url": "https://www.alloschool.com/element/98531",
+    "reason": "ch1_summary",
+    "resource_id": "alloschool-element-98531"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98481",
+    "reason": "ch1_mixed_course_exercises",
+    "resource_id": "alloschool-element-98481"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98533",
+    "reason": "ch1_corrected_exercises",
+    "resource_id": "alloschool-element-98533"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98535",
+    "reason": "ch1_uncorrected_exercises",
+    "resource_id": "alloschool-element-98535"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98517",
+    "reason": "ch2_summary",
+    "resource_id": "alloschool-element-98517"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98477",
+    "reason": "ch2_mixed_course_exercises",
+    "resource_id": "alloschool-element-98477"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99326",
+    "reason": "ch2_method_sheet",
+    "resource_id": "alloschool-element-99326"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58063",
+    "reason": "ch2_exercise_series",
+    "resource_id": "alloschool-element-58063"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58064",
+    "reason": "ch2_series_correction",
+    "resource_id": "alloschool-element-58064"
+  },
+  {
+    "url": "https://www.alloschool.com/element/118040",
+    "reason": "ch2_corrected_exercises",
+    "resource_id": "alloschool-element-118040"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98519",
+    "reason": "ch2_uncorrected_exercises",
+    "resource_id": "alloschool-element-98519"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98589",
+    "reason": "ch3_summary",
+    "resource_id": "alloschool-element-98589"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98497",
+    "reason": "ch3_mixed_course_exercises",
+    "resource_id": "alloschool-element-98497"
+  },
+  {
+    "url": "https://www.alloschool.com/element/84206",
+    "reason": "ch3_exercise_series",
+    "resource_id": "alloschool-element-84206"
+  },
+  {
+    "url": "https://www.alloschool.com/element/84208",
+    "reason": "ch3_series_correction",
+    "resource_id": "alloschool-element-84208"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98599",
+    "reason": "ch3_corrected_exercises",
+    "resource_id": "alloschool-element-98599"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58087",
+    "reason": "ch3_uncorrected_exercises",
+    "resource_id": "alloschool-element-58087"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98607",
+    "reason": "ch4_summary",
+    "resource_id": "alloschool-element-98607"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98499",
+    "reason": "ch4_mixed_course_exercises",
+    "resource_id": "alloschool-element-98499"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98609",
+    "reason": "ch4_corrected_exercises",
+    "resource_id": "alloschool-element-98609"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58096",
+    "reason": "ch4_uncorrected_exercises",
+    "resource_id": "alloschool-element-58096"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98537",
+    "reason": "ch5_summary",
+    "resource_id": "alloschool-element-98537"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98483",
+    "reason": "ch5_mixed_course_exercises",
+    "resource_id": "alloschool-element-98483"
+  },
+  {
+    "url": "https://www.alloschool.com/element/84807",
+    "reason": "ch5_exercise_series",
+    "resource_id": "alloschool-element-84807"
+  },
+  {
+    "url": "https://www.alloschool.com/element/84818",
+    "reason": "ch5_series_correction",
+    "resource_id": "alloschool-element-84818"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98539",
+    "reason": "ch5_corrected_exercises",
+    "resource_id": "alloschool-element-98539"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98541",
+    "reason": "ch5_uncorrected_exercises",
+    "resource_id": "alloschool-element-98541"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98615",
+    "reason": "ch6_summary",
+    "resource_id": "alloschool-element-98615"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98501",
+    "reason": "ch6_mixed_course_exercises",
+    "resource_id": "alloschool-element-98501"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98617",
+    "reason": "ch6_corrected_exercises",
+    "resource_id": "alloschool-element-98617"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58100",
+    "reason": "ch6_uncorrected_exercises",
+    "resource_id": "alloschool-element-58100"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98575",
+    "reason": "ch8_summary",
+    "resource_id": "alloschool-element-98575"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98487",
+    "reason": "ch8_mixed_course_exercises",
+    "resource_id": "alloschool-element-98487"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98563",
+    "reason": "ch8_corrected_exercises",
+    "resource_id": "alloschool-element-98563"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98565",
+    "reason": "ch8_uncorrected_exercises",
+    "resource_id": "alloschool-element-98565"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98707",
+    "reason": "ch9_summary",
+    "resource_id": "alloschool-element-98707"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98705",
+    "reason": "ch9_mixed_course_exercises",
+    "resource_id": "alloschool-element-98705"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98701",
+    "reason": "ch9_exercise_series",
+    "resource_id": "alloschool-element-98701"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98703",
+    "reason": "ch9_series_correction",
+    "resource_id": "alloschool-element-98703"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98709",
+    "reason": "ch9_corrected_exercises",
+    "resource_id": "alloschool-element-98709"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98713",
+    "reason": "ch9_uncorrected_exercises",
+    "resource_id": "alloschool-element-98713"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98673",
+    "reason": "ch10_summary",
+    "resource_id": "alloschool-element-98673"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98511",
+    "reason": "ch10_mixed_course_exercises",
+    "resource_id": "alloschool-element-98511"
+  },
+  {
+    "url": "https://www.alloschool.com/element/84820",
+    "reason": "ch10_exercise_series",
+    "resource_id": "alloschool-element-84820"
+  },
+  {
+    "url": "https://www.alloschool.com/element/84824",
+    "reason": "ch10_series_correction",
+    "resource_id": "alloschool-element-84824"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98687",
+    "reason": "ch10_corrected_exercises",
+    "resource_id": "alloschool-element-98687"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98693",
+    "reason": "ch10_uncorrected_exercises",
+    "resource_id": "alloschool-element-98693"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98653",
+    "reason": "ch11_summary",
+    "resource_id": "alloschool-element-98653"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98507",
+    "reason": "ch11_mixed_course_exercises",
+    "resource_id": "alloschool-element-98507"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58116",
+    "reason": "ch11_exercise_series",
+    "resource_id": "alloschool-element-58116"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58117",
+    "reason": "ch11_series_correction",
+    "resource_id": "alloschool-element-58117"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98655",
+    "reason": "ch11_corrected_exercises",
+    "resource_id": "alloschool-element-98655"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98657",
+    "reason": "ch11_uncorrected_exercises",
+    "resource_id": "alloschool-element-98657"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98629",
+    "reason": "ch12_summary",
+    "resource_id": "alloschool-element-98629"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98503",
+    "reason": "ch12_mixed_course_exercises",
+    "resource_id": "alloschool-element-98503"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98631",
+    "reason": "ch12_corrected_exercises",
+    "resource_id": "alloschool-element-98631"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98633",
+    "reason": "ch12_uncorrected_exercises",
+    "resource_id": "alloschool-element-98633"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98637",
+    "reason": "ch13_summary",
+    "resource_id": "alloschool-element-98637"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98505",
+    "reason": "ch13_mixed_course_exercises",
+    "resource_id": "alloschool-element-98505"
+  },
+  {
+    "url": "https://www.alloschool.com/element/84804",
+    "reason": "ch13_exercise_series",
+    "resource_id": "alloschool-element-84804"
+  },
+  {
+    "url": "https://www.alloschool.com/element/84814",
+    "reason": "ch13_series_correction",
+    "resource_id": "alloschool-element-84814"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98639",
+    "reason": "ch13_corrected_exercises",
+    "resource_id": "alloschool-element-98639"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58112",
+    "reason": "ch13_uncorrected_exercises",
+    "resource_id": "alloschool-element-58112"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98715",
+    "reason": "ch14_summary",
+    "resource_id": "alloschool-element-98715"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98719",
+    "reason": "ch14_corrected_exercises",
+    "resource_id": "alloschool-element-98719"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98723",
+    "reason": "ch14_uncorrected_exercises",
+    "resource_id": "alloschool-element-98723"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98717",
+    "reason": "ch15_summary",
+    "resource_id": "alloschool-element-98717"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98729",
+    "reason": "ch15_exercise_series",
+    "resource_id": "alloschool-element-98729"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98731",
+    "reason": "ch15_series_correction",
+    "resource_id": "alloschool-element-98731"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98721",
+    "reason": "ch15_corrected_exercises",
+    "resource_id": "alloschool-element-98721"
+  },
+  {
+    "url": "https://www.alloschool.com/element/98725",
+    "reason": "ch15_uncorrected_exercises",
+    "resource_id": "alloschool-element-98725"
+  },
+  {
+    "url": "https://www.alloschool.com/element/130239",
+    "reason": "cross_chapter_unclassified",
+    "resource_id": "alloschool-element-130239"
+  },
+  {
+    "url": "https://www.alloschool.com/element/132278",
+    "reason": "cross_chapter_unclassified",
+    "resource_id": "alloschool-element-132278"
+  },
+  {
+    "url": "https://www.alloschool.com/element/133222",
+    "reason": "cross_chapter_unclassified",
+    "resource_id": "alloschool-element-133222"
+  },
+  {
+    "url": "https://www.alloschool.com/element/135008",
+    "reason": "cross_chapter_unclassified",
+    "resource_id": "alloschool-element-135008"
+  },
+  {
+    "url": "https://www.alloschool.com/element/135859",
+    "reason": "cross_chapter_unclassified",
+    "resource_id": "alloschool-element-135859"
+  },
+  {
+    "url": "https://www.alloschool.com/element/136174",
+    "reason": "cross_chapter_unclassified",
+    "resource_id": "alloschool-element-136174"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99298",
+    "reason": "cross_chapter_prerequisite_revision",
+    "resource_id": "alloschool-element-99298"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99300",
+    "reason": "cross_chapter_prerequisite_revision",
+    "resource_id": "alloschool-element-99300"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99302",
+    "reason": "cross_chapter_prerequisite_revision",
+    "resource_id": "alloschool-element-99302"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99304",
+    "reason": "cross_chapter_prerequisite_revision",
+    "resource_id": "alloschool-element-99304"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99306",
+    "reason": "cross_chapter_prerequisite_revision",
+    "resource_id": "alloschool-element-99306"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99308",
+    "reason": "cross_chapter_prerequisite_revision",
+    "resource_id": "alloschool-element-99308"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99310",
+    "reason": "cross_chapter_prerequisite_revision",
+    "resource_id": "alloschool-element-99310"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99312",
+    "reason": "cross_chapter_prerequisite_revision",
+    "resource_id": "alloschool-element-99312"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99314",
+    "reason": "cross_chapter_prerequisite_revision",
+    "resource_id": "alloschool-element-99314"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99316",
+    "reason": "cross_chapter_prerequisite_revision",
+    "resource_id": "alloschool-element-99316"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99318",
+    "reason": "cross_chapter_prerequisite_revision",
+    "resource_id": "alloschool-element-99318"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99320",
+    "reason": "cross_chapter_prerequisite_revision",
+    "resource_id": "alloschool-element-99320"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99322",
+    "reason": "cross_chapter_prerequisite_revision",
+    "resource_id": "alloschool-element-99322"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99324",
+    "reason": "cross_chapter_unclassified",
+    "resource_id": "alloschool-element-99324"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58145",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58145"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58146",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58146"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58147",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58147"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58148",
+    "reason": "cross_chapter_test_correction",
+    "resource_id": "alloschool-element-58148"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58149",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58149"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58150",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58150"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58151",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58151"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58152",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58152"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58153",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58153"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58155",
+    "reason": "cross_chapter_test_correction",
+    "resource_id": "alloschool-element-58155"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58156",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58156"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58157",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58157"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58158",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58158"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58159",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58159"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58160",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58160"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58161",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58161"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58162",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58162"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58163",
+    "reason": "cross_chapter_test_correction",
+    "resource_id": "alloschool-element-58163"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58164",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58164"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58892",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58892"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58893",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58893"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58894",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58894"
+  },
+  {
+    "url": "https://www.alloschool.com/element/78421",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-78421"
+  },
+  {
+    "url": "https://www.alloschool.com/element/78423",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-78423"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58895",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58895"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58896",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58896"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58897",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58897"
+  },
+  {
+    "url": "https://www.alloschool.com/element/78425",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-78425"
+  },
+  {
+    "url": "https://www.alloschool.com/element/78427",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-78427"
+  },
+  {
+    "url": "https://www.alloschool.com/element/78429",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-78429"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58898",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58898"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58899",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58899"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58900",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58900"
+  },
+  {
+    "url": "https://www.alloschool.com/element/78431",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-78431"
+  },
+  {
+    "url": "https://www.alloschool.com/element/99378",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-99378"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58165",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58165"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58166",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58166"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58167",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58167"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58168",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58168"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58901",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58901"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58902",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58902"
+  },
+  {
+    "url": "https://www.alloschool.com/element/78433",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-78433"
+  },
+  {
+    "url": "https://www.alloschool.com/element/78435",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-78435"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58903",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58903"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58904",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58904"
+  },
+  {
+    "url": "https://www.alloschool.com/element/78437",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-78437"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58905",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58905"
+  },
+  {
+    "url": "https://www.alloschool.com/element/58906",
+    "reason": "cross_chapter_test_paper",
+    "resource_id": "alloschool-element-58906"
+  },
+  {
+    "url": "https://www.alloschool.com/element/130068",
+    "reason": "retry_connection_error",
+    "resource_id": "alloschool-element-130068"
+  }
+]

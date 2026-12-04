@@ -1,0 +1,8 @@
+<map id="03_PROGRESSIVE_HINTS_map" name="03_PROGRESSIVE_HINTS_map">
+<area shape="rect" id="id1" href="level" title="level" alt="" coords="402,803,436,831"/>
+<area shape="rect" id="id2" href="level" title="level" alt="" coords="270,887,305,915"/>
+<area shape="rect" id="id3" href="safe" title="safe" alt="" coords="421,1583,528,1611"/>
+<area shape="rect" id="id4" href="failure" title="failure" alt="" coords="289,1804,519,1832"/>
+<area shape="rect" id="id5" href="exercise" title="exercise" alt="" coords="457,582,942,610"/>
+<area shape="rect" id="id6" href="context" title="context" alt="" coords="457,1256,950,1284"/>
+</map>

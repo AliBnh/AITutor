@@ -1,0 +1,2038 @@
+{
+  "f42323826835ca7aba10c7f5816f9984bfc1598cad94bd67bbc4718a1256c185": {
+    "2": {
+      "pages": [
+        1
+      ],
+      "statement": "Déterminer un polynôme $P$ de degré 2 tel que $P(0)=5$, $P(1)=5$ et $P(-2)=3$.",
+      "solution": "Posons $P(x)=ax^{2}+bx+c$. L’égalité en zéro impose $c=5$. L’égalité en 1 impose $a+b=0$. Celle en −2 donne $4a-2b=-2$. En remplaçant $b=-a$, on obtient $6a=-2$, donc $a=-\\frac{1}{3}$ et $b=\\frac{1}{3}$. Ainsi $P(x)=-\\frac{1}{3}x^{2}+\\frac{1}{3}x+5$.",
+      "review": "Transcribed against the rendered page. The exact quadratic verifier checks the unique candidate at all three distinct input points.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "1": {
+      "pages": [
+        1
+      ],
+      "statement": "Pour $a\\in\\mathbb{R}$, déterminer lesquelles des expressions suivantes sont des polynômes, puis donner les degrés : $P(x)=\\frac{x^3}{4}+\\frac{\\sqrt{2}}{2}x^2-\\sqrt{3}$, $Q(x)=2x^2-x-\\sqrt{x}$, $R(x)=5|x|^2+4|x|-5$, $M(x)=\\frac{5}{3} x^2+x+2-7x^4$, $N(x)=x^2+\\frac1x+3$, $O(x)=4$ et $E(x)=(a-1)x^4+x^2+x+1$.",
+      "solution": "Les polynômes sont $P$, $M$, $O$ et $E$. Leurs degrés sont respectivement $3$, $4$, $0$ et, pour $E$, $4$ si $a\\ne1$ ou $2$ si $a=1$. Les termes dominants sont non nuls dans chaque cas. $Q$ et $N$ ne sont pas définis sur tout le domaine réel. Pour $R$, si $R$ était polynomial, alors $\\frac{R(x)-5x^2+5}{4}$ serait un polynôme égal à $x$ pour tout $x\\ge0$ et à $-x$ pour tout $x<0$. Le premier cas imposerait l’égalité avec $x$ partout, car un polynôme non nul n’a qu’un nombre fini de racines. Cela contredit le second cas.",
+      "review": "The absolute-value term is verified by comparing the polynomial identities on the two half-lines.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "3": {
+      "pages": [
+        1
+      ],
+      "statement": "Comparer $P(x)=2x^3-2x^2+x-3$, $Q(x)=2x^2(x-2)+(x-1)(2x+3)$ et $R(x)=2x^3+3x^2-2x-3$.",
+      "solution": "On développe $(x-1)(2x+3)=2x^2+x-3$. Donc $Q(x)=2x^3-2x^2+x-3=P(x)$. Le coefficient de $x^2$ de $R$ vaut $3$, tandis que celui de $P$ vaut $-2$. Ainsi $R$ est différent de $P$ et de $Q$.",
+      "review": "Statement checked against the rendered page; solution independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "4": {
+      "pages": [
+        1
+      ],
+      "statement": "Pour $P(x)=x^4-2x^3+x^2-1$ et $Q(x)=ax^5+(b+c)x^4+(c+d)x^3+dx^2+e$, déterminer les cinq coefficients pour que $P=Q$.",
+      "solution": "L’identification impose $a=0$, $b+c=1$, $c+d=-2$, $d=1$ et $e=-1$. Ainsi $c=-3$ et $b=4$. En substituant, on retrouve $Q(x)=x^4-2x^3+x^2-1$.",
+      "review": "The source includes e in Q but omits it from the stated list; the reconstruction asks for all five coefficients and determines e explicitly.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "5": {
+      "pages": [
+        1
+      ],
+      "statement": "Déterminer $a,b,c$ pour que $(2x^2-3x+1)(ax^2+bx+c)=12x^4-36x^3+47x^2-30x+7$.",
+      "solution": "Le terme dominant impose $2a=12$, donc $a=6$. Le coefficient de $x^3$ impose $2b-3a=-36$, donc $b=-9$. La constante impose $c=7$. Les deux coefficients restants valent $a-3b+2c=47$ et $b-3c=-30$.",
+      "review": "The source's intermediate result a=0 contradicts its equation 2a=12; the corrected solution uses a=6 and verifies all coefficients.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "6": {
+      "pages": [
+        2
+      ],
+      "statement": "Comparer les deux polynômes dans chaque cas : 1) $P(x)=x^3+2x^2(x-1)+x$ et $Q(x)=x^2(3x-2)+x$. 2) $P(x)=(x-1)^3$ et $Q(x)=x^3-3x^2-3x+1$.",
+      "solution": "1) Les deux expressions se réduisent à $3x^3-2x^2+x$. 2) Le développement donne $P(x)=x^3-3x^2+3x-1$. Le coefficient de $x$ vaut $3$ pour $P$ et $-3$ pour $Q$; ils sont donc différents.",
+      "review": "Statement checked against the rendered page; solution independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "7": {
+      "pages": [
+        2
+      ],
+      "statement": "I) Calculer $P+Q$, $P-Q$ et $3P-2Q$ pour : 1) $P(x)=x^3+2x^2-1$, $Q(x)=3x^4-x^3+x$; 2) $P(x)=x^5-x^2+3$, $Q(x)=-x^5+x^2-5$. II) Calculer $PQ$ et $P^2$ et comparer $\\deg(PQ)$ à $\\deg(P)+\\deg(Q)$ pour : 1) $P(x)=x^2-1$, $Q(x)=x^2+2x-3$; 2) $P(x)=x^4-x^2+2$, $Q(x)=3x+2$.",
+      "solution": "I.1) En regroupant les puissances, on obtient $3x^4+2x^2+x-1$, $-3x^4+2x^3+2x^2-x-1$ et $-6x^4+5x^3+6x^2-2x-3$. I.2) On obtient $-2$, $2x^5-2x^2+8$ et $5x^5-5x^2+19$. II.1) Le produit vaut $x^4+2x^3-4x^2-2x+3$; le carré vaut $x^4-2x^2+1$. Le degré du produit est $4$, somme de $2$ et $2$. II.2) Le produit vaut $3x^5+2x^4-3x^3-2x^2+6x+4$; le carré vaut $x^8-2x^6+5x^4-4x^2+4$. Le degré du produit est $5$, somme de $4$ et $1$.",
+      "review": "The rendered source has a wrong expansion for II.1; all products were recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "8": {
+      "pages": [
+        2
+      ],
+      "statement": "Pour $P(x)=x^3-2x^2-5x+6$, déterminer lesquels de $1,2,3,-2$ sont des racines.",
+      "solution": "Les évaluations donnent $P(1)=0$, $P(2)=-4$, $P(3)=0$ et $P(-2)=0$. Donc, dans la liste, $1$, $3$ et $-2$ sont des racines; $2$ ne l’est pas.",
+      "review": "Statement checked against the rendered page; solution independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "9": {
+      "pages": [
+        2
+      ],
+      "statement": "Soit $P(x)=x^3-2x^2-5x+6$. Vérifier que $1$ est racine, puis factoriser $P$.",
+      "solution": "$P(1)=1-2-5+6=0$. En divisant par $x-1$, on trouve le quotient $x^2-x-6$. Ce quotient vaut $(x-3)(x+2)$, donc $P(x)=(x-1)(x-3)(x+2)$.",
+      "review": "The rendered source solves a different polynomial after the question. The solution here was recomputed from the actual question.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "10": {
+      "pages": [
+        2,
+        3
+      ],
+      "statement": "Soit $P(x)=x^3+3x^2-2x-6$. Calculer $P(-3)$, expliquer la conséquence et déterminer $Q$ tel que $P(x)=(x+3)Q(x)$.",
+      "solution": "$P(-3)=-27+27+6-6=0$, donc $x+3$ divise $P$. En regroupant, $P(x)=x^2(x+3)-2(x+3)$. On en déduit $Q(x)=x^2-2$.",
+      "review": "Statement checked against the rendered page; solution independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "11": {
+      "pages": [
+        3
+      ],
+      "statement": "Soit $P(x)=2x^3-5x^2-4x+3$. Montrer que $x-3$ divise $P$ et factoriser $P$ en facteurs du premier degré.",
+      "solution": "$P(3)=54-45-12+3=0$. Le quotient de la division par $x-3$ est $2x^2+x-1$, qui vaut $(2x-1)(x+1)$. Donc $P(x)=(x-3)(2x-1)(x+1)$.",
+      "review": "Statement checked against the rendered page; solution independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "12": {
+      "pages": [
+        3
+      ],
+      "statement": "Pour $P(x)=x^3-2x^2-5x+6$, déterminer le quotient $Q$ et le reste de la division par $x+2$. Montrer que $x-3$ divise $Q$, et factoriser $P$ en facteurs du premier degré.",
+      "solution": "La division donne $Q(x)=x^2-4x+3$ et un reste nul, vérifiés en développant $(x+2)(x^2-4x+3)$. Comme $Q(3)=9-12+3=0$, $x-3$ divise $Q$. En réduisant $Q(x)=(x-3)(x-1)$, on obtient $P(x)=(x+2)(x-3)(x-1)$.",
+      "review": "Statement checked against the rendered page; solution independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "13": {
+      "pages": [
+        3,
+        4
+      ],
+      "statement": "Soit $P(x)=x^3-3x^2-6x+8$. Vérifier que $1$ est racine; déterminer le quotient $Q$ par $x-1$; prouver que $-2$ est racine de $Q$; factoriser $P$ et résoudre $P(x)=0$.",
+      "solution": "$P(1)=1-3-6+8=0$. Le quotient est $Q(x)=x^2-2x-8$. On vérifie $Q(-2)=4+4-8=0$ et, en développant, $Q(x)=(x+2)(x-4)$. D’où $P(x)=(x-1)(x+2)(x-4)$; les solutions sont $-2$, $1$ et $4$.",
+      "review": "Statement checked against the rendered page; solution independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "14": {
+      "pages": [
+        4
+      ],
+      "statement": "Soit $P(x)=2x^3+3x^2+ax+b$. Trouver $a,b$ pour que $x-2$ divise $P$ et que le reste de la division par $x-1$ soit $-12$. Factoriser alors $P$.",
+      "solution": "$P(2)=0$ impose $2a+b=-28$. $P(1)=-12$ impose $a+b=-17$. La différence donne $a=-11$, puis $b=-6$. Ainsi $P(x)=(x-2)(2x^2+7x+3)=(x-2)(2x+1)(x+3)$.",
+      "review": "The source has an erroneous intermediate minus sign in the relation at x=1; the reconstruction follows P(1)=-12.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "15": {
+      "pages": [
+        4,
+        5
+      ],
+      "statement": "Soit $P(x)=x^3-3x+2$. Calculer $P(1)$, trouver le quotient par $x-1$ et montrer que $P(x)=(x+2)(x-1)^2$. Pour $1<\\alpha<2$, encadrer $\\alpha+2$, $(\\alpha-1)^2$ et $P(\\alpha)$.",
+      "solution": "$P(1)=0$, et le quotient est $x^2+x-2=(x+2)(x-1)$. Donc $P(x)=(x+2)(x-1)^2$. Pour $1<\\alpha<2$, on a $3<\\alpha+2<4$ et $0<(\\alpha-1)^2<1$. Les deux facteurs sont positifs, donc $0<P(\\alpha)<4$.",
+      "review": "Statement checked against the rendered page; solution independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "16": {
+      "pages": [
+        5
+      ],
+      "statement": "Soit $P(x)=2x^4-9x^3+14x^2-9x+2$. Écarter zéro des racines et montrer qu’une racine non nulle a son inverse pour racine. Vérifier que $2$ est racine, calculer le quotient $Q$ par $x-2$, puis montrer que $\\frac{1}{2}$ est racine de $Q$. Trouver $a,b,c$ tels que $Q(x)=(x-\\frac{1}{2})(ax^2+bx+c)$ et factoriser $P$.",
+      "solution": "$P(0)=2$. Pour $\\alpha\\ne0$, la symétrie des coefficients donne $\\alpha^4P(1/\\alpha)=P(\\alpha)$, donc une racine a son inverse pour racine. $P(2)=32-72+56-18+2=0$. La division donne $Q(x)=2x^3-5x^2+4x-1$. Comme $P(\\frac{1}{2})=0$ et $\\frac{1}{2}-2\\ne0$, on obtient $Q(\\frac{1}{2})=0$. En divisant $Q$ par $x-\\frac{1}{2}$, on trouve $2x^2-4x+2$, donc $a=2$, $b=-4$, $c=2$. Finalement $P(x)=(x-2)(2x-1)(x-1)^2$.",
+      "review": "Statement checked against the rendered page; solution independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "191c7fbd3ece4b816468ba5e539815553231a6bd9bf62fd5e114aff9748d5c20": {
+    "1": {
+      "pages": [
+        1
+      ],
+      "statement": "Le triangle ABC est rectangle et isocèle en A et $AB=2$ cm. Calculer les produits scalaires AB·AC, BA·BC et BA·CB; les couples de lettres désignent des vecteurs.",
+      "solution": "AB et AC sont perpendiculaires, donc le premier produit est $0$. Comme BC=BA+AC, le deuxième vaut $2^2=4$. CB est l’opposé de BC, donc le troisième vaut $-4$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "2": {
+      "pages": [
+        1
+      ],
+      "statement": "Dans un triangle équilatéral ABC de côté $a>0$, calculer le produit scalaire AB·AC.",
+      "solution": "Les deux vecteurs ont norme $a$ et leur angle vaut $\\frac{\\pi}{3}$. Leur produit vaut $a^2\\cos(\\frac{\\pi}{3})=\\frac{a^2}{2}$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "3": {
+      "pages": [
+        1
+      ],
+      "statement": "Dans le triangle CFG, $CF=7$, $CG=6$ et $FG=3$. Calculer le produit scalaire CG·CF.",
+      "solution": "La relation obtenue en développant le carré de la différence donne $\\frac{6^2+7^2-3^2}{2}=38$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "4": {
+      "pages": [
+        1
+      ],
+      "statement": "Deux vecteurs u et v ont pour normes $\\frac{5\\sqrt{2}}{2}$ et $4$. L’angle orienté de u vers v vaut $\\frac{\\pi}{4}$ modulo $2\\pi$. Calculer u·v.",
+      "solution": "Le produit vaut $\\frac{5\\sqrt{2}}{2}\\cdot4\\cdot\\cos(\\frac{\\pi}{4})=10$.",
+      "review": "The source misstates the evaluation of the product. The two square-root factors multiply to 2, giving 10.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "5": {
+      "pages": [
+        1
+      ],
+      "statement": "Dans le triangle EFG, $EF=5$, $EG=3$ et le produit scalaire EF·EG vaut $-6$. Calculer le cosinus de l’angle FEG.",
+      "solution": "Le cosinus est le produit scalaire divisé par le produit des normes, soit $\\frac{-6}{5\\cdot3}=-\\frac{2}{5}$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "6": {
+      "pages": [
+        1
+      ],
+      "statement": "Dans le triangle ABC, $AB=3$, $AC=4$ et l’angle BAC vaut $\\frac{2\\pi}{3}$. Calculer AB·AC.",
+      "solution": "Le produit scalaire vaut $12\\cos(\\frac{2\\pi}{3})=12(-\\frac{1}{2})=-6$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "7": {
+      "pages": [
+        1,
+        2
+      ],
+      "statement": "1) Dans ABC, $AB=7$, $AC=5$, $BC=6$. Calculer BA·AC et AB·AC, puis $AH$ où H est le projeté orthogonal de C sur (AB). 2) Pour des vecteurs u,v de normes $4$ et $2$ avec u·v égal à $-\\frac{1}{2}$, calculer les produits $(2u-3v)\\cdot(u+2v)$ et $(u/2-v)\\cdot(u+v/2)$, les carrés des normes de $u-v$ et $2u+3v$, puis leurs normes.",
+      "solution": "1) Par Al-Kashi, AB·AC vaut $\\frac{49+25-36}{2}=19$ et BA·AC vaut $-19$. La projection signée est positive, donc $AH=\\frac{19}{7}$. 2) Le premier développement donne $32-\\frac{1}{2}-24=\\frac{15}{2}$. Le deuxième donne $8+\\frac{3}{8}-2=\\frac{51}{8}$. Les deux carrés valent $16+1+4=21$ et $64-6+36=94$; les normes sont $\\sqrt{21}$ et $\\sqrt{94}$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "8": {
+      "pages": [
+        2
+      ],
+      "statement": "Dans le carré ABCD de côté $c$, calculer le produit scalaire AB·AC.",
+      "solution": "AC=AB+BC. Les côtés sont perpendiculaires, donc seul AB·AB subsiste, de valeur $c^2$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "9": {
+      "pages": [
+        2
+      ],
+      "statement": "Le triangle ABC est rectangle en A et H est la projection orthogonale de A sur (BC). Démontrer $AB^2+AC^2=BC^2$ puis $AC\\cdot AB=AH\\cdot BC$.",
+      "solution": "La première égalité est Pythagore dans ABC. L’aire du même triangle s’écrit $\\frac{AB\\cdot AC}{2}=\\frac{BC\\cdot AH}{2}$, ce qui donne la seconde.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "10": {
+      "pages": [
+        2
+      ],
+      "statement": "ABC est rectangle en A et H est le projeté de A sur (BC). On donne $AH=2$ cm et l’angle ABC égal à $\\frac{\\pi}{3}$. Calculer $AB$, $BH$ et $BC$.",
+      "solution": "Dans ABH, $AB=\\frac{2}{\\sin(\\frac{\\pi}{3})}=\\frac{4\\sqrt{3}}{3}$ et $BH=AB\\cos(\\frac{\\pi}{3})=\\frac{2\\sqrt{3}}{3}$. Dans ABC, $BC=\\frac{AB}{\\cos(\\frac{\\pi}{3})}=\\frac{8\\sqrt{3}}{3}$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "11": {
+      "pages": [
+        2
+      ],
+      "statement": "Dans ABC, $AB=5$, $AC=8$ et l’angle BAC vaut $\\frac{2\\pi}{3}$. Calculer $BC$ et le cosinus de l’angle ACB.",
+      "solution": "Al-Kashi donne $BC^2=25+64+40=129$. Ainsi $BC=\\sqrt{129}$. Au sommet C, le cosinus vaut $\\frac{64+129-25}{16\\sqrt{129}}=\\frac{21}{2\\sqrt{129}}$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "12": {
+      "pages": [
+        2
+      ],
+      "statement": "Dans EFG, $EF=7$, $EG=5$ et l’angle FEG vaut $\\frac{\\pi}{4}$. Déterminer $FG$ et le cosinus de l’angle EGF.",
+      "solution": "Al-Kashi donne $FG^2=49+25-70\\cos(\\frac{\\pi}{4})=74-35\\sqrt{2}$. Donc $FG=\\sqrt{74-35\\sqrt{2}}$. Au sommet G, le cosinus vaut $\\frac{25+74-35\\sqrt{2}-49}{10\\sqrt{74-35\\sqrt{2}}}=\\frac{50-35\\sqrt{2}}{10\\sqrt{74-35\\sqrt{2}}}$.",
+      "review": "The question has no worked answer on the rendered page. This answer is independently authored and checked by the cosine law.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "13": {
+      "pages": [
+        3
+      ],
+      "statement": "Dans ABC, $BC=4$, $AC=6$, $AB=3$. Calculer $AI$ où I est le milieu de [BC].",
+      "solution": "La formule de la médiane donne $AI^2=\\frac{9+36}{2}-\\frac{16}{4}=\\frac{37}{2}$. Donc $AI=\\sqrt{\\frac{37}{2}}$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "14": {
+      "pages": [
+        3
+      ],
+      "statement": "Dans ABC, $BC=5$, $AC=7$, $AB=8$. Calculer $CK$ où K est le milieu de [AB].",
+      "solution": "La formule de la médiane donne $CK^2=\\frac{49+25}{2}-\\frac{64}{4}=21$. Ainsi $CK=\\sqrt{21}$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "15": {
+      "pages": [
+        3
+      ],
+      "statement": "Dans ABM, $AM=3$, $BM=4$, $AB=4$ cm. I, J et K sont les milieux respectifs de [AB], [AM] et [BM]. Calculer $MI$, $AK$ et $BJ$.",
+      "solution": "La formule de la médiane donne $MI^2=\\frac{9+16}{2}-\\frac{16}{4}=\\frac{17}{2}$ et $AK^2=\\frac{16+9}{2}-\\frac{16}{4}=\\frac{17}{2}$. Enfin $BJ^2=\\frac{16+16}{2}-\\frac{9}{4}=\\frac{55}{4}$. Les longueurs positives sont $\\sqrt{\\frac{17}{2}}$, $\\sqrt{\\frac{17}{2}}$ et $\\frac{\\sqrt{55}}{2}$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "16": {
+      "pages": [
+        3
+      ],
+      "statement": "Dans le parallélogramme EFGH, $EF=3$, $EH=5$ et l’angle FEH vaut $\\frac{3\\pi}{4}$. Calculer les aires de EFH et EFGH.",
+      "solution": "L’aire du triangle vaut $\\frac{15}{2}\\sin(\\frac{3\\pi}{4})=\\frac{15\\sqrt{2}}4$. Le parallélogramme a deux fois cette aire, soit $\\frac{15\\sqrt{2}}2$.",
+      "review": "The source's displayed simplification drops a factor of 2. The corrected areas use sin(3π/4)=√2/2.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "17": {
+      "pages": [
+        3
+      ],
+      "statement": "Dans ABC, $BC=6$ et les angles en A et B valent 30° et 73°. Calculer $AC$ et $AB$.",
+      "solution": "L’angle en C vaut 77°. La loi des sinus donne $AC=12\\sin(\\frac{73\\pi}{180})$ et $AB=12\\sin(\\frac{77\\pi}{180})$. Au centième, on obtient environ 11,48 et 11,69.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "18": {
+      "pages": [
+        3,
+        4
+      ],
+      "statement": "Dans ABC, $AB=1$, $AC=\\sqrt{2}$ et $BC=2$. Le point D vérifie DB+2DC=0, en notation vectorielle. Calculer AB·AC et le cosinus de BAC; exprimer AD; calculer AD·AB, déduire la nature de ABD et donner AD. Enfin, I et J étant les milieux de [BC] et [AC], calculer AI et BJ.",
+      "solution": "Al-Kashi donne AB·AC égal à $\\frac{1+2-4}{2}=-\\frac{1}{2}$, donc le cosinus vaut $-\\frac{\\sqrt{2}}4$. Par Chasles, AD=(AB+2AC)/3. Son produit avec AB vaut $\\frac{1+2(-\\frac{1}{2})}3=0$; ABD est rectangle en A. Son carré de norme est $\\frac{1+4(-\\frac{1}{2})+8}{9}=\\frac{7}{9}$, donc $AD=\\frac{\\sqrt{7}}{3}$. La formule des médianes donne $AI^2=\\frac{1+2}{2}-\\frac{4}{4}=\\frac{1}{2}$ et $BJ^2=\\frac{1+4}{2}-\\frac{2}{4}=2$, donc $AI=\\frac{\\sqrt{2}}{2}$ et $BJ=\\sqrt{2}$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "19": {
+      "pages": [
+        4
+      ],
+      "statement": "Dans ABC, $AB=\\sqrt{7}$, $AC=2$, $BC=3$ et I est le milieu de [BC]. Calculer le cosinus de BAC, AB·AC et AI. Si AM=AB/3+AC/6 en notation vectorielle, calculer AM·AC et MB·AC; en déduire la position relative de (MB) et (AC).",
+      "solution": "Le produit AB·AC vaut $\\frac{7+4-9}{2}=1$, donc le cosinus vaut $\\frac{1}{2\\sqrt{7}}$. $AI^2=\\frac{7+4}{2}-\\frac{9}{4}=\\frac{13}{4}$, donc $AI=\\frac{\\sqrt{13}}2$. Par bilinéarité, AM·AC vaut $\\frac{1}{3}+\\frac{4}{6}=1$. MB=AB−AM implique MB·AC égal à $1-1=0$. Comme MB et AC sont non nuls, les deux droites sont perpendiculaires.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "20": {
+      "pages": [
+        4,
+        5
+      ],
+      "statement": "Dans ABC, $AB=1$ et $BC=AC=\\sqrt{2}$. I est le milieu de [AB] et D vérifie DB−2DC=0 en notation vectorielle. Calculer CI, exprimer AD, comparer AB·AC à AB·AI et en déduire sa valeur et le cosinus de BAC. Calculer AB·AD et déduire la nature de BAD. Si −3MA+7MC=0, exprimer AM, calculer AC·AD et montrer que (MD) est perpendiculaire à (AC).",
+      "solution": "Comme ABC est isocèle en C, CI est perpendiculaire à AB et $CI^2=2-\\frac{1}{4}=\\frac{7}{4}$, donc $CI=\\frac{\\sqrt{7}}{2}$. Par Chasles, AD=2AC−AB. AB·AC=AB·AI vaut $\\frac{1}{2}$, donc le cosinus vaut $\\frac{\\sqrt{2}}{4}$. AB·AD vaut $2\\cdot\\frac{1}{2}-1=0$, et BAD est rectangle en A. La relation de M donne AM=7AC/4. AC·AD vaut $4-\\frac{1}{2}=\\frac{7}{2}$ et MD·AC vaut $-\\frac{7}{4}\\cdot2+\\frac{7}{2}=0$. Les vecteurs MD et AC étant non nuls, les droites sont perpendiculaires.",
+      "review": "The last prompt on the source repeats AD where its calculation uses AM; the reconstruction names AM explicitly.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "22": {
+      "pages": [
+        5,
+        6
+      ],
+      "statement": "ABC est isocèle en A, le cosinus de BAC vaut $1/4$ et AB·AC vaut $16$. I vérifie BI=3BA/4, et J est le milieu de [BC]. Soit E un point de la perpendiculaire à (AB) menée par I. Décrire une construction, calculer AB et BC, puis BI·BA, EB·AB et AJ.",
+      "solution": "Construire d’abord le triangle isocèle avec son angle en A, puis placer I à trois quarts de B vers A, J au milieu et E sur la perpendiculaire. AB·AC vaut $AB^2/4=16$, donc $AB=8$. Al-Kashi donne $BC^2=128-32=96$, donc $BC=4\\sqrt{6}$. BI·BA vaut $\\frac{3}{4}\\cdot64=48$. Or EB=EI+IB et EI est perpendiculaire à AB, donc EB·AB vaut aussi $48$. Pour la médiane, $AJ^2=64-24=40$, donc $AJ=2\\sqrt{10}$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "23": {
+      "pages": [
+        6
+      ],
+      "statement": "ABC est isocèle en B. BA·BC vaut $12$ et le cosinus de ABC vaut $1/3$. J vérifie BJ=5BA/4; I est le milieu de [AC]. Soit M sur la perpendiculaire à (AB) menée par J. Décrire une construction et calculer AB, AC, BJ·BA, MB·AB et BI.",
+      "solution": "Construire le triangle isocèle avec son angle en B, placer J sur le prolongement de [BA], puis I et la perpendiculaire. Le produit scalaire donne $AB^2/3=12$, donc $AB=6$. Al-Kashi donne $AC^2=72-24=48$, donc $AC=4\\sqrt{3}$. BJ·BA vaut $\\frac{5}{4}\\cdot36=45$. Comme MB=MJ+JB, avec MJ perpendiculaire à AB, MB·AB vaut $45$. Enfin $BI^2=36-12=24$, donc $BI=2\\sqrt{6}$.",
+      "review": "The source answers AC²=54. Direct substitution gives 36+36−2×36/3=48 and the corresponding median square is 24.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "21": {
+      "pages": [
+        5
+      ],
+      "quarantine_reason": "source_missing_geometric_hypothesis",
+      "review": "The wording only states that ABC is isosceles at B. The working uses a right angle at B, which is not given. With AB=BC=√2, AC varies with angle ABC; the requested numerics do not follow."
+    }
+  },
+  "edbdbd064a11447c91581a5c534f0b27f2eb4490c6e2d1b3eb7289b048f48694": {
+    "1": {
+      "pages": [
+        1
+      ],
+      "statement": "Les fractions $54/40$, $126/450$, $75/90$, $17/7$ et $1/3$ ont-elles une écriture décimale finie ?",
+      "solution": "Après réduction, les deux premières valent $27/20=1.35$ et $7/25=0.28$. Les dénominateurs réduits des trois autres sont $6$, $7$ et $3$, chacun ayant un facteur premier autre que 2 ou 5. Elles ne sont donc pas décimales finies.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "2": {
+      "pages": [
+        1
+      ],
+      "statement": "Choisir appartenance, non-appartenance, inclusion ou non-inclusion pour les paires suivantes: 6 et ℤ; 2/3 et ℚ; √2 et ℚ, puis ℝ; ℚ et ℝ; ℕ et ℚ; −2/3 et ℝ₊; 2/3 et ℕ; 6/2 et ℕ; √100/5 et ℕ; ℚ et ℤ; ℤ et ℚ; π et ℤ; 0 et ℚ privé de zéro; −7/3 et les rationnels strictement positifs; √16 et ℕ; 0 et ℝ privé de zéro; {1,3,−8} et ℕ; ℝ₊ et ℝ; 1/2 et 𝔻; 1/3 et 𝔻.",
+      "solution": "Dans cet ordre: appartient, appartient, n’appartient pas, appartient, est inclus, est inclus, n’appartient pas, n’appartient pas, appartient, appartient, n’est pas inclus, est inclus, n’appartient pas, n’appartient pas, n’appartient pas, appartient, n’appartient pas, n’est pas inclus, est inclus, appartient, n’appartient pas. Notamment $6/2=3$, $\\sqrt{100}/5=2$, $\\sqrt{16}=4$ et $1/2=0.5$. Le contre-exemple à l’inclusion de l’ensemble dans ℕ est −8.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "3": {
+      "pages": [
+        1
+      ],
+      "statement": "Simplifier : $A=\\frac{3}{4}+\\frac{5}{3}-\\frac{7}{6}$; $B=-\\frac{2}{3}+\\frac{7}{6}-\\frac{1}{4}-2$; $C=(\\frac{2}{3}-\\frac{5}{2})^2$; $D=\\frac{5+\\frac{1}{3}}{2-\\frac{3}{2}}$; $E=(1-\\frac{1}{3})(\\frac{2}{5}+1-\\frac{1}{2})$; $F=\\frac{7-\\frac4\\pi}{12-21\\pi}$; $G=((a-c)-(a-b))-((c-a)+(b-c))$.",
+      "solution": "Mettre au même dénominateur donne $A=15/12=5/4$ et $B=-21/12=-7/4$. $C=(-11/6)^2=121/36$. $D=(16/3)/(1/2)=32/3$. $E=(2/3)(9/10)=3/5$. Comme $12-21\\pi=-3(7\\pi-4)$, $F=-1/(3\\pi)$. Les deux groupes de $G$ valent $b-c$ et $b-a$, d’où $G=a-c$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "4": {
+      "pages": [
+        1,
+        2
+      ],
+      "statement": "Simplifier : $A=\\sqrt{9/2}$, $B=\\sqrt{28}/\\sqrt{14}$, $C=3\\sqrt{20}+4\\sqrt{45}-2\\sqrt{80}-\\sqrt{180}$, $D=(\\sqrt{3}+\\sqrt{2}-\\sqrt{5})(\\sqrt{3}+\\sqrt{2}+\\sqrt{5})$, $E=\\frac{\\sqrt{3}+\\sqrt{5}}{\\sqrt{3}-\\sqrt{5}}-\\frac{\\sqrt{3}-\\sqrt{5}}{\\sqrt{3}+\\sqrt{5}}$.",
+      "solution": "On obtient $A=3\\sqrt{2}/2$ et $B=\\sqrt{2}$. Dans $C$, les termes valent respectivement $6\\sqrt{5}$, $12\\sqrt{5}$, $-8\\sqrt{5}$ et $-6\\sqrt{5}$, d’où $4\\sqrt{5}$. $D=(\\sqrt{3}+\\sqrt{2})^2-5=2\\sqrt{6}$. Au même dénominateur, le numérateur de $E$ vaut $4\\sqrt{15}$ et le dénominateur $3-5=-2$, donc $E=-2\\sqrt{15}$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "5": {
+      "pages": [
+        2
+      ],
+      "statement": "Montrer que $E=\\frac{5\\sqrt{7}}{\\sqrt{2}-\\sqrt{7}}+\\frac{5\\sqrt{2}}{\\sqrt{2}+\\sqrt{7}}$ est un entier.",
+      "solution": "Le dénominateur commun est $2-7=-5$. Les deux termes croisés du numérateur s’annulent et il reste $5\\cdot7+5\\cdot2=45$. Donc $E=-9$, un entier.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "6": {
+      "pages": [
+        2
+      ],
+      "statement": "Simplifier $\\sqrt{2-\\sqrt{2+\\sqrt{2}}}\\sqrt{2+\\sqrt{2+\\sqrt{2}}}\\sqrt{2+\\sqrt{2}}\\sqrt{2}$.",
+      "solution": "Les radicandes sont non négatifs. Le produit des deux premiers radicaux vaut $\\sqrt{4-(2+\\sqrt{2})}=\\sqrt{2-\\sqrt{2}}$. En multipliant par le troisième, on obtient $\\sqrt{4-2}=\\sqrt{2}$. Le dernier facteur donne $2$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "7": {
+      "pages": [
+        2
+      ],
+      "statement": "Rationaliser le dénominateur de $1/(\\sqrt{2}-1)$.",
+      "solution": "Le produit des conjugués vaut $(\\sqrt{2}-1)(\\sqrt{2}+1)=2-1=1$. En multipliant le numérateur et le dénominateur par $\\sqrt{2}+1$, on obtient $\\sqrt{2}+1$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "8": {
+      "pages": [
+        2
+      ],
+      "statement": "Simplifier : $A=2^3(2^2)^4(2^{-5})^3$; $B=(-3)^1(-3)^5 3^2(-3)^{-10}$; $C=\\frac{3^{-5}4^{-2}}{12^3}\\frac9{2^2}$; $D=\\frac{(-2)^3(4^2)^{-1}8}{1024(-16)^{-4}}$; $E=\\frac{10^{-8}10^9 10^7 10^{-4}}{10^{-2}10^3 10^5}$.",
+      "solution": "On additionne les exposants d’une même base. $A=2^{3+8-15}=2^{-4}$. Les facteurs négatifs de $B$ ont un nombre pair de signes négatifs; $B=3^{1+5+2-10}=3^{-2}$. Pour $C$, $12=3\\cdot2^2$, donc $C=3^{-6}2^{-12}$. Le numérateur de $D$ vaut $-4$ et son dénominateur $2^{10}2^{-16}=2^{-6}$, d’où $D=-256$. Pour $E$, les exposants totaux sont $4$ et $6$, donnant $10^{-2}$.",
+      "review": "Source answer D=-16 is inconsistent with its stated exponent on -16. The reconstruction gives -256.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "9": {
+      "pages": [
+        2
+      ],
+      "statement": "Écrire en notation scientifique $B=35\\cdot10^6+3\\cdot10^6+2.9\\cdot10^6$ et $C=-0.8\\cdot10^7+0.05\\cdot10^7-2.32\\cdot10^7$.",
+      "solution": "On factorise la puissance commune. $B=40.9\\cdot10^6=4.09\\cdot10^7$. $C=(-0.8+0.05-2.32)\\cdot10^7=-3.07\\cdot10^7$.",
+      "review": "No worked solution is printed for this question; both scientific forms were independently computed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "10": {
+      "pages": [
+        2
+      ],
+      "statement": "Mettre d’abord $10^{-4}$ en facteur, puis écrire en notation scientifique $9\\cdot10^{-3}+0.4\\cdot10^{-2}-9\\cdot10^{-4}$.",
+      "solution": "Après mise en facteur, le multiplicateur vaut $90+40-9=121$. Donc le nombre est $121\\cdot10^{-4}=1.21\\cdot10^{-2}$.",
+      "review": "No worked solution is printed for this question; the scientific form was independently computed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "11": {
+      "pages": [
+        2
+      ],
+      "statement": "Développer et simplifier : $A=(\\sqrt{5}+\\sqrt{2})^2-(\\sqrt{5}-\\sqrt{2})^2$; $B=((\\sqrt{2}-\\sqrt{3})(\\sqrt{2}+\\sqrt{3}))^2$; $C=(\\sqrt{2}+1)^3$; $D=(3x-2)^3$; $E=(x+2)(x^2-2x+4)$; $F=200520052006^2-200520052005\\cdot200520052007$.",
+      "solution": "Les termes croisés donnent $A=4\\sqrt{10}$. Les conjugués donnent $B=(2-3)^2=1$. Le binôme donne $C=5\\sqrt{2}+7$ et $D=27x^3-54x^2+36x-8$. L’identité de la somme de cubes donne $E=x^3+8$. En notant $u=200520052006$, on a $F=u^2-(u-1)(u+1)=1$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "12": {
+      "pages": [
+        2,
+        3
+      ],
+      "statement": "Factoriser $49x^2-81$, $16x^2-8x+1$, $x^3-8$, $(a+1)(2a-3)+6(a+1)$ et $27x^3+1$.",
+      "solution": "On obtient $(7x-9)(7x+9)$, $(4x-1)^2$, $(x-2)(x^2+2x+4)$, $(a+1)(2a+3)$ et $(3x+1)(9x^2-3x+1)$, respectivement par différence de carrés, carré parfait, différence de cubes, facteur commun et somme de cubes.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "13": {
+      "pages": [
+        3
+      ],
+      "statement": "Développer : $A=(3+\\sqrt{11})^2-(3-\\sqrt{11})^2$; $B=(4\\sqrt{3}-7)^{2015}(4\\sqrt{3}+7)^{2015}$; $C=(\\sqrt{75}-\\sqrt{98})(5\\sqrt{3}+7\\sqrt{2})$; $D=(5x+2)^3$; $E=(\\sqrt{3}-1)^3$; $F=(2x-3)(4x^2+6x+9)$; $G=2015200052004^2-2015200052002\\cdot2015200052006$.",
+      "solution": "$A=4\\cdot3\\sqrt{11}=12\\sqrt{11}$. Le produit des conjugués donne $B=(48-49)^{2015}=-1$ et $C=75-98=-23$. Les binômes donnent $D=125x^3+150x^2+60x+8$ et $E=6\\sqrt{3}-10$. La différence de cubes donne $F=8x^3-27$. En posant $u=2015200052004$, $G=u^2-(u-2)(u+2)=4$.",
+      "review": "The printed solution to A replaces the literal 3 in its statement by √3. The reconstruction uses 3.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "14": {
+      "pages": [
+        3
+      ],
+      "statement": "Écrire $10-4\\sqrt{6}$ comme le carré d’une différence et $4+2\\sqrt{2}$ comme le carré d’une somme.",
+      "solution": "Le premier carré est $(2-\\sqrt{6})^2$. Pour le second, prendre les deux termes positifs $\\sqrt{2+\\sqrt{2}}$ et $\\sqrt{2-\\sqrt{2}}$. Leurs carrés s’additionnent en $4$ et leur produit vaut $\\sqrt{(2+\\sqrt{2})(2-\\sqrt{2})}=\\sqrt{2}$, d’où le résultat.",
+      "review": "The source's printed answer uses 4+2√3, while the statement shows 4+2√2.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "15": {
+      "pages": [
+        3
+      ],
+      "quarantine_reason": "source_insufficient_domain_hypotheses",
+      "review": "The source allows nonzero a,b with a≥b, but the expression uses both √(a−b) and √(a+b). For a=1,b=−2, the stated premise holds and the radicals are not all real. A valid real-domain version needs a≥|b|."
+    },
+    "16": {
+      "pages": [
+        3
+      ],
+      "statement": "Factoriser $A=16x^2-8x+1$, $B=16-25x^2$, $C=1-(1-3x)^2$, $D=(2x-1)^3-8$, $E=27+x^3$, $F=x^{12}-2x^6+1$, $G=x^5+x^3-x^2-1$ et $H=x^3+1+2(x^2-1)-(x+1)$.",
+      "solution": "$A=(4x-1)^2$, $B=(4-5x)(4+5x)$ et $C=3x(2-3x)$. Les identités de cubes donnent $D=(2x-3)(4x^2+3)$ et $E=(x+3)(x^2-3x+9)$. $F=(x^6-1)^2$. Par regroupement, $G=(x^2+1)(x^3-1)=(x^2+1)(x-1)(x^2+x+1)$. Enfin $H=(x+1)(x^2+x-2)=(x+1)(x+2)(x-1)$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "f0f465c3189f2c9b7e01c0bdbce783850b7855e11489679955497df6ff5058ff": {
+    "1": {
+      "pages": [
+        1
+      ],
+      "statement": "Résoudre sur ℝ : a) $\\cos x=\\frac{\\sqrt{2}}2$, b) $\\cos x=-\\frac{1}{2}$, c) $(\\cos x)^2=\\frac{1}{2}$.",
+      "solution": "Pour tout entier $k$, a) $x=\\frac{\\pi}{4}+2k\\pi$ ou $x=-\\frac{\\pi}{4}+2k\\pi$. b) $x=\\frac{2\\pi}{3}+2k\\pi$ ou $x=-\\frac{2\\pi}{3}+2k\\pi$. c) Les cosinus possibles sont les deux signes de $\\frac{\\sqrt{2}}2$, donnant $x=\\frac{\\pi}{4}+\\frac{k\\pi}{2}$.",
+      "review": "Rendered statement checked; exact angle families and interval endpoints independently rederived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "2": {
+      "pages": [
+        1
+      ],
+      "statement": "Résoudre sur ℝ : a) $\\sin x=\\frac{\\sqrt{3}}2$, b) $\\sin x=-\\frac{1}{2}$, c) $(\\sin x)^2=\\frac{1}{2}$.",
+      "solution": "Pour tout entier $k$, a) $x=\\frac{\\pi}{3}+2k\\pi$ ou $x=\\frac{2\\pi}{3}+2k\\pi$. b) $x=-\\frac{\\pi}{6}+2k\\pi$ ou $x=\\frac{7\\pi}{6}+2k\\pi$. c) Les deux signes de $\\frac{\\sqrt{2}}2$ donnent $x=\\frac{\\pi}{4}+\\frac{k\\pi}{2}$.",
+      "review": "Rendered statement checked; exact angle families and interval endpoints independently rederived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "3": {
+      "pages": [
+        1,
+        2
+      ],
+      "statement": "Résoudre $\\cos(2x)=\\frac{\\sqrt{3}}2$ sur l’intervalle ]−π,π].",
+      "solution": "Les familles générales sont $x=\\frac{\\pi}{12}+k\\pi$ et $x=-\\frac{\\pi}{12}+k\\pi$. Dans la première, les indices permis sont $-1$ et $0$; dans la seconde, $0$ et $1$. Les quatre valeurs sont $-\\frac{11\\pi}{12}$, $-\\frac{\\pi}{12}$, $\\frac{\\pi}{12}$ et $\\frac{11\\pi}{12}$.",
+      "review": "Rendered statement checked; exact angle families and interval endpoints independently rederived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "4": {
+      "pages": [
+        2
+      ],
+      "statement": "1) Résoudre $4\\tan x+4=0$ sur ℝ. 2) Résoudre $2\\sqrt{2}\\sin x+2=0$ sur [−π/2,5π/2].",
+      "solution": "1) Sur son domaine, $\\tan x=-1$ donne $x=-\\frac{\\pi}{4}+k\\pi$ pour $k$ entier; ces angles évitent les pôles. 2) $\\sin x=-\\frac{\\sqrt{2}}2$ donne $x=-\\frac{\\pi}{4}+2k\\pi$ ou $x=\\frac{5\\pi}{4}+2k\\pi$. Dans l’intervalle, cela donne $-\\frac{\\pi}{4}$, $\\frac{5\\pi}{4}$ et $\\frac{7\\pi}{4}$.",
+      "review": "Rendered statement checked; exact angle families and interval endpoints independently rederived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "5": {
+      "pages": [
+        2,
+        3
+      ],
+      "statement": "1) Résoudre $\\cos(2x)=\\cos(x-\\frac{\\pi}{3})$ sur ℝ. 2) Résoudre $\\sin(2x-\\frac{\\pi}{3})=\\sin(\\frac{\\pi}{4}-x)$ sur [0,π]. 3) Résoudre $\\tan(2x-\\frac{\\pi}{5})=1$ sur ]−π/2,π/2[.",
+      "solution": "1) L’égalité des cosinus donne $2x=x-\\frac{\\pi}{3}+2k\\pi$ ou $2x=-x+\\frac{\\pi}{3}+2k\\pi$. Donc $x=-\\frac{\\pi}{3}+2k\\pi$ ou $x=\\frac{\\pi}{9}+\\frac{2k\\pi}{3}$. 2) Les solutions générales sont $x=\\frac{7\\pi}{36}+\\frac{2k\\pi}{3}$ ou $x=\\frac{13\\pi}{12}+2k\\pi$. Dans [0,π], seules $\\frac{7\\pi}{36}$ et $\\frac{31\\pi}{36}$ conviennent. 3) On obtient $x=\\frac{9\\pi}{40}+\\frac{k\\pi}{2}$; les indices $-1$ et $0$ donnent $-\\frac{11\\pi}{40}$ et $\\frac{9\\pi}{40}$.",
+      "review": "Rendered statement checked; exact angle families and interval endpoints independently rederived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "6": {
+      "pages": [
+        3
+      ],
+      "statement": "Résoudre $\\sin x\\geq\\frac{1}{2}$ sur [0,2π[.",
+      "solution": "Sur le demi-cercle supérieur, le niveau est atteint aux angles $\\frac{\\pi}{6}$ et $\\frac{5\\pi}{6}$. L’arc entre ces angles est au-dessus du niveau. La solution est l’intervalle fermé de π/6 à 5π/6.",
+      "review": "Rendered statement checked; exact angle families and interval endpoints independently rederived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "7": {
+      "pages": [
+        3
+      ],
+      "statement": "Résoudre $\\sin x\\leq-\\frac{1}{2}$ sur ]−π,π].",
+      "solution": "L’ordonnée est au plus égale au niveau sur l’arc inférieur entre $-\\frac{5\\pi}{6}$ et $-\\frac{\\pi}{6}$. Les deux bornes sont incluses.",
+      "review": "Rendered statement checked; exact angle families and interval endpoints independently rederived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "8": {
+      "pages": [
+        4
+      ],
+      "statement": "Résoudre $\\cos x\\geq\\frac{\\sqrt{2}}2$ sur ]−π,π].",
+      "solution": "L’abscisse requise est atteinte aux angles $-\\frac{\\pi}{4}$ et $\\frac{\\pi}{4}$. On prend l’arc qui contient $0$, soit l’intervalle fermé de −π/4 à π/4.",
+      "review": "Rendered statement checked; exact angle families and interval endpoints independently rederived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "9": {
+      "pages": [
+        4
+      ],
+      "statement": "Résoudre $\\cos x\\leq\\frac{1}{2}$ sur ]−π/2,π].",
+      "solution": "Les angles frontières du niveau sont $-\\frac{\\pi}{3}$ et $\\frac{\\pi}{3}$. On prend l’extérieur de l’arc passant par $0$ dans le domaine demandé. La solution est ]−π/2,−π/3] ∪ [π/3,π].",
+      "review": "Rendered statement checked; exact angle families and interval endpoints independently rederived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "10": {
+      "pages": [
+        4
+      ],
+      "statement": "Sur ]−π,π], résoudre séparément $\\cos x\\leq0$ et $\\sin x\\geq0$.",
+      "solution": "Pour le cosinus, on retient l’abscisse négative ou nulle. Les frontières intérieures sont $-\\frac{\\pi}{2}$ et $\\frac{\\pi}{2}$, donc ]−π,−π/2] ∪ [π/2,π]. Pour le sinus, on retient le demi-cercle supérieur et ses frontières $0$ et $\\pi$, donc [0,π].",
+      "review": "Rendered statement checked; exact angle families and interval endpoints independently rederived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "11": {
+      "pages": [
+        4
+      ],
+      "statement": "Résoudre $\\tan x\\geq1$ sur ]−π/2,π/2[.",
+      "solution": "La tangente est strictement croissante sur cet intervalle et $\\tan(\\frac{\\pi}{4})=1$. La solution est [π/4,π/2[, avec le pôle supérieur exclu.",
+      "review": "Rendered statement checked; exact angle families and interval endpoints independently rederived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "12": {
+      "pages": [
+        4
+      ],
+      "statement": "Résoudre $\\sin x>-\\frac{\\sqrt{2}}2$ sur [0,2π].",
+      "solution": "Les angles au niveau sont $\\frac{5\\pi}{4}$ et $\\frac{7\\pi}{4}$. Le sinus est inférieur entre ces angles et strictement supérieur à l’extérieur. Donc [0,5π/4[ ∪ ]7π/4,2π].",
+      "review": "The source prints an inconsistent positive comparison in its discussion; the interval is derived from the stated negative level.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "13": {
+      "pages": [
+        4
+      ],
+      "statement": "Résoudre $3\\tan x-\\sqrt{3}\\geq0$ sur [−π,π].",
+      "solution": "On demande une tangente au moins égale à $\\frac{\\sqrt{3}}3=\\tan(\\frac{\\pi}{6})$. Par croissance sur chaque branche, on obtient [−5π/6,−π/2[ ∪ [π/6,π/2[. Les pôles restent exclus.",
+      "review": "The source prints √3/2 for tan(π/6); the exact value is √3/3.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "14": {
+      "pages": [
+        4,
+        5
+      ],
+      "statement": "Résoudre $\\tan x-1\\geq0$ sur [0,2π].",
+      "solution": "Sur chaque branche la tangente est croissante et vaut $1$ à $\\frac{\\pi}{4}$ modulo $\\pi$. En excluant les pôles, on obtient [π/4,π/2[ ∪ [5π/4,3π/2[.",
+      "review": "Rendered statement checked; exact angle families and interval endpoints independently rederived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "15": {
+      "pages": [
+        5,
+        6
+      ],
+      "statement": "1) Résoudre $2(\\sin x)^2-9\\sin x-5=0$ sur ℝ, puis sur [0,2π]. Sur [0,2π], résoudre aussi $2(\\sin x)^2-9\\sin x-5\\leq0$. 2) Résoudre $(2\\cos x-1)(\\tan x+1)\\geq0$ sur [0,π].",
+      "solution": "1) En posant $t=\\sin x$, on factorise $2t^2-9t-5=(2t+1)(t-5)$. Pour l’équation, seule la racine $-\\frac{1}{2}$ est dans [−1,1]. On obtient $x=-\\frac{\\pi}{6}+2k\\pi$ ou $x=\\frac{7\\pi}{6}+2k\\pi$ pour $k$ entier. Sur [0,2π], les valeurs sont $\\frac{7\\pi}{6}$ et $\\frac{11\\pi}{6}$. Pour l’inéquation, le second facteur est toujours négatif, donc $\\sin x\\geq-\\frac{1}{2}$, soit [0,7π/6] ∪ [11π/6,2π]. 2) Le point $\\frac{\\pi}{2}$ est exclu. Les zéros des facteurs sont $\\frac{\\pi}{3}$ et $\\frac{3\\pi}{4}$. Entre les points critiques, le produit a les signes positif, négatif, positif, négatif. La solution est [0,π/3] ∪ ]π/2,3π/4].",
+      "review": "Rendered statement checked; exact angle families and interval endpoints independently rederived.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "477fa92138a2004befa0a72158ef04746d395c36d54424bd6e512089a202ffc2": {
+    "1": {
+      "pages": [
+        1
+      ],
+      "statement": "Résoudre par substitution le système $x+2y=3$, $2x+3y=4$.",
+      "solution": "De la première équation, $x=3-2y$. Dans la seconde, $2(3-2y)+3y=4$, soit $6-y=4$. Donc $y=2$ et $x=-1$. Le couple satisfait les deux équations.",
+      "review": "Rendered system checked; the equations were solved again and the result checked against the original constraints.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "2": {
+      "pages": [
+        1
+      ],
+      "statement": "Résoudre par combinaison le système $2x+3y=7$, $3x-2y=4$.",
+      "solution": "Doubler la première et tripler la seconde donne $4x+6y=14$ et $9x-6y=12$. En les additionnant, $13x=26$, donc $x=2$. La première équation donne $y=1$, qui vérifie aussi la seconde.",
+      "review": "Rendered system checked; the equations were solved again and the result checked against the original constraints.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "3": {
+      "pages": [
+        1,
+        2
+      ],
+      "statement": "Résoudre $3x+y=5$, $2x-3y=-4$ par substitution, combinaison, lecture graphique et déterminants.",
+      "solution": "Substitution : $y=5-3x$, donc $2x-3(5-3x)=-4$, d’où $11x=11$, $x=1$ et $y=2$. Combinaison : doubler la première et tripler la seconde donne $6x+2y=10$ et $6x-9y=-12$; la différence impose $11y=22$. Graphiquement, les droites de pentes $-3$ et $2/3$ se coupent en $(1,2)$, qui appartient aux deux. Par Cramer, le déterminant vaut $3(-3)-2=-11$; les déterminants des deux numérateurs valent $-11$ et $-22$.",
+      "review": "The source mistakenly reuses a different system in the Cramer subsection; the reconstruction computes the determinants of the actual question.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "4": {
+      "pages": [
+        2,
+        3
+      ],
+      "statement": "Résoudre cinq systèmes : 1) $3x-y=5$, $2x+4y=-6$. 2) $8x+4y=4$, $2x+y=3$. 3) $\\sqrt{2}x-y=\\sqrt{2}$, $2x-\\sqrt{2}y=2$. 4) $4x+2y=-2$, $x-3y=-11$, $2x+4y=8$. 5) $x-2y=1$, $3x+y=2$, $x-y=3$.",
+      "solution": "1) Une substitution donne $14x=14$, donc $(x,y)=(1,-2)$. 2) Diviser la première équation par 4 impose $2x+y=1$, incompatible avec la seconde. 3) La seconde est la première multipliée par $\\sqrt{2}$; les solutions sont les couples $(x,\\sqrt{2}x-\\sqrt{2})$ pour tout réel $x$. 4) Les deux premières donnent $(-2,3)$, qui vérifie $2x+4y=8$. 5) Les première et troisième imposent $y=2$ et $x=5$. Or $3\\cdot5+2=17$, donc aucune solution.",
+      "review": "Rendered system checked; the equations were solved again and the result checked against the original constraints.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "5": {
+      "pages": [
+        3,
+        4
+      ],
+      "statement": "Une course réunit 64 enfants, chacun sur un vélo à deux roues ou un tricycle à trois roues. On compte 151 roues. Combien de vélos et de tricycles y a-t-il ? Si leurs recettes unitaires sont 500 et 400 francs, quelle est la recette totale ?",
+      "solution": "Pour les effectifs $v$ et $t$, on a $v+t=64$ et $2v+3t=151$. Soustraire deux fois la première donne $t=23$, puis $v=41$. Les effectifs sont naturels et vérifient les deux contraintes. La recette vaut $41\\cdot500+23\\cdot400=29700$.",
+      "review": "Rendered system checked; the equations were solved again and the result checked against the original constraints.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "6": {
+      "pages": [
+        4
+      ],
+      "statement": "1) Tester $(10,2)$ et résoudre $45x+30y=510$, $27x+20y=316$. 2) Ces équations représentent deux tarifs de groupe, avec $x$ adultes et $y$ enfants : 45 et 30 DH pour le premier, 27 et 20 DH pour le second. Donner les nombres d’adultes et d’enfants.",
+      "solution": "$(10,2)$ satisfait la première mais donne $310$ pour la seconde. En multipliant les deux équations par $20$ et $30$, puis en soustrayant, on trouve $90x=720$, donc $x=8$. La première impose $y=5$, et $27\\cdot8+20\\cdot5=316$. Le groupe comprend donc 8 adultes et 5 enfants.",
+      "review": "Rendered system checked; the equations were solved again and the result checked against the original constraints.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "7": {
+      "pages": [
+        4,
+        5
+      ],
+      "statement": "Résoudre : 1) $x-2y=1$, $-2x+4y=-2$. 2) $3x-4y=2$, $-x+\\frac43y=-\\frac13$. 3) $(\\sqrt{5}-\\sqrt{3})x+(\\sqrt{2}-1)y=0$, $(\\sqrt{2}+1)x+(\\sqrt{5}+\\sqrt{3})y=1$. 4) $x+y=11$, $x^2-y^2=44$.",
+      "solution": "1) La seconde est le double négatif de la première; $y=(x-1)/2$ pour tout réel $x$. 2) Multiplier la seconde par $-3$ impose $3x-4y=1$, incompatible. 3) Le déterminant vaut $(5-3)-(2-1)=1$. Cramer donne $x=1-\\sqrt{2}$ et $y=\\sqrt{5}-\\sqrt{3}$. 4) $x^2-y^2=(x+y)(x-y)$, donc $x-y=4$. Avec la somme, $x=15/2$ et $y=7/2$.",
+      "review": "The source's sign for y in system 3 is wrong; Cramer's numerator for y equals √5−√3.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "8": {
+      "pages": [
+        5
+      ],
+      "statement": "Résoudre 1) $-7x-3y=4$, $4x+5y=-2$. 2) En déduire les solutions de $-\\frac7x-\\frac3y=4$, $\\frac4x+\\frac5y=-2$.",
+      "solution": "1) Le déterminant vaut $-35+12=-23$. Les numérateurs de Cramer valent $14$ et $2$, donc $x=-14/23$ et $y=-2/23$. 2) Sur le domaine des réels non nuls, poser $X=1/x$ et $Y=1/y$. Les mêmes valeurs s’appliquent à $X$ et $Y$, toutes deux non nulles. On obtient $x=-23/14$ et $y=-23/2$.",
+      "review": "Rendered system checked; the equations were solved again and the result checked against the original constraints.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "9": {
+      "pages": [
+        5
+      ],
+      "statement": "Résoudre $\\frac{5}{x-1}+\\frac{3}{y-2}=4$, $-\\frac{2}{x-1}+\\frac{1}{y-2}=1$.",
+      "solution": "On impose $x\\ne1$ et $y\\ne2$. Avec $X=1/(x-1)$ et $Y=1/(y-2)$, on résout $5X+3Y=4$, $-2X+Y=1$. Ainsi $X=1/11$ et $Y=13/11$, donc $x=12$ et $y=37/13$.",
+      "review": "The source's written restriction y≠1 does not match its denominator; the correct restriction is y≠2.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "10": {
+      "pages": [
+        5
+      ],
+      "statement": "Résoudre $2\\sqrt{x}+\\sqrt{y}=6$, $-3\\sqrt{x}+5\\sqrt{y}=17$.",
+      "solution": "Les inconnues doivent être non négatives. Posons $X=\\sqrt{x}$ et $Y=\\sqrt{y}$. Le système linéaire donne $X=1$ et $Y=4$, compatibles avec les racines non négatives. D’où $(x,y)=(1,16)$.",
+      "review": "Rendered system checked; the equations were solved again and the result checked against the original constraints.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "11": {
+      "pages": [
+        5
+      ],
+      "statement": "Résoudre $2x^2-5y^2=1$, $4x^2+3y^2=15$.",
+      "solution": "Posons $X=x^2$ et $Y=y^2$. Soustraire deux fois la première équation de la seconde donne $13Y=13$, donc $Y=1$, puis $X=3$. Les quatre solutions combinent indépendamment $x=\\sqrt{3}$ ou $x=-\\sqrt{3}$ et $y=1$ ou $y=-1$.",
+      "review": "The source has an inconsistent intermediate y²=4; the linear system gives y²=1.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "12": {
+      "pages": [
+        5,
+        6
+      ],
+      "statement": "Résoudre $(x^2-3x+1)+(y^2-5y+4)=-3$ et $2(x^2-3x+1)-3(y^2-5y+4)=4$.",
+      "solution": "En notant $X=x^2-3x+1$ et $Y=y^2-5y+4$, on trouve $X=-1$ et $Y=-2$. Ainsi $x^2-3x+2=(x-1)(x-2)=0$ et $y^2-5y+6=(y-2)(y-3)=0$. Les quatre solutions sont $(1,2)$, $(1,3)$, $(2,2)$ et $(2,3)$.",
+      "review": "Rendered system checked; the equations were solved again and the result checked against the original constraints.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "d0b1a7c894241d220bbbe84b086f198b740100094ac125cf0049c322f5d6dc6e": {
+    "1": {
+      "pages": [
+        1
+      ],
+      "statement": "Les 20 notes d’un contrôle sont 9, 8, 10, 12, 10, 8, 15, 18, 16, 15, 12, 12, 10, 10, 9, 8, 15, 12, 8, 10. Identifier la population, l’individu et le caractère. Calculer les effectifs, leurs cumuls, la fréquence de 12, le mode, la moyenne et la médiane.",
+      "solution": "La population est la classe, un individu est un élève, et sa note est un caractère quantitatif discret. Pour les notes 8, 9, 10, 12, 15, 16, 18, les effectifs sont 4, 2, 5, 4, 3, 1, 1, et les cumuls 4, 6, 11, 15, 18, 19, 20. La fréquence de 12 vaut $4/20=1/5$, soit 20 %. Le mode vaut 10. Les observations de rangs 10 et 11 valent toutes deux 10, donc la médiane vaut 10. La moyenne vaut $227/20=11.35$.",
+      "review": "The source mentions a total of 66 in a median paragraph. The actual series has 20 observations.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "2": {
+      "pages": [
+        1
+      ],
+      "statement": "Les valeurs 1, 2 et 7 ont pour effectifs respectifs 5, 4 et 1. Calculer l’écart moyen absolu, la variance et l’écart-type.",
+      "solution": "La moyenne vaut $(5+8+7)/10=2$. Les écarts absolus valent 1, 0 et 5, donc l’écart moyen vaut $(5+5)/10=1$. La variance vaut $(5+25)/10=3$ et l’écart-type vaut $\\sqrt{3}$.",
+      "review": "The source data and bins were read from the rendered page; values were recomputed from those data.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "3": {
+      "pages": [
+        2
+      ],
+      "statement": "Les nombres d’heures d’absence de 0 à 10 ont pour effectifs 4, 2, 1, 5, 5, 5, 8, 1, 3, 3, 3. Calculer les cumuls croissants, la part ayant au moins 6 heures, le mode, la médiane, la moyenne, l’écart moyen absolu, la variance et l’écart-type.",
+      "solution": "Les cumuls sont 4, 6, 7, 12, 17, 22, 30, 31, 34, 37, 40. À partir de 6 heures, l’effectif est $40-22=18$, soit $18/40=0.45$. Le mode vaut 6 et les rangs 20,21 donnent 5. La moyenne est $200/40=5$. Les sommes pondérées des écarts absolus et carrés valent 92 et 328. On obtient $92/40=2.3$, $328/40=8.2$ et $\\sqrt{8.2}$.",
+      "review": "The source data and bins were read from the rendered page; values were recomputed from those data.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "4": {
+      "pages": [
+        2,
+        3
+      ],
+      "statement": "Notes : 14, 15, 6, 8, 10, 7, 14, 19, 6, 8, 9, 2, 10, 12, 8, 6, 15, 8, 12, 10. Regrouper en classes [0,5[, [5,10[, [10,15[, [15,20[. Donner les effectifs, les cumuls, la classe modale, les paramètres exacts de la série et de quoi tracer l’histogramme.",
+      "solution": "Les effectifs sont 1, 9, 7, 3 et les cumuls 1, 10, 17, 20. La classe modale est [5,10[. Sur les observations individuelles, la moyenne vaut $\\frac{199}{20}$, l’écart moyen absolu vaut $\\frac{63}{20}$ et la variance vaut $\\frac{6179}{400}$; l’écart-type est la racine de la variance. Pour l’histogramme, les quatre rectangles contigus de largeur 5 peuvent avoir pour hauteurs 1, 9, 7, 3. Si on remplace les valeurs par les centres de classes, on obtient à titre d’approximation la moyenne $10.5$, l’écart moyen $3.5$, la variance $16$ et l’écart-type $4$.",
+      "review": "The printed answer labels estimates from grouped midpoints as exact. The reconstruction distinguishes exact raw-series statistics from grouped estimates.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "5": {
+      "pages": [
+        3
+      ],
+      "statement": "Les classes [0,4[, [4,8[, [8,12[, [12,16[, [16,20[ ont pour effectifs 1, 2, 4, 2, 1. Déterminer la classe modale et estimer moyenne, écart moyen absolu, variance et écart-type par les centres.",
+      "solution": "La classe modale est [8,12[. Les centres 2,6,10,14,18 donnent la moyenne $100/10=10$. Avec ces centres, la somme pondérée des écarts absolus vaut $32$, et celle des carrés vaut $192$. On obtient $3.2$, $19.2$ et $\\sqrt{19.2}$. Ce sont des estimations si les observations individuelles ne sont pas disponibles.",
+      "review": "The source data and bins were read from the rendered page; values were recomputed from those data.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "6": {
+      "pages": [
+        3
+      ],
+      "statement": "Dans le pays de Cocagne, 10, 20, 25, 15, 5 familles ont respectivement 0,1,2,3,4 enfants. Décrire le diagramme en bâtons correspondant.",
+      "solution": "Sur l’axe des abscisses, prendre les entiers de 0 à 4; sur l’axe des ordonnées, compter les familles. Les cinq bâtons ont pour hauteurs 10, 20, 25, 15, 5. Avec une échelle de 1 cm pour 5 familles, leurs longueurs sont 2, 4, 5, 3, 1 cm. Le total est $10+20+25+15+5=75$ et 2 enfants est le mode.",
+      "review": "The source data and bins were read from the rendered page; values were recomputed from those data.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "7": {
+      "pages": [
+        3
+      ],
+      "statement": "Un diagramme en bâtons par tranches d’âge indique 20 employés de moins de 30 ans, 90 de 30 à 45 ans et 40 de plus de 45 ans. Quels effectifs peut-on déterminer pour moins de 30 ans, plus de 30 ans, de 30 à 45 ans, strictement plus de 30 ans jusqu’à 45 ans, strictement moins de 45 ans, et pour le total ?",
+      "solution": "On lit 20 et 90 pour les deux tranches exactes; le total vaut $20+90+40=150$. Un seuil strict à 30 exige le nombre d’employés de 30 ans, et un seuil strict à 45 celui des employés de 45 ans. Ces deux sous-effectifs ne sont pas fournis. Les effectifs à ces seuils stricts ne sont donc pas déterminables; en revanche l’effectif de 30 ans ou plus est $90+40=130$.",
+      "review": "The exact strict-boundary questions cannot be answered from the grouped bars; this limitation is made explicit instead of inventing counts.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "8": {
+      "pages": [
+        3,
+        4
+      ],
+      "statement": "Les notes 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14 et 17 ont pour effectifs 1, 2, 1, 1, 3, 4, 5, 6, 2, 4, 3 et 1, lus sur le diagramme. Donner le total et les pourcentages.",
+      "solution": "L’effectif total est 33. Pour chacun, le pourcentage exact est $100n/33$, où $n$ est l’effectif. Au centième, dans l’ordre du tableau : 3,03 %, 6,06 %, 3,03 %, 3,03 %, 9,09 %, 12,12 %, 15,15 %, 18,18 %, 6,06 %, 12,12 %, 9,09 % et 3,03 %. Les fréquences exactes totalisent 100 %.",
+      "review": "The source answer displays 0% for note 14, although its diagram and table show three observations.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "9": {
+      "pages": [
+        4
+      ],
+      "statement": "Sur 240 adhérents, le diagramme affiche football 58,3 %, tennis 25 %, handball 16,7 %. Retrouver les effectifs entiers, en interprétant les pourcentages à une décimale comme arrondis au dixième.",
+      "solution": "Les produits avec 240 donnent $139.92$, $60$ et $40.08$. L’erreur maximale due à un arrondi au dixième de pourcentage est $240\\cdot0.0005=0.12$, donc un seul entier est possible dans chaque cas : 140, 60, 40. Cela totalise $240$.",
+      "review": "The source data and bins were read from the rendered page; values were recomputed from those data.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "10": {
+      "pages": [
+        4
+      ],
+      "statement": "Les longueurs 37, 39, 40, 41, 42, 43, 44 et 48 m ont pour effectifs 4, 3, 4, 3, 2, 3, 5 et 2. Déterminer la médiane.",
+      "solution": "L’effectif vaut $26$, donc les rangs centraux sont 13 et 14. Jusqu’à 40 m, le cumul est $4+3+4=11$; les rangs 12 à 14 valent 41 m. La médiane est donc 41 m.",
+      "review": "The source data and bins were read from the rendered page; values were recomputed from those data.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "11": {
+      "pages": [
+        5
+      ],
+      "statement": "Tracer l’histogramme des classes contiguës de largeur 10, de [0,10[ à [80,90[, avec effectifs 10, 7, 29, 25, 15, 12, 5, 6, 5.",
+      "solution": "Comme toutes les classes ont largeur $10$, les hauteurs peuvent être directement 10, 7, 29, 25, 15, 12, 5, 6, 5. L’aire du troisième rectangle est $10\\cdot29=290$ dans cette échelle, soit dix fois son effectif, comme pour les autres classes. Les rectangles sont contigus.",
+      "review": "The source plotted third height is not consistent with its table. The reconstruction specifies the heights from the data.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "12": {
+      "pages": [
+        5,
+        6
+      ],
+      "statement": "Les classes [0,20[, [20,50[, [50,60[, [60,85[, [85,100[ ont pour effectifs 15, 34, 8, 10 et 13. Donner les largeurs et hauteurs d’un histogramme à aires égales aux effectifs.",
+      "solution": "Les largeurs sont 20, 30, 10, 25, 15. Les hauteurs sont $15/20$, $34/30$, $8/10$, $10/25$ et $13/15$, soit $45/60$, $68/60$, $48/60$, $24/60$ et $52/60$. Chaque produit largeur fois hauteur redonne l’effectif de la classe.",
+      "review": "The printed answer's third rectangle uses an inconsistent numerator and common denominator. The data give 8/10=48/60.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "13": {
+      "pages": [
+        6
+      ],
+      "statement": "Construire un histogramme pour [1,50;1,60[, [1,60;1,70[, [1,70;1,80[, [1,80;2,00[, avec effectifs 2, 6, 9, 8. Prendre 0,10 m pour unité de largeur.",
+      "solution": "Les largeurs en unités de 0,10 m sont 1,1,1,2, donc les hauteurs à tracer sont $2/1=2$, $6/1=6$, $9/1=9$ et $8/2=4$. Les rectangles sont contigus et leurs aires valent les effectifs.",
+      "review": "The source data and bins were read from the rendered page; values were recomputed from those data.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "85c5851019388accc2ea62545802435489870e39c98d6e8fab44dcdbd9a3159c": {
+    "3": {
+      "pages": [
+        5
+      ],
+      "statement": "Simplifier $612/1530$ et écrire $\\sqrt{612\\cdot1530}$ sous la forme $m\\sqrt{n}$.",
+      "solution": "On a $612=2^2\\cdot3^2\\cdot17$ et $1530=2\\cdot3^2\\cdot5\\cdot17$. Le PGCD vaut $2\\cdot3^2\\cdot17=306$ et la fraction irréductible est $2/5$. Le produit vaut $306^2\\cdot10$; sa racine est $306\\sqrt{10}$.",
+      "review": "The printed PGCD and fraction are incorrect. Dividing both numerator and denominator by 306 gives 2/5.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "702": {
+      "pages": [
+        3
+      ],
+      "statement": "Parmi 0, 1, 2, 17, 21, 41, 87, 105, 239, 2787, 191, 1004001, lesquels sont premiers ? Justifier.",
+      "solution": "Les nombres premiers sont 2, 17, 41, 191 et 239. Pour 17, il suffit de tester 2 et 3; pour 41, 2, 3 et 5; aucun ne divise. Pour 191 et 239, les premiers à tester sont 2, 3, 5, 7, 11, 13. Les restes pour 191 sont 1, 2, 1, 2, 4, 9, et pour 239, 1, 2, 4, 1, 8, 5: aucun zéro. 0 et 1 ne sont pas premiers par définition. Les autres ont un facteur propre, notamment $21=3\\cdot7$, $87=3\\cdot29$, $105=5\\cdot21$, $2787=3\\cdot929$, $1004001=3\\cdot334667$.",
+      "review": "Second exercise numbered 7 in the source; the normalized occurrence identifier is 702.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "765813282584f97544dd0b484a351fd7f34d994e88dc2ee7d6e9d5c5886b6076": {
+    "15": {
+      "pages": [
+        3
+      ],
+      "statement": "À l’aide des facteurs premiers, simplifier $84/60$, $\\sqrt{2100}$ et $\\sqrt{63}\\sqrt{105}$.",
+      "solution": "$84=2^2\\cdot3\\cdot7$ et $60=2^2\\cdot3\\cdot5$, donc le rapport vaut $7/5$. $2100=100\\cdot21$ donne $10\\sqrt{21}$. Enfin $63\\cdot105=(3\\cdot7)^2\\cdot15$, donc le dernier produit vaut $21\\sqrt{15}$.",
+      "review": "Statement and exact page checked against the render; solution recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "302": {
+      "pages": [
+        4
+      ],
+      "statement": "Simplifier $612/1530$ et écrire $\\sqrt{612\\cdot1530}$ sous la forme $m\\sqrt{n}$.",
+      "solution": "On a $612=2^2\\cdot3^2\\cdot17$ et $1530=2\\cdot3^2\\cdot5\\cdot17$. Le PGCD vaut $2\\cdot3^2\\cdot17=306$ et la fraction irréductible est $2/5$. Le produit vaut $306^2\\cdot10$; sa racine est $306\\sqrt{10}$.",
+      "review": "The printed PGCD and fraction are incorrect. Dividing both numerator and denominator by 306 gives 2/5.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "85c5851019388accc2ea62545802435489870e39c98d6e8fab44dcdbd9a3159c",
+        "exercise_no": 3
+      }
+    }
+  },
+  "0797e8311b71a9894eefbe6a21357693695e584b3802086848ffd1aebd266aaa": {
+    "2": {
+      "pages": [
+        2
+      ],
+      "statement": "Exprimer la relation vectorielle IC=−2IB/3 en termes d’homothétie.",
+      "solution": "L’homothétie de centre I et rapport $-\\frac{2}{3}$ envoie B sur C. Le rapport négatif place B et C de côtés opposés de I si B n’est pas I.",
+      "review": "Statement and exact page checked against the render; solution recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "3": {
+      "pages": [
+        2,
+        3
+      ],
+      "statement": "Exprimer chacune de ces relations par une homothétie : 2IA+3AB=0; 2ΩB=−BA; 3IA−5AB=0. Les couples de lettres désignent des vecteurs.",
+      "solution": "Dans le premier cas, en remplaçant AB par IB−IA, on obtient IB=IA/3, soit l’homothétie de centre I et de rapport $\\frac13$ envoyant A sur B. Dans le deuxième cas, AB=ΩB−ΩA, donc ΩB=−ΩA et le rapport est $-1$ avec centre Ω. Dans le troisième cas, remplacer AB par IB−IA donne 5IB=8IA; le centre est I et le rapport $\\frac85$.",
+      "review": "Statement and exact page checked against the render; solution recomputed.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "5afbaf47131bf6940b3514e8a97152fb9a288d0e6cde6a82e01e0c858c98ca53": {
+    "2": {
+      "pages": [
+        3
+      ],
+      "statement": "Exprimer la relation vectorielle IC=−2IB/3 en termes d’homothétie.",
+      "solution": "L’homothétie de centre I et rapport $-\\frac{2}{3}$ envoie B sur C. Le rapport négatif place B et C de côtés opposés de I si B n’est pas I.",
+      "review": "Statement and exact page checked against the render; solution recomputed.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "3": {
+      "pages": [
+        3
+      ],
+      "statement": "Exprimer chacune de ces relations par une homothétie : 2IA+3AB=0; 2ΩB=−BA; 3IA−5AB=0. Les couples de lettres désignent des vecteurs.",
+      "solution": "Dans le premier cas, en remplaçant AB par IB−IA, on obtient IB=IA/3, soit l’homothétie de centre I et de rapport $\\frac13$ envoyant A sur B. Dans le deuxième cas, AB=ΩB−ΩA, donc ΩB=−ΩA et le rapport est $-1$ avec centre Ω. Dans le troisième cas, remplacer AB par IB−IA donne 5IB=8IA; le centre est I et le rapport $\\frac85$.",
+      "review": "Statement and exact page checked against the render; solution recomputed.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "6a868cbe3b5b3138f5ba8b56b21beea8db52bbe2e86f0a9b13e70ca10dc5eb98": {
+    "1": {
+      "pages": [
+        2
+      ],
+      "statement": "Choisir appartenance, non-appartenance, inclusion ou non-inclusion pour les paires suivantes: 6 et ℤ; 2/3 et ℚ; √2 et ℚ, puis ℝ; ℚ et ℝ; ℕ et ℚ; −2/3 et ℝ₊; 2/3 et ℕ; 6/2 et ℕ; √100/5 et ℕ; ℚ et ℤ; ℤ et ℚ; π et ℤ; 0 et ℚ privé de zéro; −7/3 et les rationnels strictement positifs; √16 et ℕ; 0 et ℝ privé de zéro; {1,3,−8} et ℕ; ℝ₊ et ℝ; 1/2 et 𝔻; 1/3 et 𝔻.",
+      "solution": "Dans cet ordre: appartient, appartient, n’appartient pas, appartient, est inclus, est inclus, n’appartient pas, n’appartient pas, appartient, appartient, n’est pas inclus, est inclus, n’appartient pas, n’appartient pas, n’appartient pas, appartient, n’appartient pas, n’est pas inclus, est inclus, appartient, n’appartient pas. Notamment $6/2=3$, $\\sqrt{100}/5=2$, $\\sqrt{16}=4$ et $1/2=0.5$. Le contre-exemple à l’inclusion de l’ensemble dans ℕ est −8.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "edbdbd064a11447c91581a5c534f0b27f2eb4490c6e2d1b3eb7289b048f48694",
+        "exercise_no": 2
+      }
+    },
+    "2": {
+      "pages": [
+        2,
+        3
+      ],
+      "statement": "Simplifier : $A=\\frac{3}{4}+\\frac{5}{3}-\\frac{7}{6}$; $B=-\\frac{2}{3}+\\frac{7}{6}-\\frac{1}{4}-2$; $C=(\\frac{2}{3}-\\frac{5}{2})^2$; $D=\\frac{5+\\frac{1}{3}}{2-\\frac{3}{2}}$; $E=(1-\\frac{1}{3})(\\frac{2}{5}+1-\\frac{1}{2})$; $F=\\frac{7-\\frac4\\pi}{12-21\\pi}$; $G=((a-c)-(a-b))-((c-a)+(b-c))$.",
+      "solution": "Mettre au même dénominateur donne $A=15/12=5/4$ et $B=-21/12=-7/4$. $C=(-11/6)^2=121/36$. $D=(16/3)/(1/2)=32/3$. $E=(2/3)(9/10)=3/5$. Comme $12-21\\pi=-3(7\\pi-4)$, $F=-1/(3\\pi)$. Les deux groupes de $G$ valent $b-c$ et $b-a$, d’où $G=a-c$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "edbdbd064a11447c91581a5c534f0b27f2eb4490c6e2d1b3eb7289b048f48694",
+        "exercise_no": 3
+      }
+    },
+    "3": {
+      "pages": [
+        3
+      ],
+      "statement": "Simplifier : $A=\\sqrt{9/2}$, $B=\\sqrt{28}/\\sqrt{14}$, $C=3\\sqrt{20}+4\\sqrt{45}-2\\sqrt{80}-\\sqrt{180}$, $D=(\\sqrt{3}+\\sqrt{2}-\\sqrt{5})(\\sqrt{3}+\\sqrt{2}+\\sqrt{5})$, $E=\\frac{\\sqrt{3}+\\sqrt{5}}{\\sqrt{3}-\\sqrt{5}}-\\frac{\\sqrt{3}-\\sqrt{5}}{\\sqrt{3}+\\sqrt{5}}$.",
+      "solution": "On obtient $A=3\\sqrt{2}/2$ et $B=\\sqrt{2}$. Dans $C$, les termes valent respectivement $6\\sqrt{5}$, $12\\sqrt{5}$, $-8\\sqrt{5}$ et $-6\\sqrt{5}$, d’où $4\\sqrt{5}$. $D=(\\sqrt{3}+\\sqrt{2})^2-5=2\\sqrt{6}$. Au même dénominateur, le numérateur de $E$ vaut $4\\sqrt{15}$ et le dénominateur $3-5=-2$, donc $E=-2\\sqrt{15}$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "edbdbd064a11447c91581a5c534f0b27f2eb4490c6e2d1b3eb7289b048f48694",
+        "exercise_no": 4
+      }
+    },
+    "4": {
+      "pages": [
+        3
+      ],
+      "statement": "Montrer que $E=\\frac{5\\sqrt{7}}{\\sqrt{2}-\\sqrt{7}}+\\frac{5\\sqrt{2}}{\\sqrt{2}+\\sqrt{7}}$ est un entier.",
+      "solution": "Le dénominateur commun est $2-7=-5$. Les deux termes croisés du numérateur s’annulent et il reste $5\\cdot7+5\\cdot2=45$. Donc $E=-9$, un entier.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "edbdbd064a11447c91581a5c534f0b27f2eb4490c6e2d1b3eb7289b048f48694",
+        "exercise_no": 5
+      }
+    },
+    "5": {
+      "pages": [
+        3,
+        4
+      ],
+      "statement": "Simplifier $\\sqrt{2-\\sqrt{2+\\sqrt{2}}}\\sqrt{2+\\sqrt{2+\\sqrt{2}}}\\sqrt{2+\\sqrt{2}}\\sqrt{2}$.",
+      "solution": "Les radicandes sont non négatifs. Le produit des deux premiers radicaux vaut $\\sqrt{4-(2+\\sqrt{2})}=\\sqrt{2-\\sqrt{2}}$. En multipliant par le troisième, on obtient $\\sqrt{4-2}=\\sqrt{2}$. Le dernier facteur donne $2$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "edbdbd064a11447c91581a5c534f0b27f2eb4490c6e2d1b3eb7289b048f48694",
+        "exercise_no": 6
+      }
+    },
+    "6": {
+      "pages": [
+        4
+      ],
+      "statement": "Rationaliser le dénominateur de $1/(\\sqrt{2}-1)$.",
+      "solution": "Le produit des conjugués vaut $(\\sqrt{2}-1)(\\sqrt{2}+1)=2-1=1$. En multipliant le numérateur et le dénominateur par $\\sqrt{2}+1$, on obtient $\\sqrt{2}+1$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "edbdbd064a11447c91581a5c534f0b27f2eb4490c6e2d1b3eb7289b048f48694",
+        "exercise_no": 7
+      }
+    },
+    "7": {
+      "pages": [
+        4
+      ],
+      "statement": "Simplifier : $A=2^3(2^2)^4(2^{-5})^3$; $B=(-3)^1(-3)^5 3^2(-3)^{-10}$; $C=\\frac{3^{-5}4^{-2}}{12^3}\\frac9{2^2}$; $D=\\frac{(-2)^3(4^2)^{-1}8}{1024(-16)^{-4}}$; $E=\\frac{10^{-8}10^9 10^7 10^{-4}}{10^{-2}10^3 10^5}$.",
+      "solution": "On additionne les exposants d’une même base. $A=2^{3+8-15}=2^{-4}$. Les facteurs négatifs de $B$ ont un nombre pair de signes négatifs; $B=3^{1+5+2-10}=3^{-2}$. Pour $C$, $12=3\\cdot2^2$, donc $C=3^{-6}2^{-12}$. Le numérateur de $D$ vaut $-4$ et son dénominateur $2^{10}2^{-16}=2^{-6}$, d’où $D=-256$. Pour $E$, les exposants totaux sont $4$ et $6$, donnant $10^{-2}$.",
+      "review": "Source answer D=-16 is inconsistent with its stated exponent on -16. The reconstruction gives -256.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "edbdbd064a11447c91581a5c534f0b27f2eb4490c6e2d1b3eb7289b048f48694",
+        "exercise_no": 8
+      }
+    },
+    "8": {
+      "pages": [
+        4
+      ],
+      "statement": "Mettre d’abord $10^{-4}$ en facteur, puis écrire en notation scientifique $9\\cdot10^{-3}+0.4\\cdot10^{-2}-9\\cdot10^{-4}$.",
+      "solution": "Après mise en facteur, le multiplicateur vaut $90+40-9=121$. Donc le nombre est $121\\cdot10^{-4}=1.21\\cdot10^{-2}$.",
+      "review": "No worked solution is printed for this question; the scientific form was independently computed.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "edbdbd064a11447c91581a5c534f0b27f2eb4490c6e2d1b3eb7289b048f48694",
+        "exercise_no": 10
+      }
+    },
+    "9": {
+      "pages": [
+        5
+      ],
+      "statement": "Écrire $10-4\\sqrt{6}$ comme le carré d’une différence et $4+2\\sqrt{2}$ comme le carré d’une somme.",
+      "solution": "Le premier carré est $(2-\\sqrt{6})^2$. Pour le second, prendre les deux termes positifs $\\sqrt{2+\\sqrt{2}}$ et $\\sqrt{2-\\sqrt{2}}$. Leurs carrés s’additionnent en $4$ et leur produit vaut $\\sqrt{(2+\\sqrt{2})(2-\\sqrt{2})}=\\sqrt{2}$, d’où le résultat.",
+      "review": "The source's printed answer uses 4+2√3, while the statement shows 4+2√2.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "edbdbd064a11447c91581a5c534f0b27f2eb4490c6e2d1b3eb7289b048f48694",
+        "exercise_no": 14
+      }
+    },
+    "10": {
+      "pages": [
+        5
+      ],
+      "quarantine_reason": "source_insufficient_domain_hypotheses",
+      "review": "The source allows nonzero a,b with a≥b, but the expression uses both √(a−b) and √(a+b). For a=1,b=−2, the stated premise holds and the radicals are not all real. A valid real-domain version needs a≥|b|.",
+      "same_review_as": {
+        "source_sha256": "edbdbd064a11447c91581a5c534f0b27f2eb4490c6e2d1b3eb7289b048f48694",
+        "exercise_no": 15
+      }
+    },
+    "11": {
+      "pages": [
+        5
+      ],
+      "statement": "Factoriser $A=16x^2-8x+1$, $B=16-25x^2$, $C=1-(1-3x)^2$, $D=(2x-1)^3-8$, $E=27+x^3$, $F=x^{12}-2x^6+1$, $G=x^5+x^3-x^2-1$ et $H=x^3+1+2(x^2-1)-(x+1)$.",
+      "solution": "$A=(4x-1)^2$, $B=(4-5x)(4+5x)$ et $C=3x(2-3x)$. Les identités de cubes donnent $D=(2x-3)(4x^2+3)$ et $E=(x+3)(x^2-3x+9)$. $F=(x^6-1)^2$. Par regroupement, $G=(x^2+1)(x^3-1)=(x^2+1)(x-1)(x^2+x+1)$. Enfin $H=(x+1)(x^2+x-2)=(x+1)(x+2)(x-1)$.",
+      "review": "Statement checked against the rendered page; calculations independently recomputed.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "edbdbd064a11447c91581a5c534f0b27f2eb4490c6e2d1b3eb7289b048f48694",
+        "exercise_no": 16
+      }
+    }
+  },
+  "3f4e22a5cc908cd2b68d46cfd52eaaec591931932af8be0eadcadf995e9797a8": {
+    "1": {
+      "pages": [
+        1
+      ],
+      "statement": "Dans un repère orthonormé, construire A(−4,2), B(−2,3), C(−3,3), E(0,4), F(−3,0), et des représentants issus de l’origine des vecteurs de coordonnées $(3,2)$ et $(-2,-4)$.",
+      "solution": "Placer chaque point à l’intersection de sa verticale d’abscisse et de son horizontale d’ordonnée. Pour les deux vecteurs, prendre les flèches de l’origine vers $(3,2)$ et $(-2,-4)$. Leurs différences de coordonnées sont exactement les deux couples prescrits.",
+      "review": "The rendered figure's labels differ from the stated coordinate list. The construction follows the statement.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "2": {
+      "pages": [
+        1
+      ],
+      "statement": "Pour A(1,2), B(−5,4) et l’origine O, déterminer le milieu I de [AB] et la longueur AB, puis C vérifiant OC=OA+OB en notation vectorielle. Identifier OACB et calculer le vecteur OA+2OB+IC.",
+      "solution": "Les moyennes donnent $I=(-2,3)$ et $AB=\\sqrt{36+4}=2\\sqrt{10}$. Additionner les coordonnées donne $C=(-4,6)$. Les vecteurs OA et BC ont les mêmes coordonnées $(1,2)$ et ne sont pas colinéaires à OB, donc OACB est un parallélogramme non dégénéré. IC a pour coordonnées $(-2,3)$; la somme demandée vaut $(-11,13)$.",
+      "review": "Statement checked against the rendered worksheet; independent calculation recorded.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "3": {
+      "pages": [
+        1
+      ],
+      "statement": "Dans un repère orthonormé, A(1,2), B(−3,−1), C(3,−2). Trouver D tel que AB=BD en notation vectorielle, le milieu I de [AB], et les longueurs AB, AC, BC.",
+      "solution": "AB a pour coordonnées $(-4,-3)$, donc $D=(-7,-4)$. Les moyennes donnent $I=(-1,1/2)$. La formule de distance donne $AB=\\sqrt{16+9}=5$, $AC=\\sqrt{4+16}=\\sqrt{20}$ et $BC=\\sqrt{36+1}=\\sqrt{37}$.",
+      "review": "Statement checked against the rendered worksheet; independent calculation recorded.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "4": {
+      "pages": [
+        2
+      ],
+      "statement": "Les vecteurs $(3,-2)$ et $(-6,4)$ sont-ils colinéaires ?",
+      "solution": "On peut calculer $3\\cdot4-(-2)(-6)=0$. On peut aussi reconnaître que le second vecteur est le premier multiplié par $-2$. Ils sont colinéaires.",
+      "review": "Statement checked against the rendered worksheet; independent calculation recorded.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "6": {
+      "pages": [
+        2
+      ],
+      "statement": "Pour quels réels $m$ les vecteurs suivants sont-ils colinéaires : 1) $(3,2m+1)$ et $(2,m)$; 2) $(m,1)$ et $(1,m)$ ?",
+      "solution": "1) Le déterminant vaut $3m-2(2m+1)=-m-2$, donc le seul paramètre est $m=-2$. 2) Le déterminant vaut $m^2-1=(m-1)(m+1)$, donc $m=-1$ ou $m=1$.",
+      "review": "The source repeats −1 in one intermediate line; the factorization yields both −1 and 1.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "7": {
+      "pages": [
+        2
+      ],
+      "statement": "Paramétrer la droite par A(3,−5) de vecteur directeur $(−2,3)$.",
+      "solution": "Le vecteur directeur est non nul. Un point s’écrit A plus un multiple du vecteur, donc $x=3-2t$ et $y=-5+3t$ pour tout réel $t$.",
+      "review": "Statement checked against the rendered worksheet; independent calculation recorded.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "9": {
+      "pages": [
+        3
+      ],
+      "statement": "Donner un point et une direction de la droite $x=7t-1$, $y=-4t+11$, $t$ réel.",
+      "solution": "Pour $t=0$, on obtient $(-1,11)$. Quand le paramètre augmente d’une unité, la différence est $(7,-4)$, vecteur directeur non nul.",
+      "review": "Statement checked against the rendered worksheet; independent calculation recorded.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "16": {
+      "pages": [
+        4
+      ],
+      "statement": "Représenter graphiquement les trois droites $2x+y-3=0$, $x=3$ et $y=2$.",
+      "solution": "Pour la première, tracer par $(0,3)$ et $(1,1)$, deux points distincts qui satisfont l’équation. Pour la deuxième, tracer la verticale d’abscisse 3. Pour la troisième, tracer l’horizontale d’ordonnée 2.",
+      "review": "Statement checked against the rendered worksheet; independent calculation recorded.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "ce6d760a564542f08ebff74cacfcc627f4ed2ff697deabe915faa1c1c4009430": {
+    "31": {
+      "pages": [
+        2
+      ],
+      "statement": "Comparer $4a-1$ et $4a^2$ pour tout réel $a$, et préciser quand les valeurs coïncident.",
+      "solution": "La différence vaut $4a^2-(4a-1)=(2a-1)^2$. Le carré est toujours non négatif, donc $4a^2\\geq4a-1$. Le carré est nul exactement si $a=1/2$.",
+      "review": "Statement checked against the rendered worksheet; independent calculation recorded.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "730866369ec67c41769e546cbc188a91bcd7c661c880bd305934fdc1e9106143": {
+    "3": {
+      "pages": [
+        1
+      ],
+      "statement": "A, B et C sont non alignés. Construire D et E tels que AD=BC et AE+AD=0 en notation vectorielle. Déterminer la nature de EACB.",
+      "solution": "Construire D par la translation d’A selon BC, puis E comme le symétrique de D par rapport à A. Ainsi EA=AD=BC. Les côtés opposés EA et BC sont représentés par le même vecteur; EACB est un parallélogramme. Comme A, B, C ne sont pas alignés, il n’est pas dégénéré.",
+      "review": "The problem asks for a geometric construction and vector proof without an algebraic quantity; explicit narrative evidence is the parallel-side criterion.",
+      "math_applicability": "NARRATIVE"
+    }
+  },
+  "b386d9550ef9a95ef93dabddf97d304d12f0325468d21d683934218e5c1aaf30": {
+    "3": {
+      "pages": [
+        2,
+        3
+      ],
+      "statement": "Réduire les angles $\\frac{9\\pi}{2}$, $\\frac{11\\pi}{3}$, $\\frac{67\\pi}{4}$ et $\\frac{19\\pi}{3}$ dans ]−π,π].",
+      "solution": "Soustraire respectivement $4\\pi$, $4\\pi$, $16\\pi$ et $6\\pi$, tous multiples de $2\\pi$. On obtient $\\frac{\\pi}{2}$, $-\\frac{\\pi}{3}$, $\\frac{3\\pi}{4}$ et $\\frac{\\pi}{3}$, tous dans l’intervalle demandé.",
+      "review": "Rendered question checked and the exact trigonometric values independently derived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "5": {
+      "pages": [
+        4
+      ],
+      "statement": "Calculer cosinus, sinus et tangente aux angles $7\\pi$, $\\frac{5\\pi}{6}$, $\\frac{7\\pi}{6}$, $\\frac{3\\pi}{4}$ et $-\\frac{4\\pi}{3}$.",
+      "solution": "On réduit modulo $2\\pi$, puis on utilise l’angle de référence et le quadrant. Pour $7\\pi$, le triplet est $(-1,0,0)$. Pour $5\\pi/6$, on a $(-\\sqrt{3}/2,1/2,-\\sqrt{3}/3)$. Pour $7\\pi/6$, on a $(-\\sqrt{3}/2,-1/2,\\sqrt{3}/3)$. Pour $3\\pi/4$, on a $(-\\sqrt{2}/2,\\sqrt{2}/2,-1)$. Enfin $-4\\pi/3$ se réduit à $2\\pi/3$; le triplet est $(-1/2,\\sqrt{3}/2,-\\sqrt{3})$.",
+      "review": "The source incorrectly shows a negative sinus at 3π/4; the second-quadrant sine is positive.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "6": {
+      "pages": [
+        4
+      ],
+      "statement": "Calculer $\\cos(\\frac{10\\pi}{3})$, $\\sin(\\frac{53\\pi}{6})$, $\\cos(\\frac{34\\pi}{3})$, $\\cos(\\frac{13\\pi}{6})$ et $\\tan(\\frac{37\\pi}{4})$.",
+      "solution": "Pour les quatre premiers, réduire les angles modulo $2\\pi$ donne $4\\pi/3$, $5\\pi/6$, $4\\pi/3$ et $\\pi/6$. Les valeurs sont $-1/2$, $1/2$, $-1/2$ et $\\sqrt{3}/2$. La tangente a période $\\pi$ : l’angle se réduit à $\\pi/4$ et la valeur est $1$.",
+      "review": "Rendered question checked and the exact trigonometric values independently derived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "8": {
+      "pages": [
+        5
+      ],
+      "statement": "On suppose $\\tan x=1/3$ et $\\frac{\\pi}{2}<x<\\pi$. Déterminer cosinus et sinus, ou montrer que les données sont incompatibles.",
+      "solution": "Dans le deuxième quadrant, $\\sin x>0$ et $\\cos x<0$. Ainsi $\\tan x<0$, ce qui contredit $\\tan x=1/3$. Aucun réel ne satisfait les deux conditions.",
+      "review": "The printed answer has both sine and cosine negative, which contradicts the stated second-quadrant hypothesis.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "9": {
+      "pages": [
+        5
+      ],
+      "statement": "Pour $\\sin x=-4/5$ et $-\\frac{\\pi}{2}<x<\\frac{\\pi}{2}$, calculer cosinus et tangente.",
+      "solution": "Le cosinus est strictement positif et son carré vaut $1-16/25=9/25$. Donc $\\cos x=3/5$, puis $\\tan x=-4/3$.",
+      "review": "Rendered question checked and the exact trigonometric values independently derived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "10": {
+      "pages": [
+        5,
+        6
+      ],
+      "statement": "1) Si $\\sin x=\\sqrt{2}/3$ et $\\frac{\\pi}{2}<x<\\pi$, trouver cosinus et tangente. 2) Si $-\\pi<x<-\\frac{\\pi}{2}$ et $\\tan x=2\\sqrt{3}$, trouver cosinus et sinus. 3) Si $\\cos x>\\sin x>0$ et $(\\cos x)(\\sin x)=\\sqrt{2}/3$, trouver somme, différence, cosinus et sinus.",
+      "solution": "1) Le carré du cosinus vaut $1-2/9=7/9$ et le signe est négatif : $\\cos x=-\\sqrt{7}/3$, $\\tan x=-\\sqrt{14}/7$. 2) $\\cos^2x=1/(1+12)=1/13$; le quadrant donne $\\cos x=-\\sqrt{13}/13$ et $\\sin x=-2\\sqrt{39}/13$. 3) Les carrés de la somme et de la différence valent $1+2\\sqrt{2}/3$ et $1-2\\sqrt{2}/3$. Les deux quantités étant positives, elles valent $(\\sqrt{2}+1)/\\sqrt{3}$ et $(\\sqrt{2}-1)/\\sqrt{3}$. La demi-somme vaut $\\sqrt{6}/3$ et la demi-différence vaut $\\sqrt{3}/3$.",
+      "review": "Rendered question checked and the exact trigonometric values independently derived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "11": {
+      "pages": [
+        6
+      ],
+      "statement": "Simplifier : A = sin(π−x)cos(π/2−x)−sin(π/2−x)cos(π−x); B = (sin x+sin(π−x))/cos(π−x); C = cos(5π/6)+sin(5π/6)−tan(5π/6); D = sin(11π−x)+cos(5π+x)+cos(14π−x); E = tan(π−x)+tan(π+x); F = cos²(π/5)+sin²(3π/10); G = somme de cos(kπ/7) pour k de 1 à 6; H = somme de sin²(kπ/8) pour k égal à 1,3,5,7.",
+      "solution": "Les relations de complément et de supplément donnent $A=\\sin^2 x+\\cos^2 x=1$. Pour $\\cos x\\ne0$, $B=-2\\tan x$ et $E=0$. Les valeurs remarquables donnent $C=(3-\\sqrt{3})/6$. Par périodicité, les deux cosinus de D s’opposent et $D=\\sin x$. Les deux arguments de F sont complémentaires, donc $F=1$. Dans G, chaque paire d’angles supplémentaires s’annule, donc $G=0$. Dans H, les angles supplémentaires ont des sinus égaux; les deux carrés distincts sont complémentaires et leur somme vaut 1. Ainsi $H=2$.",
+      "review": "Rendered question checked and the exact trigonometric values independently derived.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "12": {
+      "pages": [
+        6,
+        7
+      ],
+      "statement": "Simplifier A = cos(π/5)+sin(π/5)+cos(4π/5)−2sin(4π/5)+cos(3π/10); B = somme des cosinus carrés de kπ/8 pour k égal à 1,3,5,7; C = somme des sinus carrés de kπ/12 pour k égal à 1,3,5,7,9,11.",
+      "solution": "Dans A, les cosinus des angles supplémentaires s’annulent; les sinus restants se compensent parce que $\\cos(3\\pi/10)=\\sin(\\pi/5)$. Donc $A=0$. Dans B, les angles supplémentaires doublent la somme des deux premiers carrés; ces deux angles sont complémentaires. Donc $B=2$. De même, C vaut deux fois la somme des trois premiers carrés; les angles π/12 et 5π/12 sont complémentaires, et $\\sin^2(\\pi/4)=1/2$. Ainsi $C=2(1+1/2)=3$.",
+      "review": "Rendered question checked and the exact trigonometric values independently derived.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "6cbf743345c371e1f5e041b6b7b3ebe675236d6adb9b0700ab672663741b8dd3": {
+    "2": {
+      "pages": [
+        1
+      ],
+      "statement": "Exprimer la relation vectorielle IC=−2IB/3 en termes d’homothétie.",
+      "solution": "L’homothétie de centre I et rapport $-\\frac{2}{3}$ envoie B sur C. Le rapport négatif place B et C de côtés opposés de I si B n’est pas I.",
+      "review": "Statement and exact page checked against the render; solution recomputed.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "0797e8311b71a9894eefbe6a21357693695e584b3802086848ffd1aebd266aaa",
+        "exercise_no": 2
+      }
+    },
+    "3": {
+      "pages": [
+        1,
+        2
+      ],
+      "statement": "Exprimer chacune de ces relations par une homothétie : 2IA+3AB=0; 2ΩB=−BA; 3IA−5AB=0. Les couples de lettres désignent des vecteurs.",
+      "solution": "Dans le premier cas, en remplaçant AB par IB−IA, on obtient IB=IA/3, soit l’homothétie de centre I et de rapport $\\frac13$ envoyant A sur B. Dans le deuxième cas, AB=ΩB−ΩA, donc ΩB=−ΩA et le rapport est $-1$ avec centre Ω. Dans le troisième cas, remplacer AB par IB−IA donne 5IB=8IA; le centre est I et le rapport $\\frac85$.",
+      "review": "Statement and exact page checked against the render; solution recomputed.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "0797e8311b71a9894eefbe6a21357693695e584b3802086848ffd1aebd266aaa",
+        "exercise_no": 3
+      }
+    }
+  },
+  "74118f03ca19a98c324e36c5fab98c658566f1623dafad4e8133201a079d2a85": {
+    "302": {
+      "pages": [
+        2
+      ],
+      "statement": "Simplifier $612/1530$ et écrire $\\sqrt{612\\cdot1530}$ sous la forme $m\\sqrt{n}$.",
+      "solution": "On a $612=2^2\\cdot3^2\\cdot17$ et $1530=2\\cdot3^2\\cdot5\\cdot17$. Le PGCD vaut $2\\cdot3^2\\cdot17=306$ et la fraction irréductible est $2/5$. Le produit vaut $306^2\\cdot10$; sa racine est $306\\sqrt{10}$.",
+      "review": "The printed PGCD and fraction are incorrect. Dividing both numerator and denominator by 306 gives 2/5.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "85c5851019388accc2ea62545802435489870e39c98d6e8fab44dcdbd9a3159c",
+        "exercise_no": 3
+      }
+    }
+  },
+  "7b9bc95f7cb74f8ddbee2f02d470fe5f5236e753009a1ca5456ca46164cc24cc": {
+    "1": {
+      "pages": [
+        4,
+        5
+      ],
+      "statement": "Réduire les angles $\\frac{9\\pi}{2}$, $\\frac{11\\pi}{3}$, $\\frac{67\\pi}{4}$ et $\\frac{19\\pi}{3}$ dans ]−π,π].",
+      "solution": "Soustraire respectivement $4\\pi$, $4\\pi$, $16\\pi$ et $6\\pi$, tous multiples de $2\\pi$. On obtient $\\frac{\\pi}{2}$, $-\\frac{\\pi}{3}$, $\\frac{3\\pi}{4}$ et $\\frac{\\pi}{3}$, tous dans l’intervalle demandé.",
+      "review": "Rendered question checked and the exact trigonometric values independently derived.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "b386d9550ef9a95ef93dabddf97d304d12f0325468d21d683934218e5c1aaf30",
+        "exercise_no": 3
+      }
+    },
+    "3": {
+      "pages": [
+        8
+      ],
+      "statement": "On suppose $\\tan x=1/3$ et $\\frac{\\pi}{2}<x<\\pi$. Déterminer cosinus et sinus, ou montrer que les données sont incompatibles.",
+      "solution": "Dans le deuxième quadrant, $\\sin x>0$ et $\\cos x<0$. Ainsi $\\tan x<0$, ce qui contredit $\\tan x=1/3$. Aucun réel ne satisfait les deux conditions.",
+      "review": "The printed answer has both sine and cosine negative, which contradicts the stated second-quadrant hypothesis.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "b386d9550ef9a95ef93dabddf97d304d12f0325468d21d683934218e5c1aaf30",
+        "exercise_no": 8
+      }
+    },
+    "4": {
+      "pages": [
+        8,
+        9
+      ],
+      "statement": "Simplifier : A = sin(π−x)cos(π/2−x)−sin(π/2−x)cos(π−x); B = (sin x+sin(π−x))/cos(π−x); C = cos(5π/6)+sin(5π/6)−tan(5π/6); D = sin(11π−x)+cos(5π+x)+cos(14π−x); E = tan(π−x)+tan(π+x); F = cos²(π/5)+sin²(3π/10); G = somme de cos(kπ/7) pour k de 1 à 6; H = somme de sin²(kπ/8) pour k égal à 1,3,5,7.",
+      "solution": "Les relations de complément et de supplément donnent $A=\\sin^2 x+\\cos^2 x=1$. Pour $\\cos x\\ne0$, $B=-2\\tan x$ et $E=0$. Les valeurs remarquables donnent $C=(3-\\sqrt{3})/6$. Par périodicité, les deux cosinus de D s’opposent et $D=\\sin x$. Les deux arguments de F sont complémentaires, donc $F=1$. Dans G, chaque paire d’angles supplémentaires s’annule, donc $G=0$. Dans H, les angles supplémentaires ont des sinus égaux; les deux carrés distincts sont complémentaires et leur somme vaut 1. Ainsi $H=2$.",
+      "review": "Rendered question checked and the exact trigonometric values independently derived.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "b386d9550ef9a95ef93dabddf97d304d12f0325468d21d683934218e5c1aaf30",
+        "exercise_no": 11
+      }
+    },
+    "2": {
+      "pages": [
+        8
+      ],
+      "statement": "Pour $\\cos x\\ne0$, démontrer $1+(\\tan x)^2=\\frac{1}{(\\cos x)^2}$.",
+      "solution": "Comme $\\tan x=\\frac{\\sin x}{\\cos x}$, on réunit les deux termes sur le dénominateur $(\\cos x)^2$, non nul sur le domaine. Le numérateur est $(\\cos x)^2+(\\sin x)^2=1$. On obtient donc $1+(\\tan x)^2=\\frac{1}{(\\cos x)^2}$.",
+      "review": "The rendered identity was checked by the fundamental sine-cosine relation, with the denominator domain retained.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "e998b2e7ea888a98ce7086b2752e051cd896447dc6300b5b81bab32e3697860e": {
+    "1": {
+      "pages": [
+        1
+      ],
+      "statement": "Soit $f(x)=3x^2-1$. Calculer les images de $1$, $\\sqrt{2}$ et $-1$, puis les antécédents de $2$.",
+      "solution": "Les images sont $f(1)=2$, $f(\\sqrt{2})=5$ et $f(-1)=2$. L’équation $3x^2-1=2$ équivaut à $x^2=1$, dont les deux solutions sont $-1$ et $1$.",
+      "review": "The rendered question is bound to its source hash; formulas, endpoints and conclusions were checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "4": {
+      "pages": [
+        3
+      ],
+      "statement": "Comparer les fonctions $f(x)=\\frac{3x^2+1}{\\sqrt{x^2}}$ et $g(x)=\\frac{1+3x^2}{|x|}$.",
+      "solution": "Pour chacune, le seul point exclu est $x=0$. Sur ce domaine, $\\sqrt{x^2}=|x|$ et $3x^2+1=1+3x^2$. Les domaines sont égaux et les images coïncident partout; les fonctions sont égales.",
+      "review": "The rendered question is bound to its source hash; formulas, endpoints and conclusions were checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "5": {
+      "pages": [
+        3
+      ],
+      "statement": "Les fonctions $h(x)=\\frac{x^2-x}{x}$ et $t(x)=x-1$ sont-elles égales ?",
+      "solution": "Quand $x\\ne0$, la simplification donne $h(x)=x-1=t(x)$. Mais en $x=0$, $t(0)=-1$ alors que h n’est pas définie. Les domaines diffèrent, donc les fonctions ne sont pas égales.",
+      "review": "The rendered question is bound to its source hash; formulas, endpoints and conclusions were checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "7": {
+      "pages": [
+        3
+      ],
+      "statement": "Quelle est la courbe d’une fonction affine $f(x)=ax+b$ sur ℝ ?",
+      "solution": "C’est une droite d’équation $y=ax+b$. Elle passe par $(0,b)$ et $(1,a+b)$, deux points distincts; son coefficient directeur vaut $a$.",
+      "review": "The rendered question is bound to its source hash; formulas, endpoints and conclusions were checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "8": {
+      "pages": [
+        3,
+        4
+      ],
+      "statement": "Tracer la représentation graphique de $f(x)=|2x+3|$.",
+      "solution": "Le domaine est ℝ. Le terme intérieur s’annule en $x=-3/2$. À gauche du seuil, on trace $y=-2x-3$; à droite, $y=2x+3$. Les deux demi-droites se rejoignent en $(-3/2,0)$. Le point $(0,3)$ appartient à la branche droite.",
+      "review": "The rendered question is bound to its source hash; formulas, endpoints and conclusions were checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "9": {
+      "pages": [
+        4
+      ],
+      "statement": "Tracer la représentation graphique de $f(x)=|x-2|+|x+2|$.",
+      "solution": "Pour $x<-2$, les deux termes intérieurs sont négatifs et $f(x)=-2x$. Entre les deux seuils, les termes ont des signes opposés et $f(x)=4$. Pour $x>2$, $f(x)=2x$. Les segments se joignent en $(-2,4)$ et $(2,4)$.",
+      "review": "The rendered question is bound to its source hash; formulas, endpoints and conclusions were checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "10": {
+      "pages": [
+        4
+      ],
+      "statement": "La courbe est la ligne brisée dont les sommets successifs sont (−6,−2), (−3,4), (−1,−4), (2,2), (7,−3). Lire les images de −5,−3,0,6; les antécédents de −1 et de 0; le nombre de solutions de f(x)=m; les solutions de f(x)<0 et de f(x)≥2.",
+      "solution": "Les quatre images sont, dans l’ordre, 0, 4, −2, −2. Les antécédents de −1 sont $-11/2$, $-7/4$, $1/2$, $5$; ceux de zéro sont $-5$, $-2$, $1$, $4$. Le nombre d’intersections est nul hors de [−4,4], vaut 1 pour m=−4 ou m=4, 2 pour −4<m<−3 ou 2<m<4, 3 pour −3≤m<−2 ou m=2, et 4 pour −2≤m<2. Pour f(x)<0, on prend [−6,−5[ ∪ ]−2,1[ ∪ ]4,7]. Pour f(x)≥2, on prend [−4,−5/2] et le point isolé $2$.",
+      "review": "Coordinates were read from the plotted vertices and checked segment by segment. The printed answers omit endpoint cases and give an incorrect first interval for f(x)<0.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "11": {
+      "pages": [
+        4,
+        5
+      ],
+      "statement": "Étudier la parité de $f(x)=3x^2-5$, $g(x)=\\frac3x$, $h(x)=2x^3+x^2$ et $t(x)=\\frac{x}{x-2}$.",
+      "solution": "f est paire car $f(-x)=f(x)$ sur ℝ. g est impaire sur le domaine symétrique excluant 0, car $g(-x)=-g(x)$. Sur ℝ, pour h on a $h(1)=3$ et $h(-1)=-1$; cela écarte les deux parités. Le domaine de t exclut 2 mais contient −2, donc il n’est pas symétrique et ne permet aucune des deux parités.",
+      "review": "The rendered question is bound to its source hash; formulas, endpoints and conclusions were checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "24": {
+      "pages": [
+        10
+      ],
+      "statement": "Pour $f(x)=\\frac{-2x+1}{2x-4}$, déterminer le domaine et écrire $f(x)=\\beta+\\frac{k}{x-\\alpha}$. Donner la variation et un moyen de tracer la courbe.",
+      "solution": "Le domaine exclut $x=2$. La division donne $f(x)=-1-\\frac{3}{2(x-2)}$, donc $\\alpha=2$, $\\beta=-1$, $k=-3/2$. Sur chaque côté de 2, la réciproque de $x-2$ décroît; le facteur négatif rend f croissante. La courbe est centrée en $(2,-1)$, approche $x=2$ et $y=-1$, et passe par $(1,1/2)$ et $(3,-5/2)$.",
+      "review": "The rendered question is bound to its source hash; formulas, endpoints and conclusions were checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "25": {
+      "pages": [
+        10,
+        11
+      ],
+      "statement": "Pour $f(x)=\\frac{2x+1}{x-1}$, déterminer le domaine et écrire $f(x)=\\beta+\\frac{k}{x-\\alpha}$. Donner la variation et un moyen de tracer la courbe.",
+      "solution": "Le domaine exclut $x=1$. Réécrire le numérateur donne $f(x)=2+\\frac{3}{x-1}$, donc $\\alpha=1$, $\\beta=2$, $k=3$. Le facteur positif conserve la décroissance de la réciproque sur chaque branche. Les droites limites sont $x=1$ et $y=2$. La courbe est centrée en $(1,2)$ et passe par $(0,-1)$ et $(2,5)$.",
+      "review": "The rendered question is bound to its source hash; formulas, endpoints and conclusions were checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "26": {
+      "pages": [
+        11
+      ],
+      "statement": "Pour $g(x)=\\frac{-x}{x-2}$, déterminer le domaine et écrire $g(x)=\\beta+\\frac{k}{x-\\alpha}$. Donner la variation et un moyen de tracer la courbe.",
+      "solution": "Le domaine exclut $x=2$. La division donne $g(x)=-1-\\frac{2}{x-2}$, donc $\\alpha=2$, $\\beta=-1$, $k=-2$. Sur chacune des deux branches, l’inverse décroît et le facteur négatif inverse cet ordre. La courbe est centrée en $(2,-1)$, approche $x=2$ et $y=-1$, et passe par $(1,1)$ et $(3,-3)$.",
+      "review": "The rendered question is bound to its source hash; formulas, endpoints and conclusions were checked independently.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "d1f9290c8b15b30288086d68f1c2ebabdb6941f949021e969079ca129af3e022": {
+    "1": {
+      "pages": [
+        1,
+        2
+      ],
+      "statement": "Résoudre sur ℝ : 1) $-2x+22=0$; 2) $3(2x+5)=6x-1$; 3) $4(x-2)=6x-2(x+4)$; 4) $(2x+3)^2-(2x+3)(x-4)=0$; 5) $x^2-100=0$; 6) $\\frac{3}{x+2}-\\frac{5}{x-2}=0$; 7) $\\frac{(x-7)(x+3)}{x^2-9}=0$; 8) $\\frac{4x+2}{x-3}=5$; 9) $|7x-10|=|6+3x|$; 10) $x^3-7x=0$.",
+      "solution": "1) $x=11$. 2) Il reste $15=-1$, donc aucune solution. 3) Les deux membres se réduisent à $4x-8$, donc tout réel convient. 4) La factorisation donne $(2x+3)(x+7)$, donc $x=-3/2$ ou $x=-7$. 5) $x=-10$ ou $x=10$. 6) Hors de −2 et 2, le numérateur réduit vaut $-2x-16$; $x=-8$ convient. 7) Hors de −3 et 3, seul $x=7$ convient. 8) Hors de 3, $4x+2=5x-15$ donne $x=17$. 9) En égalant les arguments ou leurs opposés, $4x=16$ ou $10x=4$, donc $x=4$ ou $x=2/5$. 10) Factoriser $x(x^2-7)$; les racines sont $0$, $-\\sqrt{7}$ et $\\sqrt{7}$.",
+      "review": "Rendered equations and all domain or boundary conditions checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "2": {
+      "pages": [
+        2
+      ],
+      "statement": "Résoudre : a) $\\frac{3x+5}{x-1}=0$; b) $\\frac{(2x+1)(x-3)}{x-4}=0$; c) $\\frac{x^2-9}{x+3}=0$; d) $1-\\frac{x+3}{x-3}=\\frac{2}{2-x}$.",
+      "solution": "a) Le pôle est 1 et la racine est $x=-5/3$. b) Le pôle est 4 et les racines sont $x=-1/2$ et $x=3$. c) Le pôle est −3, donc parmi les zéros du numérateur seul $x=3$ est admissible. d) Hors de 2 et 3, la mise au même dénominateur donne le numérateur $4x-6$ avec pour dénominateur $(x-3)(2-x)$. Seul $x=3/2$ convient.",
+      "review": "Rendered equations and all domain or boundary conditions checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "3": {
+      "pages": [
+        2
+      ],
+      "statement": "Étudier le signe des expressions $3x+6$ et $-2x+12$.",
+      "solution": "La première vaut $3(x+2)$, donc elle est négative avant $-2$, nulle en $-2$, positive après. La seconde vaut $-2(x-6)$, donc elle est positive avant $6$, nulle en $6$, négative après.",
+      "review": "Rendered equations and all domain or boundary conditions checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "4": {
+      "pages": [
+        2,
+        3
+      ],
+      "statement": "Résoudre : 1) $-2x+12>0$; 2) $5x-15\\leq0$; 3) $4x^2-9\\geq0$; 4) $(1-x)(2x+4)>0$; 5) $\\frac{5x-2}{1+3x}\\geq0$; 6) $\\frac{(2x+1)(5x-10)}{2x-6}\\leq0$.",
+      "solution": "1) Division par −2 : $x<6$. 2) Division par 5 : $x\\leq3$. 3) La différence de carrés donne les zéros $-3/2$ et $3/2$; le produit est positif à l’extérieur et les deux zéros sont admis. 4) Le produit est strictement positif entre $-2$ et $1$. 5) Le pôle est $-1/3$ et le zéro $2/5$; l’ensemble est ]−∞,−1/3[ ∪ [2/5,+∞[. 6) Le pôle est $3$ et les zéros $-1/2$ et $2$; l’ensemble est ]−∞,−1/2] ∪ [2,3[.",
+      "review": "The source loses the equality boundary in part 2 and briefly reports the wrong pole in part 6. Both are repaired.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "5": {
+      "pages": [
+        3,
+        4
+      ],
+      "statement": "Résoudre : 1) $(3-6x)(x+2)>0$; 2) $\\frac{2-6x}{3x-2}\\leq0$.",
+      "solution": "1) Le produit, de coefficient dominant négatif, est positif strictement entre ses deux zéros $-2$ et $1/2$. 2) Le zéro vaut $1/3$ et le pôle, exclu, vaut $2/3$. Le quotient est négatif à l’extérieur et positif entre ces deux valeurs. L’ensemble est ]−∞,1/3] ∪ ]2/3,+∞[.",
+      "review": "Rendered equations and all domain or boundary conditions checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "6": {
+      "pages": [
+        4
+      ],
+      "statement": "Résoudre dans ℝ² les équations $2x-y+4=0$ et $x-2y+1=0$ séparément.",
+      "solution": "La première donne $y=2x+4$ pour tout réel x. La deuxième donne $x=2y-1$ pour tout réel y. Chacune décrit une droite entière.",
+      "review": "Rendered equations and all domain or boundary conditions checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "7": {
+      "pages": [
+        4,
+        5
+      ],
+      "statement": "Résoudre graphiquement dans ℝ² l’équation $x-y-2=0$.",
+      "solution": "On trace $y=x-2$ par deux points distincts, par exemple $(1,-1)$ et $(2,0)$. Tous les points de la droite et seulement eux vérifient l’équation.",
+      "review": "Rendered equations and all domain or boundary conditions checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "8": {
+      "pages": [
+        5
+      ],
+      "statement": "Décrire les ensembles de couples vérifiant séparément : 1) $2x-y+1=2y-2x+5$; 2) $x+5=y+5$; 3) $3x+2y-2=2y-2$; 4) $x+y=2x-1$.",
+      "solution": "Par réduction, on obtient respectivement $x=\\frac{3y}{4}+1$, $y=x$, $x=0$ et $y=x-1$. Chaque égalité décrit tous les points de la droite correspondante.",
+      "review": "Rendered equations and all domain or boundary conditions checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "9": {
+      "pages": [
+        5
+      ],
+      "statement": "Résoudre dans ℝ² $2x-y-2<0$ et décrire la position de la frontière.",
+      "solution": "En isolant y, on obtient $y>2x-2$. La région est le demi-plan strictement au-dessus de la droite frontière, qui passe par $(0,-2)$ et $(1,0)$. La frontière est exclue; l’origine est admise.",
+      "review": "Rendered equations and all domain or boundary conditions checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "10": {
+      "pages": [
+        5,
+        6
+      ],
+      "statement": "Résoudre dans ℝ² $x-y-3\\geq0$.",
+      "solution": "L’isolement donne $y\\leq x-3$. Ce sont les points sur la droite de pente $1$ et d’ordonnée à l’origine $-3$, ou au-dessous. La droite est incluse; l’origine est exclue.",
+      "review": "Rendered equations and all domain or boundary conditions checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "11": {
+      "pages": [
+        6
+      ],
+      "statement": "Résoudre dans ℝ² $2x-y<0$.",
+      "solution": "On obtient $y>2x$. La droite passe par $(0,0)$ et $(1,2)$; le demi-plan strictement au-dessus est solution. Le point $(1,1)$ est exclu, comme tous les points de la frontière.",
+      "review": "The concluding sentence of the printed solution copies an inequality from another exercise; the result follows the actual prompt.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "12": {
+      "pages": [
+        6
+      ],
+      "statement": "Résoudre dans ℝ² $3x+2y<2x+2y-1$.",
+      "solution": "Les termes en y s’annulent et il reste $x<-1$. Tous les réels y sont admis. La droite verticale $x=-1$ est exclue.",
+      "review": "Rendered equations and all domain or boundary conditions checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "13": {
+      "pages": [
+        6,
+        7
+      ],
+      "statement": "Résoudre dans ℝ² $x+y-1\\geq0$ et $-x+2y+2\\leq0$.",
+      "solution": "On a simultanément $y\\geq1-x$ et $y\\leq x/2-1$. Les deux bornes sont compatibles exactement lorsque $x\\geq4/3$. Le sommet d’intersection est $(4/3,-1/3)$; les deux bords sont inclus.",
+      "review": "Rendered equations and all domain or boundary conditions checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "14": {
+      "pages": [
+        7
+      ],
+      "statement": "Résoudre dans ℝ² $2x+y-3\\geq0$, $-x+y+5\\leq0$ et $x\\leq4$.",
+      "solution": "Les bornes sont $y\\geq3-2x$ et $y\\leq x-5$. Elles sont compatibles pour $x\\geq8/3$. Avec $x\\leq4$, on obtient le triangle fermé de sommets $(8/3,-7/3)$, $(4,-5)$ et $(4,-1)$.",
+      "review": "Rendered equations and all domain or boundary conditions checked independently.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "15": {
+      "pages": [
+        7
+      ],
+      "statement": "Résoudre dans ℝ² $3x+2y-6<0$, $x-2y+2<0$, et $4x-3y+12>0$.",
+      "solution": "Les trois contraintes donnent $y<3-3x/2$, $y>(x+2)/2$ et $y<(4x+12)/3$. La borne basse doit être strictement inférieure aux deux bornes hautes: $-18/5<x<1$. Le triangle est ouvert, avec sommets frontières $(-18/5,-4/5)$, $(1,3/2)$ et $(-6/17,60/17)$.",
+      "review": "Rendered equations and all domain or boundary conditions checked independently.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "7613adbb647aec81fffe2338e40e6e31419108169fcdc41958286d33cd0c08c1": {
+    "1": {
+      "pages": [
+        2,
+        3
+      ],
+      "statement": "Résoudre $3x+y=5$, $2x-3y=-4$ par substitution, combinaison, lecture graphique et déterminants.",
+      "solution": "Substitution : $y=5-3x$, donc $2x-3(5-3x)=-4$, d’où $11x=11$, $x=1$ et $y=2$. Combinaison : doubler la première et tripler la seconde donne $6x+2y=10$ et $6x-9y=-12$; la différence impose $11y=22$. Graphiquement, les droites de pentes $-3$ et $2/3$ se coupent en $(1,2)$, qui appartient aux deux. Par Cramer, le déterminant vaut $3(-3)-2=-11$; les déterminants des deux numérateurs valent $-11$ et $-22$.",
+      "review": "The source mistakenly reuses a different system in the Cramer subsection; the reconstruction computes the determinants of the actual question.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "477fa92138a2004befa0a72158ef04746d395c36d54424bd6e512089a202ffc2",
+        "exercise_no": 3
+      }
+    },
+    "2": {
+      "pages": [
+        4,
+        5
+      ],
+      "statement": "1) Tester $(10,2)$ et résoudre $45x+30y=510$, $27x+20y=316$. 2) Ces équations représentent deux tarifs de groupe, avec $x$ adultes et $y$ enfants : 45 et 30 DH pour le premier, 27 et 20 DH pour le second. Donner les nombres d’adultes et d’enfants.",
+      "solution": "$(10,2)$ satisfait la première mais donne $310$ pour la seconde. En multipliant les deux équations par $20$ et $30$, puis en soustrayant, on trouve $90x=720$, donc $x=8$. La première impose $y=5$, et $27\\cdot8+20\\cdot5=316$. Le groupe comprend donc 8 adultes et 5 enfants.",
+      "review": "Rendered system checked; the equations were solved again and the result checked against the original constraints.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "477fa92138a2004befa0a72158ef04746d395c36d54424bd6e512089a202ffc2",
+        "exercise_no": 6
+      }
+    },
+    "3": {
+      "pages": [
+        5
+      ],
+      "statement": "Résoudre : 1) $x-2y=1$, $-2x+4y=-2$. 2) $3x-4y=2$, $-x+\\frac43y=-\\frac13$. 3) $(\\sqrt{5}-\\sqrt{3})x+(\\sqrt{2}-1)y=0$, $(\\sqrt{2}+1)x+(\\sqrt{5}+\\sqrt{3})y=1$. 4) $x+y=11$, $x^2-y^2=44$.",
+      "solution": "1) La seconde est le double négatif de la première; $y=(x-1)/2$ pour tout réel $x$. 2) Multiplier la seconde par $-3$ impose $3x-4y=1$, incompatible. 3) Le déterminant vaut $(5-3)-(2-1)=1$. Cramer donne $x=1-\\sqrt{2}$ et $y=\\sqrt{5}-\\sqrt{3}$. 4) $x^2-y^2=(x+y)(x-y)$, donc $x-y=4$. Avec la somme, $x=15/2$ et $y=7/2$.",
+      "review": "The source's sign for y in system 3 is wrong; Cramer's numerator for y equals √5−√3.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "477fa92138a2004befa0a72158ef04746d395c36d54424bd6e512089a202ffc2",
+        "exercise_no": 7
+      }
+    },
+    "4": {
+      "pages": [
+        5,
+        6
+      ],
+      "statement": "Résoudre 1) $-7x-3y=4$, $4x+5y=-2$. 2) En déduire les solutions de $-\\frac7x-\\frac3y=4$, $\\frac4x+\\frac5y=-2$.",
+      "solution": "1) Le déterminant vaut $-35+12=-23$. Les numérateurs de Cramer valent $14$ et $2$, donc $x=-14/23$ et $y=-2/23$. 2) Sur le domaine des réels non nuls, poser $X=1/x$ et $Y=1/y$. Les mêmes valeurs s’appliquent à $X$ et $Y$, toutes deux non nulles. On obtient $x=-23/14$ et $y=-23/2$.",
+      "review": "Rendered system checked; the equations were solved again and the result checked against the original constraints.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "477fa92138a2004befa0a72158ef04746d395c36d54424bd6e512089a202ffc2",
+        "exercise_no": 8
+      }
+    },
+    "5": {
+      "pages": [
+        6
+      ],
+      "statement": "Résoudre $\\frac{5}{x-1}+\\frac{3}{y-2}=4$, $-\\frac{2}{x-1}+\\frac{1}{y-2}=1$.",
+      "solution": "On impose $x\\ne1$ et $y\\ne2$. Avec $X=1/(x-1)$ et $Y=1/(y-2)$, on résout $5X+3Y=4$, $-2X+Y=1$. Ainsi $X=1/11$ et $Y=13/11$, donc $x=12$ et $y=37/13$.",
+      "review": "The source's written restriction y≠1 does not match its denominator; the correct restriction is y≠2.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "477fa92138a2004befa0a72158ef04746d395c36d54424bd6e512089a202ffc2",
+        "exercise_no": 9
+      }
+    },
+    "6": {
+      "pages": [
+        6
+      ],
+      "statement": "Résoudre $2\\sqrt{x}+\\sqrt{y}=6$, $-3\\sqrt{x}+5\\sqrt{y}=17$.",
+      "solution": "Les inconnues doivent être non négatives. Posons $X=\\sqrt{x}$ et $Y=\\sqrt{y}$. Le système linéaire donne $X=1$ et $Y=4$, compatibles avec les racines non négatives. D’où $(x,y)=(1,16)$.",
+      "review": "Rendered system checked; the equations were solved again and the result checked against the original constraints.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "477fa92138a2004befa0a72158ef04746d395c36d54424bd6e512089a202ffc2",
+        "exercise_no": 10
+      }
+    },
+    "7": {
+      "pages": [
+        6
+      ],
+      "statement": "Résoudre $(x^2-3x+1)+(y^2-5y+4)=-3$ et $2(x^2-3x+1)-3(y^2-5y+4)=4$.",
+      "solution": "En notant $X=x^2-3x+1$ et $Y=y^2-5y+4$, on trouve $X=-1$ et $Y=-2$. Ainsi $x^2-3x+2=(x-1)(x-2)=0$ et $y^2-5y+6=(y-2)(y-3)=0$. Les quatre solutions sont $(1,2)$, $(1,3)$, $(2,2)$ et $(2,3)$.",
+      "review": "Rendered system checked; the equations were solved again and the result checked against the original constraints.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "477fa92138a2004befa0a72158ef04746d395c36d54424bd6e512089a202ffc2",
+        "exercise_no": 12
+      }
+    }
+  },
+  "8627d1ad66f4a5ab7df214db14ae3acca4007b305a3540df0b9d68e52dd6d1a2": {
+    "1": {
+      "pages": [
+        1
+      ],
+      "statement": "Résoudre dans $\\mathbb{R}$ : $x^2=16$, $x^2=-8$, $(x+2)^2=9$, $5x^2-4x=0$ et $3x^2-x-2=0$.",
+      "solution": "1) $x=-4$ ou $x=4$. 2) Aucun carré réel n'est négatif. 3) $x+2=-3$ ou $x+2=3$, donc $x=-5$ ou $x=1$. 4) $x(5x-4)=0$, donc $x=0$ ou $x=\\frac45$. 5) $(3x+2)(x-1)=0$, donc $x=-\\frac23$ ou $x=1$.",
+      "review": "Cross-checked the source statement and recomputed exact roots, signs, or canonical form.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "2": {
+      "pages": [
+        1
+      ],
+      "statement": "Déterminer la forme canonique de $3x^2-x-2$.",
+      "solution": "Compléter le carré donne $3x^2-x-2=3(x-\\frac16)^2-\\frac{25}{12}$. Le développement redonne les trois coefficients.",
+      "review": "Cross-checked the source statement and recomputed exact roots, signs, or canonical form.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "4": {
+      "pages": [
+        2,
+        3
+      ],
+      "statement": "Résoudre dans $\\mathbb{R}$ : $6x^2-7x-5=0$, $2x^2-2\\sqrt{2}x+1=0$, $3x^2+x+2=0$, $4x^2-8x+3=0$, $x^2-4x+2=0$, $x^2+5x+7=0$, $2x^2-4x+6=0$, $x^2-4x-21=0$, $3x^2-6x+3=0$.",
+      "solution": "Dans l'ordre, les discriminants valent $169$, $0$, $-23$, $16$, $8$, $-3$, $-32$, $100$ et $0$. Les racines réelles sont respectivement : $-\\frac12$ et $\\frac53$ ; $\\frac{\\sqrt{2}}2$ ; aucune ; $\\frac12$ et $\\frac32$ ; $2-\\sqrt{2}$ et $2+\\sqrt{2}$ ; aucune ; aucune ; $-3$ et $7$ ; $1$.",
+      "review": "Cross-checked the source statement and recomputed exact roots, signs, or canonical form.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "6": {
+      "pages": [
+        3
+      ],
+      "statement": "Résoudre dans $\\mathbb{R}$ l'équation $\\frac{x-2}{2x^2-3x-2}-\\frac{x^2}{2x^2+13x+6}=0$.",
+      "solution": "Les dénominateurs sont $(x-2)(2x+1)$ et $(x+6)(2x+1)$. Exclure $2$, $-6$ et $-\\frac12$. Après simplification et réduction au même dénominateur, le numérateur est $-x^2+x+6=-(x-3)(x+2)$. Les deux solutions admissibles sont $-2$ et $3$.",
+      "review": "Cross-checked the source statement and recomputed exact roots, signs, or canonical form.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "14": {
+      "pages": [
+        6
+      ],
+      "statement": "Résoudre $(x-1)^2=9$, $(x-1)^2\\le9$, $\\frac{x-1}{x}=\\frac23$ et $\\frac{x-1}{x}\\le\\frac23$.",
+      "solution": "1) $x-1=\\pm3$, donc $x=-2$ ou $x=4$. 2) $-3\\le x-1$ et $x-1\\le3$, donc $-2\\le x$ et $x\\le4$. 3) Pour $x\\ne0$, l'équation donne $3(x-1)=2x$ et $x=3$. 4) Le quotient $\\frac{x-3}{3x}$ est non positif exactement pour $0<x$ et $x\\le3$.",
+      "review": "Cross-checked the source statement and recomputed exact roots, signs, or canonical form.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "16": {
+      "pages": [
+        7
+      ],
+      "statement": "Pour $P(x)=x^2+(2\\sqrt{3}-\\sqrt{2})x-2\\sqrt{6}$, vérifier que le discriminant vaut $(2\\sqrt{3}+\\sqrt{2})^2$, résoudre $P(x)=0$ et $P(x)>0$, puis résoudre $x+(2\\sqrt{3}-\\sqrt{2})\\sqrt{x}-2\\sqrt{6}=0$.",
+      "solution": "Le discriminant est $14+4\\sqrt{6}=(2\\sqrt{3}+\\sqrt{2})^2$. La factorisation $P(x)=(x+2\\sqrt{3})(x-\\sqrt{2})$ donne les racines $-2\\sqrt{3}$ et $\\sqrt{2}$, et le signe strictement positif pour $x<-2\\sqrt{3}$ ou $x>\\sqrt{2}$. Dans la dernière équation, poser $t=\\sqrt{x}$ avec $t\\ge0$. Seule $t=\\sqrt{2}$ convient, donc $x=2$.",
+      "review": "Cross-checked the source statement and recomputed exact roots, signs, or canonical form.",
+      "math_applicability": "SYMBOLIC"
+    }
+  },
+  "cee9727b7247ee50c55aeb037b42d588afa4c98b07370b14ff714ef0c120c8e6": {
+    "2": {
+      "pages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "statement": "Résoudre dans $\\mathbb{R}$ l'équation $\\frac{x-2}{2x^2-3x-2}-\\frac{x^2}{2x^2+13x+6}=0$.",
+      "solution": "Les dénominateurs sont $(x-2)(2x+1)$ et $(x+6)(2x+1)$. Exclure $2$, $-6$ et $-\\frac12$. Après simplification et réduction au même dénominateur, le numérateur est $-x^2+x+6=-(x-3)(x+2)$. Les deux solutions admissibles sont $-2$ et $3$.",
+      "review": "Cross-checked the source statement and recomputed exact roots, signs, or canonical form.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "8627d1ad66f4a5ab7df214db14ae3acca4007b305a3540df0b9d68e52dd6d1a2",
+        "exercise_no": 6
+      }
+    },
+    "5": {
+      "pages": [
+        8
+      ],
+      "statement": "Résoudre $(x-1)^2=9$, $(x-1)^2\\le9$, $\\frac{x-1}{x}=\\frac23$ et $\\frac{x-1}{x}\\le\\frac23$.",
+      "solution": "1) $x-1=\\pm3$, donc $x=-2$ ou $x=4$. 2) $-3\\le x-1$ et $x-1\\le3$, donc $-2\\le x$ et $x\\le4$. 3) Pour $x\\ne0$, l'équation donne $3(x-1)=2x$ et $x=3$. 4) Le quotient $\\frac{x-3}{3x}$ est non positif exactement pour $0<x$ et $x\\le3$.",
+      "review": "Cross-checked the source statement and recomputed exact roots, signs, or canonical form.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "8627d1ad66f4a5ab7df214db14ae3acca4007b305a3540df0b9d68e52dd6d1a2",
+        "exercise_no": 14
+      }
+    },
+    "7": {
+      "pages": [
+        9,
+        10
+      ],
+      "statement": "Pour $P(x)=x^2+(2\\sqrt{3}-\\sqrt{2})x-2\\sqrt{6}$, vérifier que le discriminant vaut $(2\\sqrt{3}+\\sqrt{2})^2$, résoudre $P(x)=0$ et $P(x)>0$, puis résoudre $x+(2\\sqrt{3}-\\sqrt{2})\\sqrt{x}-2\\sqrt{6}=0$.",
+      "solution": "Le discriminant est $14+4\\sqrt{6}=(2\\sqrt{3}+\\sqrt{2})^2$. La factorisation $P(x)=(x+2\\sqrt{3})(x-\\sqrt{2})$ donne les racines $-2\\sqrt{3}$ et $\\sqrt{2}$, et le signe strictement positif pour $x<-2\\sqrt{3}$ ou $x>\\sqrt{2}$. Dans la dernière équation, poser $t=\\sqrt{x}$ avec $t\\ge0$. Seule $t=\\sqrt{2}$ convient, donc $x=2$.",
+      "review": "Cross-checked the source statement and recomputed exact roots, signs, or canonical form.",
+      "math_applicability": "SYMBOLIC",
+      "same_review_as": {
+        "source_sha256": "8627d1ad66f4a5ab7df214db14ae3acca4007b305a3540df0b9d68e52dd6d1a2",
+        "exercise_no": 16
+      }
+    }
+  },
+  "39d2d41e803fa10a8d8915c03613881ad56ede2a10c36015715a9c737b3a05ac": {
+    "1": {
+      "pages": [
+        1
+      ],
+      "statement": "Sur $0\\le x$ et $x\\le2\\pi$, résoudre $\\cos(x)=-\\frac{\\sqrt{2}}2$.",
+      "solution": "Les deux points d'abscisse négative recherchée sont aux angles $\\frac{3\\pi}{4}$ et $\\frac{5\\pi}{4}$.",
+      "review": "Restored the angular bounds and exact thresholds from the source and checked endpoint inclusion on the unit circle.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "2": {
+      "pages": [
+        1
+      ],
+      "statement": "Sur $0\\le x$ et $x\\le2\\pi$, résoudre $\\sin(x)=\\frac{\\sqrt{3}}2$.",
+      "solution": "Les deux points ayant cette ordonnée sont aux angles $\\frac{\\pi}{3}$ et $\\frac{2\\pi}{3}$.",
+      "review": "Restored the angular bounds and exact thresholds from the source and checked endpoint inclusion on the unit circle.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "3": {
+      "pages": [
+        2
+      ],
+      "statement": "Sur $-\\pi<x$ et $x\\le\\pi$, résoudre $\\cos(x)=\\frac12$.",
+      "solution": "Par parité du cosinus et lecture du cercle, les solutions sont $-\\frac{\\pi}{3}$ et $\\frac{\\pi}{3}$.",
+      "review": "Restored the angular bounds and exact thresholds from the source and checked endpoint inclusion on the unit circle.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "5": {
+      "pages": [
+        2,
+        3
+      ],
+      "statement": "Sur $-\\pi<x$ et $x\\le\\pi$, résoudre $\\cos(x)>\\frac{\\sqrt{2}}2$.",
+      "solution": "Les intersections avec l'abscisse seuil ont pour angles $-\\frac{\\pi}{4}$ et $\\frac{\\pi}{4}$. L'arc contenant zéro donne $-\\frac{\\pi}{4}<x$ et $x<\\frac{\\pi}{4}$.",
+      "review": "Restored the angular bounds and exact thresholds from the source and checked endpoint inclusion on the unit circle.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "6": {
+      "pages": [
+        3
+      ],
+      "statement": "Sur $-\\pi<x$ et $x\\le\\pi$, résoudre $\\sin(x)\\le\\frac{\\sqrt{2}}2$.",
+      "solution": "Entre $\\frac{\\pi}{4}$ et $\\frac{3\\pi}{4}$ l'ordonnée dépasse strictement le seuil. Son complément dans le domaine est $-\\pi<x$ avec $x\\le\\frac{\\pi}{4}$, ou $\\frac{3\\pi}{4}\\le x$ avec $x\\le\\pi$.",
+      "review": "Restored the angular bounds and exact thresholds from the source and checked endpoint inclusion on the unit circle.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "8": {
+      "pages": [
+        4
+      ],
+      "statement": "Sur $0\\le x$ et $x\\le2\\pi$, résoudre $\\cos(x)>0$.",
+      "solution": "L'abscisse est positive dans la moitié droite du cercle. Les solutions vérifient $0\\le x$ et $x<\\frac{\\pi}{2}$, ou $\\frac{3\\pi}{2}<x$ et $x\\le 2\\pi$.",
+      "review": "Restored the angular bounds and exact thresholds from the source and checked endpoint inclusion on the unit circle.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "9": {
+      "pages": [
+        5
+      ],
+      "statement": "À l'aide du graphe du cosinus sur $0\\le x$ et $x\\le2\\pi$, résoudre $\\cos(x)=\\frac12$.",
+      "solution": "La droite horizontale $y=\\frac12$ coupe la courbe près de 1,05 et 5,24 radians. Les deux abscisses exactes sont $\\frac{\\pi}{3}$ et $\\frac{5\\pi}{3}$.",
+      "review": "Restored the angular bounds and exact thresholds from the source and checked endpoint inclusion on the unit circle.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "10": {
+      "pages": [
+        5
+      ],
+      "statement": "À l'aide du graphe du sinus sur $-\\pi<x$ et $x\\le\\pi$, résoudre $\\sin(x)=-\\frac{\\sqrt{3}}2$.",
+      "solution": "La droite $y=-\\frac{\\sqrt{3}}2$ coupe la courbe près de -2,09 et -1,05 radians. Les abscisses exactes sont $-\\frac{2\\pi}{3}$ et $-\\frac{\\pi}{3}$.",
+      "review": "Restored the angular bounds and exact thresholds from the source and checked endpoint inclusion on the unit circle.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "11": {
+      "pages": [
+        6
+      ],
+      "statement": "Sur $0\\le x$ et $x<2\\pi$, résoudre $\\sin(x)>-\\frac12$, puis étudier le signe de $2\\sin(x)+1$.",
+      "solution": "Les zéros sont $\\frac{7\\pi}{6}$ et $\\frac{11\\pi}{6}$. L'expression est négative strictement entre eux, positive pour $0\\le x$ et $x<\\frac{7\\pi}{6}$, ainsi que pour $\\frac{11\\pi}{6}<x$ et $x<2\\pi$. Ces deux derniers intervalles résolvent l'inéquation.",
+      "review": "Restored the angular bounds and exact thresholds from the source and checked endpoint inclusion on the unit circle.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "13": {
+      "pages": [
+        7,
+        8
+      ],
+      "statement": "Sur $-\\pi<x$ et $x\\le\\pi$, résoudre $\\cos(2x+\\frac{\\pi}{3})=0$, puis étudier le signe de cette expression.",
+      "solution": "Les zéros satisfont $2x+\\frac{\\pi}{3}=\\frac{\\pi}{2}+k\\pi$, soit $x=\\frac{\\pi}{12}+\\frac{k\\pi}{2}$. Dans l'intervalle, ils sont $-\\frac{11\\pi}{12}$, $-\\frac{5\\pi}{12}$, $\\frac{\\pi}{12}$ et $\\frac{7\\pi}{12}$. Le signe commence positif à droite de $-\\pi$, puis alterne à chaque zéro. Il est positif au point $x=\\pi$.",
+      "review": "Restored the angular bounds and exact thresholds from the source and checked endpoint inclusion on the unit circle.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "18": {
+      "pages": [
+        10
+      ],
+      "quarantine_reason": "out_of_curriculum_calculus",
+      "review": "This exercise explicitly asks for a limit, derivative, or a derivative-based function study. The Chapter 10 scope is trigonometric equations and inequalities."
+    },
+    "19": {
+      "pages": [
+        10,
+        11
+      ],
+      "quarantine_reason": "out_of_curriculum_calculus",
+      "review": "This exercise explicitly asks for a limit, derivative, or a derivative-based function study. The Chapter 10 scope is trigonometric equations and inequalities."
+    },
+    "20": {
+      "pages": [
+        11
+      ],
+      "quarantine_reason": "out_of_curriculum_calculus",
+      "review": "This exercise explicitly asks for a limit, derivative, or a derivative-based function study. The Chapter 10 scope is trigonometric equations and inequalities."
+    },
+    "21": {
+      "pages": [
+        11
+      ],
+      "quarantine_reason": "out_of_curriculum_calculus",
+      "review": "This exercise explicitly asks for a limit, derivative, or a derivative-based function study. The Chapter 10 scope is trigonometric equations and inequalities."
+    },
+    "22": {
+      "pages": [
+        11
+      ],
+      "quarantine_reason": "out_of_curriculum_calculus",
+      "review": "This exercise explicitly asks for a limit, derivative, or a derivative-based function study. The Chapter 10 scope is trigonometric equations and inequalities."
+    },
+    "23": {
+      "pages": [
+        12
+      ],
+      "quarantine_reason": "out_of_curriculum_calculus",
+      "review": "This exercise explicitly asks for a limit, derivative, or a derivative-based function study. The Chapter 10 scope is trigonometric equations and inequalities."
+    },
+    "24": {
+      "pages": [
+        12
+      ],
+      "quarantine_reason": "out_of_curriculum_calculus",
+      "review": "This exercise explicitly asks for a limit, derivative, or a derivative-based function study. The Chapter 10 scope is trigonometric equations and inequalities."
+    },
+    "25": {
+      "pages": [
+        12
+      ],
+      "quarantine_reason": "out_of_curriculum_calculus",
+      "review": "This exercise explicitly asks for a limit, derivative, or a derivative-based function study. The Chapter 10 scope is trigonometric equations and inequalities."
+    },
+    "26": {
+      "pages": [
+        12,
+        13
+      ],
+      "quarantine_reason": "out_of_curriculum_calculus",
+      "review": "This exercise explicitly asks for a limit, derivative, or a derivative-based function study. The Chapter 10 scope is trigonometric equations and inequalities."
+    },
+    "27": {
+      "pages": [
+        13
+      ],
+      "quarantine_reason": "out_of_curriculum_calculus",
+      "review": "This exercise explicitly asks for a limit, derivative, or a derivative-based function study. The Chapter 10 scope is trigonometric equations and inequalities."
+    }
+  },
+  "a187bb23fff62da60b6c77e622cf7d1bb051d2e868974f5101740174573e70e7": {
+    "1": {
+      "pages": [
+        2,
+        3
+      ],
+      "statement": "Résoudre $\\cos(2x)=\\frac{\\sqrt{3}}2$ avec $-\\pi<x$ et $x\\le\\pi$.",
+      "solution": "On a $2x=\\frac{\\pi}{6}+2k\\pi$ ou $2x=-\\frac{\\pi}{6}+2k\\pi$, $k$ entier. Les représentants sont $-\\frac{11\\pi}{12}$, $-\\frac{\\pi}{12}$, $\\frac{\\pi}{12}$ et $\\frac{11\\pi}{12}$.",
+      "review": "Recomputed harmonic families, finite interval representatives, signs and undefined tangent points from the source.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "2": {
+      "pages": [
+        3
+      ],
+      "statement": "1) Résoudre $4\\tan(x)+4=0$ dans $\\mathbb{R}$. 2) Résoudre $2+2\\sin(2x)=0$ avec $-\\frac{\\pi}{2}\\le x$ et $x\\le\\frac{5\\pi}{2}$.",
+      "solution": "1) Aux points où la tangente est définie, les solutions sont $x=-\\frac{\\pi}{4}+k\\pi$, $k$ entier. 2) Le sinus vaut $-1$ quand $2x=-\\frac{\\pi}{2}+2k\\pi$. La famille $x=-\\frac{\\pi}{4}+k\\pi$ donne dans l'intervalle $-\\frac{\\pi}{4}$, $\\frac{3\\pi}{4}$ et $\\frac{7\\pi}{4}$.",
+      "review": "Recomputed harmonic families, finite interval representatives, signs and undefined tangent points from the source.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "3": {
+      "pages": [
+        3,
+        4,
+        5
+      ],
+      "statement": "1) Résoudre $\\cos(2x)=\\cos(x-\\frac{\\pi}{3})$ dans $\\mathbb{R}$. 2) Sur $0\\le x$ et $x\\le\\pi$, résoudre $\\sin(2x-\\frac{\\pi}{3})=\\sin(x-\\frac{\\pi}{4})$. 3) Pour $-\\frac{\\pi}{2}<x$ et $x<\\frac{\\pi}{2}$, résoudre $\\tan(2x-\\frac{\\pi}{5})=1$.",
+      "solution": "1) Les cas d'égalité des cosinus donnent $x=-\\frac{\\pi}{3}+2k\\pi$ ou $x=\\frac{\\pi}{9}+\\frac{2k\\pi}{3}$. 2) Les cas d'égalité des sinus donnent $x=\\frac{\\pi}{12}+2k\\pi$ ou $x=\\frac{19\\pi}{36}+\\frac{2k\\pi}{3}$ ; dans l'intervalle, retenir $\\frac{\\pi}{12}$ et $\\frac{19\\pi}{36}$. 3) La tangente vaut $1$ pour $2x-\\frac{\\pi}{5}=\\frac{\\pi}{4}+k\\pi$, d'où $x=\\frac{9\\pi}{40}+\\frac{k\\pi}{2}$. Retenir $-\\frac{11\\pi}{40}$ et $\\frac{9\\pi}{40}$.",
+      "review": "Recomputed harmonic families, finite interval representatives, signs and undefined tangent points from the source.",
+      "math_applicability": "SYMBOLIC"
+    },
+    "4": {
+      "pages": [
+        5,
+        6
+      ],
+      "statement": "1) Résoudre $2\\sin^2(x)-9\\sin(x)-5=0$ dans $\\mathbb{R}$ puis entre $0$ et $2\\pi$, et résoudre $2\\sin^2(x)-9\\sin(x)-5\\le0$ sur ce même intervalle fermé. 2) Pour $0\\le x$ et $x\\le\\pi$, résoudre $(2\\cos(x)-1)(\\tan(x)+1)\\ge0$.",
+      "solution": "1) Avec $t=\\sin(x)$, le polynôme est $(2t+1)(t-5)$. Seul $t=-\\frac12$ est admissible comme racine. Les familles sont $x=\\frac{7\\pi}{6}+2k\\pi$ et $x=\\frac{11\\pi}{6}+2k\\pi$, donnant $\\frac{7\\pi}{6}$ et $\\frac{11\\pi}{6}$ sur l'intervalle fermé. Comme $t-5<0$, l'inéquation impose $\\sin(x)\\ge-\\frac12$, soit $0\\le x$ avec $x\\le\\frac{7\\pi}{6}$, ou $\\frac{11\\pi}{6}\\le x$ avec $x\\le2\\pi$. 2) Exclure $x=\\frac{\\pi}{2}$. Les facteurs changent de signe à $\\frac{\\pi}{3}$ et $\\frac{3\\pi}{4}$, et la tangente a un pôle à $\\frac{\\pi}{2}$. Le produit est admissible pour $0\\le x$ avec $x\\le\\frac{\\pi}{3}$, ou $\\frac{\\pi}{2}<x$ avec $x\\le\\frac{3\\pi}{4}$.",
+      "review": "Recomputed harmonic families, finite interval representatives, signs and undefined tangent points from the source.",
+      "math_applicability": "SYMBOLIC"
+    }
+  }
+}

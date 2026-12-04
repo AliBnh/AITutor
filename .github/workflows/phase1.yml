@@ -1,0 +1,37 @@
+name: Phase 1 checks
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+permissions:
+  contents: read
+jobs:
+  phase1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: mvn --batch-mode verify
+      - run: npm ci --prefix apps/web
+        env:
+          HUSKY: '0'
+      - run: npm --prefix apps/web run lint
+      - run: npm --prefix apps/web run format:check
+      - run: npm --prefix apps/web run build
+      - run: npm --prefix apps/web audit --omit=dev --audit-level=high
+      - run: python -m pip install -r scripts/phase1-test-requirements.txt
+      - run: python -m playwright install --with-deps chromium firefox webkit
+      - run: python -B scripts/phase1_acceptance.py --browser

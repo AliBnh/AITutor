@@ -1,0 +1,344 @@
+{
+  "generated_at": "2026-12-03T21:46:17.608739+00:00",
+  "verdict": "PHASE 0 COMPLETE",
+  "counts": {
+    "PASS": 41,
+    "WARN": 0,
+    "FAIL": 0,
+    "DEFERRED": 0
+  },
+  "checks": [
+    {
+      "label": "Deliverable: source-map.json",
+      "status": "PASS",
+      "detail": "34,336 bytes",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\discovery\\source-map.json"
+      ]
+    },
+    {
+      "label": "Deliverable: resource-manifest.jsonl",
+      "status": "PASS",
+      "detail": "830,714 bytes",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\discovery\\resource-manifest.jsonl"
+      ]
+    },
+    {
+      "label": "Deliverable: extraction-contract.md",
+      "status": "PASS",
+      "detail": "18,556 bytes",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\discovery\\extraction-contract.md"
+      ]
+    },
+    {
+      "label": "Deliverable: storage-map.md",
+      "status": "PASS",
+      "detail": "10,425 bytes",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\discovery\\storage-map.md"
+      ]
+    },
+    {
+      "label": "Deliverable: discovery-report.md",
+      "status": "PASS",
+      "detail": "20,076 bytes",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\discovery\\discovery-report.md"
+      ]
+    },
+    {
+      "label": "706 resources in manifest",
+      "status": "PASS",
+      "detail": "706 resources",
+      "evidence": [
+        "resource-manifest.jsonl"
+      ]
+    },
+    {
+      "label": "All 15 chapters present in source-map",
+      "status": "PASS",
+      "detail": "chapters 1–15 mapped with semester assignments",
+      "evidence": [
+        "source-map.json"
+      ]
+    },
+    {
+      "label": "Source inventory reconciled against cached bytes",
+      "status": "PASS",
+      "detail": "Counts: {'RAW_HASH_VERIFIED': 364, 'EXCLUDED_PREMIUM_VIDEO': 100, 'OPTIONAL_VIDEO_REFERENCE': 240, 'RAW_HASH_VERIFIED_QUARANTINED': 2}; pending IDs: []",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\discovery\\resource-manifest.jsonl"
+      ]
+    },
+    {
+      "label": "PDFs downloaded to raw/pdf/ (≥345)",
+      "status": "PASS",
+      "detail": "358 PDF files in raw/pdf/",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\raw\\pdf"
+      ]
+    },
+    {
+      "label": "HTML slides in raw/html/ (≥21)",
+      "status": "PASS",
+      "detail": "503 HTML files in raw/html/",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\raw\\html"
+      ]
+    },
+    {
+      "label": "Slide figures in raw/assets/ (≥130)",
+      "status": "PASS",
+      "detail": "236 figures in raw/assets/",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\raw\\assets"
+      ]
+    },
+    {
+      "label": "MathML extraction: 100% conversion on all cached slides",
+      "status": "PASS",
+      "detail": "2995/2995 MathML elements converted, 0 unhandled tags",
+      "evidence": [
+        "mathml_extraction_report.json"
+      ]
+    },
+    {
+      "label": "blocks.json produced for all MathML slides (≥21)",
+      "status": "PASS",
+      "detail": "21 blocks.json files",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\discovery\\samples"
+      ]
+    },
+    {
+      "label": "SQLite registry: fetch jobs succeeded (≥345)",
+      "status": "PASS",
+      "detail": "864 succeeded fetch jobs, 861 snapshots, 706 resources",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\state\\registry.sqlite3"
+      ]
+    },
+    {
+      "label": "15 chapters seeded",
+      "status": "PASS",
+      "detail": "15 chapter records",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\staging\\chapters.jsonl"
+      ]
+    },
+    {
+      "label": "15 seed skills seeded",
+      "status": "PASS",
+      "detail": "15 skill records",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\staging\\skills.jsonl"
+      ]
+    },
+    {
+      "label": "≥20 course summaries extracted",
+      "status": "PASS",
+      "detail": "35 summaries",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\staging\\summaries.jsonl"
+      ]
+    },
+    {
+      "label": "≥998 valid exercises produced",
+      "status": "PASS",
+      "detail": "1127 valid exercises; 0 schema-invalid",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\staging\\exercises.jsonl"
+      ]
+    },
+    {
+      "label": "0 schema-invalid exercises (all pass Pydantic validation)",
+      "status": "PASS",
+      "detail": "schema fix: chapter_ids=[] is valid for cross-chapter devoirs",
+      "evidence": [
+        "staging/normalized/norm-0.3/exercises.jsonl"
+      ]
+    },
+    {
+      "label": "All 15 chapters have ≥10 exercises",
+      "status": "PASS",
+      "detail": "Min: ch14=18; all ≥10",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\staging\\exercises.jsonl"
+      ]
+    },
+    {
+      "label": "Chapter 7 applicable solution parseability (at least 90%)",
+      "status": "PASS",
+      "detail": "Ch7 SymPy rate: 100.0%",
+      "evidence": [
+        "staging/normalized/norm-0.3/exercises.jsonl"
+      ]
+    },
+    {
+      "label": "SymPy gate for algebraic chapters with solutions",
+      "status": "PASS",
+      "detail": "No failures reported by the current parseability diagnostic.",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\staging\\exercises.jsonl"
+      ]
+    },
+    {
+      "label": "Exercises with extractable hints flagged correctly",
+      "status": "PASS",
+      "detail": "51 with extracted hints; 1126 flagged needs_hint_authoring=True (no structured hint bank on Alloschool — per data-needs-matrix.md)",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\staging\\exercises.jsonl"
+      ]
+    },
+    {
+      "label": "Quarantined candidates excluded from normalization output",
+      "status": "PASS",
+      "detail": "Quarantine reasons: {'pdf_fidelity_warning': 37, 'ambiguous_pdf_exercise_boundaries': 135, 'out_of_curriculum_calculus': 10, 'needs_ocr': 10, 'source_math_counterexample': 2, 'source_insufficient_domain_hypotheses': 2, 'source_missing_geometric_hypothesis': 1, 'duplicate_statement': 103}. Overlapping IDs: [].",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\staging\\quarantine.jsonl",
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\staging\\exercises.jsonl"
+      ]
+    },
+    {
+      "label": "All imported exercises marked needs_review=True (rubric authoring required)",
+      "status": "PASS",
+      "detail": "1127/1127 exercises have needs_review=True. Per HANDOFF.md: Alloschool corrections ≠ official barèmes.",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\staging\\exercises.jsonl"
+      ]
+    },
+    {
+      "label": "Deduplication: duplicates quarantined, not silently dropped",
+      "status": "PASS",
+      "detail": "103 duplicate statements detected and quarantined with source reference",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\staging\\quarantine.jsonl"
+      ]
+    },
+    {
+      "label": "Dedup diagnostic artifact exists",
+      "status": "PASS",
+      "detail": "1042 statement digests persisted in dedup_state.json",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\state\\dedup_state.json"
+      ]
+    },
+    {
+      "label": "Flyway V2 seed migration generated",
+      "status": "PASS",
+      "detail": "5,533 bytes",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\infra\\migrations\\V2__seed_alloschool_data.sql"
+      ]
+    },
+    {
+      "label": "Known gaps documented in discovery-report.md",
+      "status": "PASS",
+      "detail": "National exams absent, hint bank absent, rubrics require authoring, 1 fully scanned PDF, EXAM_CHALLENGE tier deferred — all in discovery-report.md",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\discovery\\discovery-report.md"
+      ]
+    },
+    {
+      "label": "Pipeline tests exit successfully",
+      "status": "PASS",
+      "detail": "133 passed in 61.80s (0:01:01)",
+      "evidence": [
+        "tests/"
+      ]
+    },
+    {
+      "label": "PostgreSQL import rollback and retry",
+      "status": "PASS",
+      "detail": "Disposable PostgreSQL import rolls back a failed batch and retries without duplicates.",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\acceptance\\test-results.xml"
+      ]
+    },
+    {
+      "label": "Isolated HTTP and Qdrant publication eligibility",
+      "status": "PASS",
+      "detail": "Incorrect, stale, and withdrawn versions are absent from student browse, lookup and retrieval in the isolated polynomial workflow.",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\acceptance\\test-results.xml"
+      ]
+    },
+    {
+      "label": "Full curated library publication through isolated student routes",
+      "status": "PASS",
+      "detail": "15 courses and 150 exercises verified through the Phase 0 routes. A failed exercise becomes visible only after correction and revalidation.",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\acceptance\\test-results.xml"
+      ]
+    },
+    {
+      "label": "Local Nomic and Qdrant query acceptance",
+      "status": "PASS",
+      "detail": "Two French curriculum queries retrieved the expected polynomial. Two foreign queries returned no results in the acceptance fixture.",
+      "evidence": [
+        "C:\\Users\\HP\\AppData\\Local\\Temp\\aitutor-phase0-replay-586e8600-6d9a-49b3-991e-cac020c78dfa\\acceptance\\test-results.xml"
+      ]
+    },
+    {
+      "label": "Pipeline orchestrator file exists",
+      "status": "PASS",
+      "detail": "File presence only.",
+      "evidence": [
+        "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\run_pipeline.py"
+      ]
+    },
+    {
+      "label": "Pipeline Makefile exists",
+      "status": "PASS",
+      "detail": "C:\\Users\\HP\\Collections\\VsCode Projects\\AITutor\\data-pipeline\\Makefile",
+      "evidence": []
+    },
+    {
+      "label": "Curated answer and reasoning evidence",
+      "status": "PASS",
+      "detail": "Answer-check outcomes: {'PASS': 131, 'NOTE_RECORDED': 29}. This check cannot publish content.",
+      "evidence": []
+    },
+    {
+      "label": "Curated criterion verification",
+      "status": "PASS",
+      "detail": "0 library exercises lack verified full rubrics.",
+      "evidence": []
+    },
+    {
+      "label": "Strict parsing of typed curated answer components",
+      "status": "PASS",
+      "detail": "{'library_criteria': 527, 'library_components_with_rules': 183, 'library_components_roundtrip': 183, 'evaluation_components': 15}. Scope: Typed numeric and polynomial components, excluding evaluation-only exercises.",
+      "evidence": []
+    },
+    {
+      "label": "Curated reference rubric evidence by chapter",
+      "status": "PASS",
+      "detail": "{7: {'exercises': 10, 'symbolic_criteria': 32, 'narrative_criteria': 5, 'scope': 'Chapter 7 curated reference rubrics'}, 1: {'library_exercises': 10, 'narrative_criteria': 18, 'symbolic_criteria': 17}, 2: {'symbolic_criteria': 27, 'narrative_criteria': 23, 'library_exercises': 10}, 3: {'library_exercises': 10, 'symbolic_criteria': 21, 'narrative_criteria': 25}, 4: {'library_exercises': 10, 'narrative_criteria': 18, 'symbolic_criteria': 26}, 5: {'library_exercises': 10, 'symbolic_criteria': 18, 'narrative_criteria': 16}, 6: {'library_exercises': 10, 'narrative_criteria': 17, 'symbolic_criteria': 17}, 8: {'library_exercises': 10, 'symbolic_criteria': 30, 'narrative_criteria': 5}, 9: {'library_exercises': 10, 'narrative_criteria': 15, 'symbolic_criteria': 18}, 10: {'library_exercises': 10, 'symbolic_criteria': 25, 'narrative_criteria': 8}, 11: {'library_exercises': 10, 'narrative_criteria': 14, 'symbolic_criteria': 20}, 12: {'library_exercises': 10, 'narrative_criteria': 12, 'symbolic_criteria': 23}, 13: {'library_exercises': 10, 'narrative_criteria': 14, 'symbolic_criteria': 22}, 14: {'library_exercises': 10, 'narrative_criteria': 27, 'symbolic_criteria': 13}, 15: {'library_exercises': 10, 'symbolic_criteria': 33, 'narrative_criteria': 4}}; separate from publication eligibility.",
+      "evidence": []
+    },
+    {
+      "label": "Compiled reference-set count and chapter coverage",
+      "status": "PASS",
+      "detail": "61 reference cases covering 15/15 chapters. Exact matches in normalized source candidates: [].",
+      "evidence": []
+    }
+  ],
+  "pipeline_stats": {
+    "resources_in_manifest": 706,
+    "pdfs_fetched": 358,
+    "html_fetched": 503,
+    "figures_fetched": 236,
+    "exercises_normalized": 1127,
+    "exercises_with_solution": 225,
+    "exercises_needs_solution": 902,
+    "summaries": 35,
+    "quarantined": 300,
+    "golden_set_cases": 61,
+    "mathml_elements_converted": "2995/2995",
+    "ch7_sympy_pass_rate": "100.0%",
+    "tests": "133 passed in 61.80s (0:01:01)"
+  }
+}

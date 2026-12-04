@@ -1,0 +1,69 @@
+@startuml
+!theme plain
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 18
+skinparam BoxPadding 12
+skinparam sequence {
+ ArrowColor #34465E
+ LifeLineBorderColor #8795A9
+ LifeLineBackgroundColor #F3F6FB
+ ParticipantBackgroundColor #EDF3FB
+ ParticipantBorderColor #54739A
+ ParticipantFontColor #1E334E
+ ActorBorderColor #54739A
+ ActorFontColor #1E334E
+ GroupBorderColor #8292A8
+ GroupHeaderFontColor #263D59
+ GroupBackgroundColor #F8FAFD
+ NoteBackgroundColor #FFF8E5
+ NoteBorderColor #C8AF70
+ ReferenceBackgroundColor #F0EBF8
+ ReferenceBorderColor #A28AB8
+}
+hide footbox
+autonumber
+title SD10 - Maintain curriculum, prerequisites and shared summaries
+caption FN-08 | UC13 | FN-02 / FN-03
+actor "Professor\n(Professor)" as A
+boundary "Professor UI" as UI
+participant "API Gateway" as GW
+participant "curriculum-service" as C
+database "Curriculum DB" as DB
+A -> UI : Edit chapter, skill, prerequisite or summary
+UI -> GW : Admin request + JWT
+activate GW
+GW -> GW : Validate token and request limits
+break [token invalid]
+ GW --> UI : 401
+end
+GW -> C : Forward authenticated admin request
+activate C
+C -> C : Require ROLE_PROFESSOR
+alt [role missing]
+ C --> GW : 403
+else [authorized]
+ C -> DB : Load current curriculum links / version
+ DB --> C : Existing state
+ C -> C : Validate referenced skills, chapter and track\nCheck prerequisite graph consistency
+ opt [summary is being edited]
+  C -> C : Require 1..* distinct skills per summary\nEnforce at most one summary per skill
+ end
+ alt [invalid links / conflicting summary assignment]
+  C --> GW : Validation / conflict response; no mutation
+ else [valid change]
+  C -> DB : Atomic: save content and relationship links\nRecord administrative audit entry
+  DB --> C : Committed
+  C --> GW : Saved curriculum / summary
+ end
+end
+deactivate C
+GW --> UI : Result
+deactivate GW
+UI --> A : Show saved change or correction needed
+note over C,DB : A shared CourseSummary is returned for every linked skill.\nCurrent scope rules must be checked on retrieval after inProgram changes.\nExercise and rubric edits use SD09 automatic publication checks.
+@enduml

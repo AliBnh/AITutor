@@ -1,0 +1,81 @@
+@startuml
+!theme plain
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 18
+skinparam BoxPadding 12
+skinparam sequence {
+ ArrowColor #34465E
+ LifeLineBorderColor #8795A9
+ LifeLineBackgroundColor #F3F6FB
+ ParticipantBackgroundColor #EDF3FB
+ ParticipantBorderColor #54739A
+ ParticipantFontColor #1E334E
+ ActorBorderColor #54739A
+ ActorFontColor #1E334E
+ GroupBorderColor #8292A8
+ GroupHeaderFontColor #263D59
+ GroupBackgroundColor #F8FAFD
+ NoteBackgroundColor #FFF8E5
+ NoteBorderColor #C8AF70
+ ReferenceBackgroundColor #F0EBF8
+ ReferenceBorderColor #A28AB8
+}
+hide footbox
+autonumber
+title SD02 - Browse curriculum and open an exercise
+caption FN-02 / FN-03 / FN-04 | UC01-UC05 | BR-01
+actor Student as S
+boundary "Web app" as UI
+participant "API Gateway" as GW
+participant "curriculum-service" as C
+participant "progress-service" as P
+participant "content-service" as E
+note over UI,E : Authenticated student. Gateway checks JWT; services enforce access.\nDatabase reads remain inside the owning service.
+S -> UI : Select semester / chapter
+UI -> GW : GET curriculum chapters / skills
+GW -> C : Browse syllabus (TC Sciences BIOF)
+activate C
+C -> C : Load chapters and associated skills
+C --> GW : Ordered syllabus + inProgram tags
+deactivate C
+GW --> UI : Syllabus
+opt [student opens prerequisite graph]
+ UI -> GW : GET skill prerequisites
+ GW -> C : Read prerequisite links
+ C --> GW : Graph
+ GW --> UI : Prerequisite graph
+ UI -> GW : GET own mastery for graph skills
+ GW -> P : Read own mastery for graph skills
+ P --> GW : Mastery values
+ GW --> UI : Mastery values
+end
+opt [student opens a course summary]
+ UI -> GW : GET skills/{id}/summary
+ GW -> C : Resolve linked CourseSummary
+ C --> GW : Summary + linked skill codes, or absent
+ GW --> UI : Concepts, theorems and worked examples
+end
+S -> UI : Select a practice exercise
+UI -> GW : GET published exercise for selected skill
+GW -> E : Read current exercise version
+activate E
+E -> C : Check all linked skills / curriculum scope
+C --> E : Scope and prerequisite graph
+opt [advanced exercise requires prerequisites]
+ E -> P : Read student's prerequisite mastery
+ P --> E : Mastery values
+end
+alt [unpublished / withdrawn / outside scope / prerequisite unmet]
+ E --> GW : Unavailable or prerequisite guidance
+else [eligible]
+ E --> GW : Statement + skill codes + difficulty\n(no full solution in practice response)
+end
+deactivate E
+GW --> UI : Workspace or guidance
+note over C,E : Exercise: 1..* skills; skill: 0..* exercises.\nSummary: 1..* skills; skill: 0..1 summary.\nThe display filter never disables the tutoring scope boundary.
+@enduml

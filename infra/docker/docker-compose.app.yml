@@ -1,0 +1,59 @@
+services:
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: ${AITUTOR_DB_PASSWORD:?required}
+  minio:
+    environment:
+      MINIO_ROOT_USER: ${AITUTOR_MINIO_USER:?required}
+      MINIO_ROOT_PASSWORD: ${AITUTOR_MINIO_PASSWORD:?required}
+  user-service:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.java
+      args: {SERVICE: user-service}
+    environment:
+      AITUTOR_DB_JDBC: jdbc:postgresql://postgres:5432/aitutor
+      AITUTOR_DB_USER: aitutor
+      AITUTOR_DB_PASSWORD: ${AITUTOR_DB_PASSWORD:?required}
+      AITUTOR_REDIS_URL: redis://redis:6379
+      AITUTOR_JWT_KEY: ${AITUTOR_JWT_KEY:?required}
+      AITUTOR_INTERNAL_KEY: ${AITUTOR_INTERNAL_KEY:?required}
+      AITUTOR_WEB_ORIGIN: ${AITUTOR_WEB_ORIGIN:?required}
+      AITUTOR_SECURE_COOKIE: ${AITUTOR_SECURE_COOKIE:-true}
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    mem_limit: 512m
+    healthcheck:
+      test: [CMD-SHELL, "bash -c ':> /dev/tcp/127.0.0.1/8081'"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+  gateway:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.java
+      args: {SERVICE: api-gateway}
+    environment:
+      AITUTOR_USER_URL: http://user-service:8081
+      AITUTOR_REDIS_URL: redis://redis:6379
+      AITUTOR_JWT_KEY: ${AITUTOR_JWT_KEY:?required}
+      AITUTOR_INTERNAL_KEY: ${AITUTOR_INTERNAL_KEY:?required}
+      AITUTOR_WEB_ORIGIN: ${AITUTOR_WEB_ORIGIN:?required}
+      AITUTOR_TRUST_EDGE_ADDRESS: "true"
+    depends_on:
+      user-service: {condition: service_healthy}
+    mem_limit: 512m
+    healthcheck:
+      test: [CMD-SHELL, "bash -c ':> /dev/tcp/127.0.0.1/8080'"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+  web:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.web
+    depends_on:
+      gateway: {condition: service_healthy}
+    ports: ["127.0.0.1:5173:80"]
+    mem_limit: 96m

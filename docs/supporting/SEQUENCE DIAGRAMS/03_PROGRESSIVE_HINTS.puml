@@ -1,0 +1,76 @@
+@startuml
+!theme plain
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 18
+skinparam BoxPadding 12
+skinparam sequence {
+ ArrowColor #34465E
+ LifeLineBorderColor #8795A9
+ LifeLineBackgroundColor #F3F6FB
+ ParticipantBackgroundColor #EDF3FB
+ ParticipantBorderColor #54739A
+ ParticipantFontColor #1E334E
+ ActorBorderColor #54739A
+ ActorFontColor #1E334E
+ GroupBorderColor #8292A8
+ GroupHeaderFontColor #263D59
+ GroupBackgroundColor #F8FAFD
+ NoteBackgroundColor #FFF8E5
+ NoteBorderColor #C8AF70
+ ReferenceBackgroundColor #F0EBF8
+ ReferenceBorderColor #A28AB8
+}
+hide footbox
+autonumber
+title SD03 - Request a progressive hint
+caption FN-04 | UC05 / UC06 | BR-01 / BR-03 / BR-04
+actor Student as S
+boundary "Web app" as UI
+participant "tutor-agent" as T
+participant "content-service" as C
+database "Redis\nhint state" as R
+participant "rag-service" as Q
+participant "Groq API" as L
+note over UI,T : Public calls traverse Nginx and the API Gateway (omitted here).\nThe service validates access and the server-side practice state.
+S -> UI : Request next hint
+UI -> T : POST exercises/{id}/hints/next
+activate T
+T -> C : Read eligible exercise context and hint policy
+C --> T : Published context / scope / availability
+break [exercise unavailable or request outside curriculum]
+ T --> UI : Reject with a reason; no hint generation
+end
+T -> R : Read current hint level for student + exercise
+R --> T : Level 0..3
+alt [level = 3]
+ T --> UI : No further hint; attempt remains open
+else [level < 3]
+ T -> Q : Retrieve context for the next hint\nTC BIOF + inProgram + published/current
+ activate Q
+ Q -> Q : Search Qdrant with mandatory filters\nReject stale or withdrawn material
+ Q --> T : Curriculum-grounded context
+ deactivate Q
+ T -> T : Remove PII; select next hint strategy
+ break [context insufficient or payload cannot be sanitized]
+  T --> UI : Assistance unavailable; level unchanged
+ end
+ T -> L : Generate only the permitted hint level\nSanitized context; no identity
+ L --> T : Hint candidate or unavailable
+ T -> T : Check scope and solution disclosure
+ alt [safe valid hint]
+  T -> R : Atomic compare-and-set level + cache response
+  R --> T : Committed response, or concurrent winner
+  T --> UI : Return committed hint and level
+ else [failure or unsafe candidate]
+  T --> UI : Retryable failure; do not advance level
+ end
+end
+deactivate T
+UI --> S : Show hint or status
+note over UI,R : Concept clue -> method hint -> first-step start.\nConcurrent retries must not skip levels. Hint 3 never reveals the solution.
+@enduml

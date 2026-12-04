@@ -1,0 +1,7 @@
+<map id="01_AUTHENTICATION_map" name="01_AUTHENTICATION_map">
+<area shape="rect" id="id1" href="credentials" title="credentials" alt="" coords="644,799,699,827"/>
+<area shape="rect" id="id2" href="token" title="token" alt="" coords="296,1366,351,1394"/>
+<area shape="rect" id="id3" href="credentials" title="credentials" alt="" coords="775,715,852,743"/>
+<area shape="rect" id="id4" href="token" title="token" alt="" coords="427,1282,629,1310"/>
+<area shape="rect" id="id5" href="login" title="login" alt="" coords="418,1104,895,1132"/>
+</map>

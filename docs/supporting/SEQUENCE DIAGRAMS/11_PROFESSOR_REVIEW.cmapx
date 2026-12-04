@@ -1,0 +1,5 @@
+<map id="11_PROFESSOR_REVIEW_map" name="11_PROFESSOR_REVIEW_map">
+<area shape="rect" id="id1" href="required" title="required" alt="" coords="519,1022,825,1050"/>
+<area shape="rect" id="id2" href="stale" title="stale" alt="" coords="650,938,971,966"/>
+<area shape="rect" id="id3" href="all" title="all" alt="" coords="519,1162,1042,1190"/>
+</map>

@@ -1,0 +1,73 @@
+@startuml
+!theme plain
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 18
+skinparam BoxPadding 12
+skinparam sequence {
+ ArrowColor #34465E
+ LifeLineBorderColor #8795A9
+ LifeLineBackgroundColor #F3F6FB
+ ParticipantBackgroundColor #EDF3FB
+ ParticipantBorderColor #54739A
+ ParticipantFontColor #1E334E
+ ActorBorderColor #54739A
+ ActorFontColor #1E334E
+ GroupBorderColor #8292A8
+ GroupHeaderFontColor #263D59
+ GroupBackgroundColor #F8FAFD
+ NoteBackgroundColor #FFF8E5
+ NoteBorderColor #C8AF70
+ ReferenceBackgroundColor #F0EBF8
+ ReferenceBorderColor #A28AB8
+}
+hide footbox
+autonumber
+title SD07 - Review feedback and clarify a provisional result
+caption FN-06 | UC09 / UC10 | Reliability NFR
+actor Student as S
+boundary "Web app" as UI
+participant "progress-service" as P
+participant "grading-service" as G
+database "Progress DB" as DB
+queue Kafka as K
+note over UI,P : Public calls traverse the API Gateway; ownership is checked.\nInternal grading calls use authenticated service access.
+loop [every 2 seconds while awaiting feedback]
+ UI -> P : GET /submissions/{id}/feedback
+ activate P
+ P -> G : Read feedback for own submission / revision
+ G --> P : PROCESSING, FLAGGED or GRADED + feedback
+ P --> UI : Current status and feedback
+ deactivate P
+end
+UI --> S : Final score OR provisional score + affected criteria + reasons
+opt [FLAGGED and student provides clarification]
+ S -> UI : Clarify affected working lines
+ UI -> P : Recheck same submission (expected revision, clarified lines)
+ activate P
+ P -> DB : Durably record idempotent recheck command
+ DB --> P : Stored
+ P -> G : Accept new revision iff current revision is FLAGGED
+ activate G
+ critical Serialize with grading finalization (same grading aggregate)
+  G -> G : Compare expected revision; preserve original rubric\nAtomically advance revision or reject stale / final result
+ end
+ G --> P : Accepted revision or conflict
+ deactivate G
+ alt [revision accepted]
+  P -> DB : Atomic: persist revised working + outbox event\nPreserve original submissionId and rubricVersion
+  DB --> P : Committed
+  P --> UI : 202 Accepted; recheck in progress
+  ref over P,K : SD05 - Durable outbox delivery of submission.created
+  ref over G,K : SD06 - Regrade the current revision
+ else [already final or expected revision stale]
+  P --> UI : Conflict; refresh current feedback
+ end
+ deactivate P
+end
+note over P,G : Revision registration is idempotent. A stored command is retried after a crash.\nNo distributed DB transaction is implied. New revisions do not add attempts.\nUnresolved results remain provisional; professor review is a separate supported capability.
+@enduml

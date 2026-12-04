@@ -1,0 +1,55 @@
+@startuml
+!theme plain
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 18
+skinparam BoxPadding 12
+skinparam sequence {
+ ArrowColor #34465E
+ LifeLineBorderColor #8795A9
+ LifeLineBackgroundColor #F3F6FB
+ ParticipantBackgroundColor #EDF3FB
+ ParticipantBorderColor #54739A
+ ParticipantFontColor #1E334E
+ ActorBorderColor #54739A
+ ActorFontColor #1E334E
+ GroupBorderColor #8292A8
+ GroupHeaderFontColor #263D59
+ GroupBackgroundColor #F8FAFD
+ NoteBackgroundColor #FFF8E5
+ NoteBorderColor #C8AF70
+ ReferenceBackgroundColor #F0EBF8
+ ReferenceBorderColor #A28AB8
+}
+hide footbox
+autonumber
+title SD12 - Account administration and suspension
+caption UC17
+actor Admin as A
+boundary "Admin UI" as UI
+participant "user-service" as U
+database "User DB" as DB
+database "Redis auth state" as R
+A -> UI : Create or suspend an account
+UI -> U : Account command (via API Gateway)
+activate U
+U -> U : Enforce ROLE_ADMIN
+alt [create account]
+U -> U : Validate identity, role and password policy
+U -> DB : Persist account with bcrypt password hash
+DB --> U : Account created
+else [suspend account]
+U -> DB : Set suspended=true; record Admin association
+DB --> U : Committed
+U -> R : Invalidate refresh-token state
+R --> U : Invalidated
+end
+U --> UI : Result
+deactivate U
+note over U,R : Protected requests and refresh must reject suspended accounts.\nAuthorization must not rely solely on an unexpired JWT.\nThe supplied 1..* suspended-by Admin multiplicity is retained literally.
+
+@enduml

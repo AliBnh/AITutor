@@ -1,0 +1,56 @@
+# Local environment and credentials
+.env
+.env.*
+.envrc
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Editor and OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+.coverage.*
+htmlcov/
+
+# Java, JavaScript and build outputs
+.gradle/
+target/
+build/
+dist/
+node_modules/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Regenerable Phase 0 inputs and outputs
+/data-pipeline/raw/
+/data-pipeline/discovery/raw/
+/data-pipeline/discovery/evidence/
+/data-pipeline/discovery/samples/
+/data-pipeline/staging/
+/data-pipeline/quarantine/
+/data-pipeline/state/bulk_fetch_errors.json
+/data-pipeline/state/dedup_state.json
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal

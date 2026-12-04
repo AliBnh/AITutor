@@ -1,0 +1,91 @@
+{
+  "phase": "Phase 1",
+  "generated_at": "2026-12-02",
+  "verdict": "PHASE 1 COMPLETE",
+  "exit_gate": {
+    "containers": {
+      "postgres": "healthy (port 5433 — 5432 held by native Windows PG18)",
+      "qdrant": "healthy (port 6333)",
+      "redis": "healthy (port 6379)",
+      "kafka": "healthy (port 9092)",
+      "zookeeper": "healthy (port 2181)",
+      "minio": "healthy (ports 9000/9001)"
+    },
+    "schema": {
+      "v1_applied": true,
+      "schemas": ["users", "curriculum", "content", "progress", "grading"],
+      "tables": 25,
+      "v2_seed": "15 chapters, 15 skills",
+      "v3_junctions": "15 chapter_skills links"
+    },
+    "postgresql_data": {
+      "chapters": 15,
+      "skills": 15,
+      "chapter_skills": 15,
+      "summaries": 22,
+      "exercises": 1042,
+      "needs_solution": 929,
+      "has_solution": 113,
+      "rubric_steps_total": 1034,
+      "rubric_steps_poc_v1": 34,
+      "hints": 116,
+      "exercise_skill_links": 899,
+      "poc_exercises_with_rubrics": 10,
+      "difficulty_distribution": {
+        "FOUNDATIONAL": 87,
+        "INTERMEDIATE": 359,
+        "ADVANCED": 513,
+        "EXAM_CHALLENGE": 83
+      },
+      "all_needs_review": true,
+      "points_sum_verified": true
+    },
+    "minio": {
+      "alloschool-raw-pdfs": "358 objects, 211 MB",
+      "alloschool-raw-html": "503 objects, 34 MB",
+      "alloschool-raw-assets": "131 objects, 23 MB"
+    },
+    "qdrant": {
+      "collection": "curriculum_tc_biof",
+      "total_points": 1056,
+      "embedding_model": "nomic-ai/nomic-embed-text-v1.5",
+      "embedding_dim": 768,
+      "out_of_program_points": 0,
+      "br01_verified": true,
+      "in_program_query_works": true,
+      "oop_query_returns_no_oop_content": true
+    },
+    "tests": "85/85 passed",
+    "phase0_exit_gate": "32 PASS | 3 WARN | 0 FAIL",
+    "polynomial_rubrics": {
+      "count": 10,
+      "valid": 10,
+      "total_criteria": 33,
+      "sympy_criteria": 15,
+      "narrative_criteria": 18,
+      "difficulties_covered": ["FOUNDATIONAL", "INTERMEDIATE", "ADVANCED"],
+      "all_points_sums_match": true
+    }
+  },
+  "bugs_fixed": [
+    "Port conflict: container postgres remapped to 5433 (Windows PG18 owns 5432)",
+    "NUL bytes in PDF-extracted text caused psycopg2 failure — control-char sanitizer added",
+    "Duplicate record_ids from PDF exercise heading splits — renumbering fix in mapper",
+    "Mapper defaulted no-chapter MathML slides to ch7 — fixed to cross-chapter",
+    "Difficulty tagger over-classified ADVANCED (57.8%) — 500-char window + unicode Greek fix → 33.9% INTERMEDIATE",
+    "Qdrant client v1.19.1 vs server v1.12.5 — switched from search() to query_points()"
+  ],
+  "deferred": [
+    "PDF bleed-through: each exercise's text carries full PDF tail → exercises 2-N appear ADVANCED; fix in extraction layer (Phase 2 content quality)",
+    "SymPy gate PENDING_SOLUTIONS: 929/1042 exercises lack solutions from uncorrected sheets — requires Professor authoring",
+    "10 rubrics are AI_DRAFT and require Professor sign-off before publication",
+    "Embedding: qdrant_ingester.py uses fastembed batch; re-run after any content change to sync",
+    "Redis rate-limit and hint-session keys: tested structurally, not under load"
+  ],
+  "ready_for_phase2": {
+    "polynomial_poc": "10 ch7 exercises with poc-v1 rubrics in Postgres — ready for PoC grading pipeline",
+    "curriculum_browsing": "15 chapters and skills queryable from Postgres — ready for curriculum-service skeleton",
+    "rag_retrieval": "1056 points in Qdrant, semantic search working, BR-01 verified — ready for rag-service",
+    "event_bus": "Kafka with 7-day retention — ready for submission.created consumer"
+  }
+}

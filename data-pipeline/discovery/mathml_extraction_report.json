@@ -1,0 +1,1953 @@
+[
+  {
+    "element_id": "130075",
+    "source_url": "https://www.alloschool.com/element/130075",
+    "stats": {
+      "total_slides": 17,
+      "total_mathml_elements": 118,
+      "total_converted_ok": 118,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 26,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": true,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 8 (Équations, inéquations et systèmes)",
+        "Sommaire",
+        "I- Rappels",
+        "1-1/ Équations du 1er degré à une inconnue",
+        "1-2/ Inéquations du 1er degré à une inconnue",
+        "II- Équations du second degré à une inconnue",
+        "2-1/ Définition",
+        "2-2/ Forme canonique du trinôme de second degré a x 2 + b x + c a ≠ 0",
+        "2-3/ Détermination des solutions de l’équation a x 2 + b x + c a ≠ 0",
+        "2-4/ La somme et le produit des racines de l’équation a x 2 + b x + c a ≠ 0",
+        "2-5/ Factorisation et signe du trinôme de second degré a x 2 + b x + c a ≠ 0",
+        "III- Équations et inéquations du 1er degré à deux inconnues (Méthode graphique)",
+        "IV- Déterminants d’un système de deux équations du 1er degré à deux inconnues",
+        "4-1/ Définition",
+        "4-2/ Propriétés",
+        "V- Exercices",
+        "5-1/ Exercice 1",
+        "5-2/ Exercice 2",
+        "5-3/ Exercice 3",
+        "5-4/ Exercice 4",
+        "I- Rappels",
+        "1-1/ Équations du 1er degré à une inconnue",
+        "I- Rappels",
+        "1-2/ Inéquations du 1er degré à une inconnue",
+        "II- Équations du second degré à une inconnue",
+        "2-1/ Définition",
+        "II- Équations du second degré à une inconnue",
+        "2-2/ Forme canonique du trinôme de second degré a x 2 + b x + c a ≠ 0",
+        "II- Équations du second degré à une inconnue",
+        "2-3/ Détermination des solutions de l’équation a x 2 + b x + c a ≠ 0",
+        "II- Équations du second degré à une inconnue",
+        "2-4/ La somme et le produit des racines de l’équation a x 2 + b x + c a ≠ 0",
+        "II- Équations du second degré à une inconnue",
+        "2-5/ Factorisation et signe du trinôme de second degré a x 2 + b x + c a ≠ 0",
+        "II- Équations du second degré à une inconnue",
+        "2-5/ Factorisation et signe du trinôme de second degré a x 2 + b x + c a ≠ 0",
+        "III- Équations et inéquations du 1er degré à deux inconnues (Méthode graphique)",
+        "IV- Déterminants d’un système de deux équations du 1er degré à deux inconnues",
+        "4-1/ Définition",
+        "IV- Déterminants d’un système de deux équations du 1er degré à deux inconnues",
+        "4-2/ Propriétés",
+        "V- Exercices",
+        "5-1/ Exercice 1",
+        "V- Exercices",
+        "5-2/ Exercice 2",
+        "V- Exercices",
+        "5-3/ Exercice 3",
+        "V- Exercices",
+        "5-4/ Exercice 4"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "Sommaire"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><mo> </mo><mfenced><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow></mfenced></math>",
+          "latex": "$a {x}^{2} + b x + c  \\left( a \\neq 0 \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "I- Rappels"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>a</mi><mo>,</mo><mi>b</mi><mo>∈</mo><mi mathvariant=\"normal\">ℝ</mi><mo> </mo><mo>;</mo><mo> </mo><mfenced><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow></mfenced></math>",
+          "latex": "$a , b \\in \\mathbb{R}  ;  \\left( a \\neq 0 \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "I- Rappels"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>a</mi><mo>,</mo><mi>b</mi><mo>∈</mo><mi mathvariant=\"normal\">ℝ</mi><mo> </mo><mo>;</mo><mo> </mo><mfenced><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow></mfenced></math>",
+          "latex": "$a , b \\in \\mathbb{R}  ;  \\left( a \\neq 0 \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "134644",
+    "source_url": "https://www.alloschool.com/element/134644",
+    "stats": {
+      "total_slides": 14,
+      "total_mathml_elements": 222,
+      "total_converted_ok": 222,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 2,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 12 (Transformations du plan)",
+        "Sommaire",
+        "I- Transformations dans le plan",
+        "II- Symétrie axiale",
+        "III- Symétrie centrale",
+        "IV- Translation",
+        "V- Homothétie",
+        "VI- Propriétés caractéristiques de t u → , S Ω et h Ω , k",
+        "6-1/ Propriétés",
+        "6-2/ Les images de certaines figures géométriques par les transformations",
+        "6-3/ Tableau récapitulatif",
+        "VII- Exercices",
+        "7-1/ Exercice 1",
+        "7-2/ Exercice 2",
+        "7-3/ Exercice 3",
+        "7-4/ Exercice 4",
+        "I- Transformations dans le plan",
+        "II- Symétrie axiale",
+        "III- Symétrie centrale",
+        "IV- Translation",
+        "V- Homothétie",
+        "VI- Propriétés caractéristiques de t u → , h Ω , k",
+        "6-1/ Propriétés",
+        "VI- Propriétés caractéristiques de t u → , S Ω et h Ω , k",
+        "6-2/ Les images de certaines figures géométriques par les transformations",
+        "VI- Propriétés caractéristiques de t u → , S Ω et h Ω , k",
+        "6-3/ Tableau récapitulatif",
+        "VII- Exercices",
+        "7-1/ Exercice 1",
+        "VII- Exercices",
+        "7-2/ Exercice 2",
+        "VII- Exercices",
+        "7-3/ Exercice 3",
+        "VII- Exercices",
+        "7-4/ Exercice 4"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "Sommaire"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>t</mi><mover><mi>u</mi><mo>→</mo></mover></msub></math>",
+          "latex": "${t}_{\\overset{\\to}{u}}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "I- Transformations dans le plan"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>M</mi></math>",
+          "latex": "$M$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "II- Symétrie axiale"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>S</mi><mi>D</mi></msub></math>",
+          "latex": "${S}_{D}$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "136055",
+    "source_url": "https://www.alloschool.com/element/136055",
+    "stats": {
+      "total_slides": 22,
+      "total_mathml_elements": 105,
+      "total_converted_ok": 105,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 14,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 15 (Statistiques)",
+        "Sommaire",
+        "I- Terminologie statistique et symboles",
+        "1-1/ Population – Unité statistique – Caractère – Valeurs – Classes",
+        "1-2/ Effectifs – Effectifs cumulés – Fréquences – Fréquences cumulées – Pourcentages",
+        "II- Paramètres de position",
+        "2-1/ Moyenne arithmétique (ou moyenne statistique)",
+        "2-2/ Médiane",
+        "III- Paramètres de dispersion",
+        "3-1/ Étendue",
+        "3-2/ Écart moyen",
+        "3-3/ Variance",
+        "3-4/ Écart type",
+        "IV- Diagrammes",
+        "4-1/ Diagramme en bâtons et polygone statistique",
+        "4-2/ Diagramme sectoriel",
+        "4-3/ Histogramme",
+        "V- Exercices",
+        "5-1/ Exercice 1",
+        "5-2/ Exercice 2",
+        "5-3/ Exercice 3",
+        "5-4/ Exercice 4",
+        "I- Terminologie statistique et symboles",
+        "1-1/ Population – Unité statistique – Caractère – Valeurs – Classes",
+        "I- Terminologie statistique et symboles",
+        "1-1/ Population – Unité statistique – Caractère – Valeurs – Classes",
+        "I- Terminologie statistique et symboles",
+        "1-2/ Effectifs – Effectifs cumulés – Fréquences – Fréquences cumulées – Pourcentages",
+        "I- Terminologie statistique et symboles",
+        "1-2/ Effectifs – Effectifs cumulés – Fréquences – Fréquences cumulées – Pourcentages",
+        "I- Terminologie statistique et symboles",
+        "1-2/ Effectifs – Effectifs cumulés – Fréquences – Fréquences cumulées – Pourcentages",
+        "I- Terminologie statistique et symboles",
+        "1-2/ Effectifs – Effectifs cumulés – Fréquences – Fréquences cumulées – Pourcentages",
+        "I- Terminologie statistique et symboles",
+        "1-2/ Effectifs – Effectifs cumulés – Fréquences – Fréquences cumulées – Pourcentages",
+        "II- Paramètres de position",
+        "2-1/ Moyenne arithmétique (ou moyenne statistique)",
+        "II- Paramètres de position",
+        "2-2/ Médiane",
+        "III- Paramètres de dispersion",
+        "3-1/ Étendue",
+        "III- Paramètres de dispersion",
+        "3-2/ Écart moyen",
+        "III- Paramètres de dispersion",
+        "3-3/ Variance",
+        "III- Paramètres de dispersion",
+        "3-4/ Écart type",
+        "IV- Diagrammes",
+        "4-1/ Diagramme en bâtons et polygone statistique",
+        "IV- Diagrammes",
+        "4-2/ Diagramme sectoriel",
+        "IV- Diagrammes",
+        "4-3/ Histogramme",
+        "V- Exercices",
+        "5-1/ Exercice 1",
+        "V- Exercices",
+        "5-2/ Exercice 2",
+        "V- Exercices",
+        "5-3/ Exercice 3",
+        "V- Exercices",
+        "5-4/ Exercice 4"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 3,
+        "heading": [
+          "I- Terminologie statistique et symboles"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>x</mi><mi>i</mi></msub></math>",
+          "latex": "${x}_{i}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 5,
+        "heading": [
+          "I- Terminologie statistique et symboles"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>x</mi><mi>i</mi></msub></math>",
+          "latex": "${x}_{i}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 6,
+        "heading": [
+          "I- Terminologie statistique et symboles"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfenced><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>,</mo><msub><mi>n</mi><mi>i</mi></msub></mrow></mfenced></math>",
+          "latex": "$\\left( {x}_{i} , {n}_{i} \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "132278",
+    "source_url": "https://www.alloschool.com/element/132278",
+    "stats": {
+      "total_slides": 5,
+      "total_mathml_elements": 61,
+      "total_converted_ok": 61,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 0,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun Sciences et Technologies",
+        "Semestre 1 Devoir 2 Modèle 1",
+        "I- Exercice 1 (5 pts)",
+        "II- Exercice 2 (5 pts)",
+        "III- Exercice 3 (3 pts)",
+        "IV- Exercice 4 (7 pts)"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "I- Exercice 1 (5 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math>",
+          "latex": "$x$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "II- Exercice 2 (5 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>A</mi></math>",
+          "latex": "$A$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "III- Exercice 3 (3 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>P</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>3</mn></math>",
+          "latex": "$P ( x ) = 2 {x}^{2} - 5 x + 3$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "130071",
+    "source_url": "https://www.alloschool.com/element/130071",
+    "stats": {
+      "total_slides": 13,
+      "total_mathml_elements": 144,
+      "total_converted_ok": 144,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 1,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 4 (La projection dans le plan)",
+        "Sommaire",
+        "I- Projection d’un point sur une droite parallèlement à une autre droite",
+        "1-1/ Vocabulaire",
+        "1-2/ Définition",
+        "1-3/ Cas particulier",
+        "II- Théorème de Thalès direct et réciproque en utilisant la projection",
+        "2-1/ Théorème de Thalès direct",
+        "2-2/ Théorème de Thalès réciproque",
+        "III- Conservation du coefficient de colinéarité de deux vecteurs",
+        "IV- Exercices",
+        "4-1/ Exercice 1",
+        "4-2/ Exercice 2",
+        "4-3/ Exercice 3",
+        "4-4/ Exercice 4",
+        "I- Projection d’un point sur une droite parallèlement à une autre droite",
+        "1-1/ Vocabulaire",
+        "I- Projection d’un point sur une droite parallèlement à une autre droite",
+        "1-2/ Définition",
+        "I- Projection d’un point sur une droite parallèlement à une autre droite",
+        "1-3/ Cas particulier",
+        "II- Théorème de Thalès direct et réciproque en utilisant la projection",
+        "2-1/ Théorème de Thalès direct",
+        "II- Théorème de Thalès direct et réciproque en utilisant la projection",
+        "2-1/ Théorème de Thalès direct",
+        "II- Théorème de Thalès direct et réciproque en utilisant la projection",
+        "2-2/ Théorème de Thalès réciproque",
+        "III- Conservation du coefficient de colinéarité de deux vecteurs",
+        "IV- Exercices",
+        "4-1/ Exercice 1",
+        "IV- Exercices",
+        "4-2/ Exercice 2",
+        "IV- Exercices",
+        "4-3/ Exercice 3",
+        "IV- Exercices",
+        "4-4/ Exercice 4"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 3,
+        "heading": [
+          "I- Projection d’un point sur une droite parallèlement à une autre droite"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>M</mi><mo>'</mo></math>",
+          "latex": "$M '$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "I- Projection d’un point sur une droite parallèlement à une autre droite"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfenced><mi>D</mi></mfenced></math>",
+          "latex": "$\\left( D \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 5,
+        "heading": [
+          "I- Projection d’un point sur une droite parallèlement à une autre droite"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfenced><mi>D</mi></mfenced><mo>⊥</mo><mfenced><mi>Δ</mi></mfenced></math>",
+          "latex": "$\\left( D \\right) ⊥ \\left( Δ \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "136174",
+    "source_url": "https://www.alloschool.com/element/136174",
+    "stats": {
+      "total_slides": 5,
+      "total_mathml_elements": 26,
+      "total_converted_ok": 26,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 0,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun Sciences et Technologies",
+        "Semestre 2 Devoir 3 Modèle 1",
+        "I- Exercice 1 (5 pts)",
+        "II- Exercice 2 (3 pts)",
+        "III- Exercice 3 (6 pts)",
+        "IV- Exercice 4 (6 pts)"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "I- Exercice 1 (5 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>S</mi><mi>A</mi><mi>B</mi><mi>D</mi></math>",
+          "latex": "$S A B D$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "II- Exercice 2 (3 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>",
+          "latex": "$A B C D$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "III- Exercice 3 (6 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfenced><msub><mi>x</mi><mi>i</mi></msub></mfenced></math>",
+          "latex": "$\\left( {x}_{i} \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "130072",
+    "source_url": "https://www.alloschool.com/element/130072",
+    "stats": {
+      "total_slides": 19,
+      "total_mathml_elements": 249,
+      "total_converted_ok": 249,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 0,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 5 (L'ordre dans IR)",
+        "Sommaire",
+        "I- Ordre et opérations dans l’ensemble des nombres réels ℝ",
+        "1-1/ Ordre dans ℝ",
+        "1-2/ Propriétés de l’ordre et les opérations",
+        "II- Les intervalles – L'encadrement",
+        "2-1/ Les intervalles",
+        "2-2/ L'encadrement",
+        "III- Intersections et réunions d’intervalles",
+        "3-1/ Intersections d’intervalles",
+        "3-2/ Réunions d’intervalles",
+        "IV- Valeur absolue d’un nombre réel",
+        "4-1/ Définition",
+        "4-2/ Propriétés de la valeur absolue",
+        "4-3/ Distance et valeur absolue",
+        "V- Approximation – Approximation décimale",
+        "5-1/ Approximation",
+        "5-2/ Approximation décimale",
+        "VI- Exercices",
+        "6-1/ Exercice 1",
+        "6-2/ Exercice 2",
+        "6-3/ Exercice 3",
+        "6-4/ Exercice 4",
+        "I- Ordre et opérations dans l’ensemble des nombres réels ℝ",
+        "1-1/ Ordre dans ℝ",
+        "I- Ordre et opérations dans l’ensemble des nombres réels ℝ",
+        "1-2/ Propriétés de l’ordre et les opérations",
+        "II- Les intervalles – L'encadrement",
+        "2-1/ Les intervalles",
+        "II- Les intervalles – L'encadrement",
+        "2-2/ L'encadrement",
+        "III- Intersections et réunions d’intervalles",
+        "3-1/ Intersections d’intervalles",
+        "III- Intersections et réunions d’intervalles",
+        "3-2/ Réunions d’intervalles",
+        "IV- Valeur absolue d’un nombre réel",
+        "4-1/ Définition",
+        "IV- Valeur absolue d’un nombre réel",
+        "4-2/ Propriétés de la valeur absolue",
+        "IV- Valeur absolue d’un nombre réel",
+        "4-3/ Distance et valeur absolue",
+        "IV- Valeur absolue d’un nombre réel",
+        "4-3/ Distance et valeur absolue",
+        "V- Approximation – Approximation décimale",
+        "5-1/ Approximation",
+        "V- Approximation – Approximation décimale",
+        "5-2/ Partie entière",
+        "V- Approximation – Approximation décimale",
+        "5-2/ Approximation décimale",
+        "VI- Exercices",
+        "6-1/ Exercice 1",
+        "VI- Exercices",
+        "6-2/ Exercice 2",
+        "VI- Exercices",
+        "6-3/ Exercice 3",
+        "VI- Exercices",
+        "6-4/ Exercice 4"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "Sommaire"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">ℝ</mi></math>",
+          "latex": "$\\mathbb{R}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "I- Ordre et opérations dans l’ensemble des nombres réels ℝ"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">ℝ</mi></math>",
+          "latex": "$\\mathbb{R}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "I- Ordre et opérations dans l’ensemble des nombres réels ℝ"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">ℝ</mi></math>",
+          "latex": "$\\mathbb{R}$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "132544",
+    "source_url": "https://www.alloschool.com/element/132544",
+    "stats": {
+      "total_slides": 15,
+      "total_mathml_elements": 161,
+      "total_converted_ok": 161,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 29,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": true,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 10 (Trigonométrie 2 - Équations et inéquations trigonométriques)",
+        "Sommaire",
+        "I- Équations trigonométriques",
+        "1-1/ Équations de la forme cos x = a a ∈ ℝ",
+        "1-2/ Équations de la forme sin x = a a ∈ ℝ",
+        "1-3/ Équations de la forme tan x = a a ∈ ℝ",
+        "II- Inéquations trigonométriques dans un intervalle K ⊂ ℝ",
+        "2-1/ Inéquations de la forme cos x ≥ a ; cos x > a ; cos x ≤ a ; cos x < a",
+        "2-2/ Inéquations de la forme sin x ≥ a ; sin x > a ; sin x ≤ a ; sin x < a",
+        "2-3/ Inéquations de la forme tan x ≥ a ; tan x > a ; tan x ≤ a ; tan x < a",
+        "III- Exercices",
+        "3-1/ Exercice 1",
+        "3-2/ Exercice 2",
+        "3-3/ Exercice 3",
+        "3-4/ Exercice 4",
+        "I- Équations trigonométriques",
+        "1-1/ Équations de la forme cos x = a a ∈ ℝ",
+        "I- Équations trigonométriques",
+        "1-1/ Équations de la forme cos x = a a ∈ ℝ",
+        "I- Équations trigonométriques",
+        "1-2/ Équations de la forme sin x = a a ∈ ℝ",
+        "I- Équations trigonométriques",
+        "1-2/ Équations de la forme sin x = a a ∈ ℝ",
+        "I- Équations trigonométriques",
+        "1-3/ Équations de la forme tan x = a a ∈ ℝ",
+        "I- Équations trigonométriques",
+        "1-3/ Équations de la forme tan x = a a ∈ ℝ",
+        "II- Inéquations trigonométriques dans un intervalle K ⊂ ℝ",
+        "2-1/ Inéquations de la forme cos x ≥ a ; cos x > a ; cos x ≤ a ; cos x < a",
+        "II- Inéquations trigonométriques dans un intervalle K ⊂ ℝ",
+        "2-2/ Inéquations de la forme sin x ≥ a ; sin x > a ; sin x ≤ a ; sin x < a",
+        "II- Inéquations trigonométriques dans un intervalle K ⊂ ℝ",
+        "2-3/ Inéquations de la forme tan x ≥ a ; tan x > a ; tan x ≤ a ; tan x < a",
+        "III- Exercices",
+        "3-1/ Exercice 1",
+        "III- Exercices",
+        "3-2/ Exercice 2",
+        "III- Exercices",
+        "3-3/ Exercice 3",
+        "III- Exercices",
+        "3-4/ Exercice 4"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "Sommaire"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>cos</mi><mi>x</mi><mo>=</mo><mi>a</mi><mo> </mo><mfenced><mrow><mi>a</mi><mo>∈</mo><mi mathvariant=\"normal\">ℝ</mi></mrow></mfenced></math>",
+          "latex": "$cos x = a  \\left( a \\in \\mathbb{R} \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "I- Équations trigonométriques"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>cos</mi><mi>x</mi><mo>=</mo><mi>a</mi><mo> </mo><mfenced><mrow><mi>a</mi><mo>∈</mo><mi mathvariant=\"normal\">ℝ</mi></mrow></mfenced></math>",
+          "latex": "$cos x = a  \\left( a \\in \\mathbb{R} \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "I- Équations trigonométriques"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>cos</mi><mi>x</mi><mo>=</mo><mi>a</mi><mo> </mo><mfenced><mrow><mi>a</mi><mo>∈</mo><mi mathvariant=\"normal\">ℝ</mi></mrow></mfenced></math>",
+          "latex": "$cos x = a  \\left( a \\in \\mathbb{R} \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "135349",
+    "source_url": "https://www.alloschool.com/element/135349",
+    "stats": {
+      "total_slides": 19,
+      "total_mathml_elements": 208,
+      "total_converted_ok": 208,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 6,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 13 (Le produit scalaire)",
+        "Sommaire",
+        "I- Produit scalaire de deux vecteurs",
+        "1-1/ Norme d’un vecteur",
+        "1-2/ Produit scalaire de deux vecteurs",
+        "II- Forme trigonométrique du produit scalaire de deux vecteurs non nuls",
+        "III- Orthogonalité de deux vecteurs",
+        "IV- Propriétés du produit scalaire",
+        "V- Applications du produit scalaire",
+        "5-1/ Relations métriques dans un triangle rectangle",
+        "5-2/ Théorème d’El Kashi",
+        "5-3/ Théorème de la médiane",
+        "VI- Exercices",
+        "6-1/ Exercice 1",
+        "6-2/ Exercice 2",
+        "6-3/ Exercice 3",
+        "6-4/ Exercice 4",
+        "I- Produit scalaire de deux vecteurs",
+        "1-1/ Norme d’un vecteur",
+        "I- Produit scalaire de deux vecteurs",
+        "1-2/ Produit scalaire de deux vecteurs",
+        "I- Produit scalaire de deux vecteurs",
+        "1-2/ Produit scalaire de deux vecteurs",
+        "II- Forme trigonométrique du produit scalaire de deux vecteurs non nuls",
+        "II- Forme trigonométrique du produit scalaire de deux vecteurs non nuls",
+        "III- Orthogonalité de deux vecteurs",
+        "III- Orthogonalité de deux vecteurs",
+        "IV- Propriétés du produit scalaire",
+        "IV- Propriétés du produit scalaire",
+        "V- Applications du produit scalaire",
+        "5-1/ Relations métriques dans un triangle rectangle",
+        "V- Applications du produit scalaire",
+        "5-1/ Relations métriques dans un triangle rectangle",
+        "V- Applications du produit scalaire",
+        "5-2/ Théorème d’El Kashi",
+        "V- Applications du produit scalaire",
+        "5-3/ Théorème de la médiane",
+        "VI- Exercices",
+        "6-1/ Exercice 1",
+        "VI- Exercices",
+        "6-2/ Exercice 2",
+        "VI- Exercices",
+        "6-3/ Exercice 3",
+        "VI- Exercices",
+        "6-4/ Exercice 4"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 3,
+        "heading": [
+          "I- Produit scalaire de deux vecteurs"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mover><mi>u</mi><mo>→</mo></mover></math>",
+          "latex": "$\\overset{\\to}{u}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "I- Produit scalaire de deux vecteurs"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mover><mi>u</mi><mo>→</mo></mover></math>",
+          "latex": "$\\overset{\\to}{u}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 5,
+        "heading": [
+          "I- Produit scalaire de deux vecteurs"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>B</mi></math>",
+          "latex": "$B$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "135859",
+    "source_url": "https://www.alloschool.com/element/135859",
+    "stats": {
+      "total_slides": 5,
+      "total_mathml_elements": 66,
+      "total_converted_ok": 66,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 4,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun Sciences et Technologies",
+        "Semestre 2 Devoir 2 Modèle 1",
+        "I- Exercice 1 (5 pts)",
+        "II- Exercice 2 (6 pts)",
+        "III- Exercice 3 (6 pts)",
+        "IV- Exercice 4 (3 pts)"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "I- Exercice 1 (5 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi><mfenced><mi>x</mi></mfenced><mo>=</mo><mfrac><mrow><mn>2</mn><mi>x</mi></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mi>x</mi></mrow></mfrac><mo> </mo><mo>;</mo><mo> </mo><mi>g</mi><mfenced><mi>x</mi></mfenced><mo>=</mo><msqrt><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mi>x</mi><mo>-</mo><mn>2</mn></msqrt><mo> </mo><mo>;</mo><mo> </mo><mi>h</mi><mfenced><mi>x</mi></mfenced><mo>=</mo><mfrac><msqrt><mi>x</mi><mo>-</mo><mn>1</m",
+          "latex": "$f \\left( x \\right) = \\frac{2 x}{{x}^{2} - x}  ;  g \\left( x \\right) = \\sqrt{{x}^{2} - x - 2}  ;  h \\left( x \\right) = \\frac{\\sqrt{x - 1}}{x - 4}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "II- Exercice 2 (6 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math>",
+          "latex": "$f$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "III- Exercice 3 (6 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></math>",
+          "latex": "$A B C D$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "130074",
+    "source_url": "https://www.alloschool.com/element/130074",
+    "stats": {
+      "total_slides": 17,
+      "total_mathml_elements": 130,
+      "total_converted_ok": 130,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 4,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 7 (Les polynômes)",
+        "Sommaire",
+        "I- Notion de polynôme",
+        "1-1/ Approche sur les polynômes",
+        "1-2/ Vocabulaire",
+        "1-3/ Définitions",
+        "II- Égalité de deux polynômes",
+        "III- Somme et produit de deux polynômes",
+        "IV- Racine d’un polynôme",
+        "V- Division d’un polynôme par le binôme x - a a ∈ ℝ",
+        "5-1/ Définition et propriété",
+        "5-2/ Cas particuliers",
+        "5-3/ Méthodes pour déterminer le quotient Q ( x ) et le reste P ( a )",
+        "VI- Exercices",
+        "6-1/ Exercice 1",
+        "6-2/ Exercice 2",
+        "6-3/ Exercice 3",
+        "6-4/ Exercice 4",
+        "I- Notion de polynôme",
+        "1-1/ Approche sur les polynômes",
+        "I- Notion de polynôme",
+        "1-2/ Vocabulaire",
+        "I- Notion de polynôme",
+        "1-3/ Définitions",
+        "II- Égalité de deux polynômes",
+        "III- Somme et produit de deux polynômes",
+        "IV- Racine d’un polynôme",
+        "V- Division d’un polynôme par le binôme x - a a ∈ ℝ",
+        "5-1/ Définition et propriété",
+        "V- Division d’un polynôme par le binôme x - a a ∈ ℝ",
+        "5-2/ Cas particuliers",
+        "V- Division d’un polynôme par le binôme x - a a ∈ ℝ",
+        "5-3/ Méthodes pour déterminer le quotient Q ( x ) et le reste P ( a )",
+        "V- Division d’un polynôme par le binôme x - a a ∈ ℝ",
+        "5-3/ Méthodes pour déterminer le quotient Q ( x ) et le reste P ( a )",
+        "V- Division d’un polynôme par le binôme x - a a ∈ ℝ",
+        "5-3/ Méthodes pour déterminer le quotient Q ( x ) et le reste P ( a )",
+        "VI- Exercices",
+        "6-1/ Exercice 1",
+        "VI- Exercices",
+        "6-2/ Exercice 2",
+        "VI- Exercices",
+        "6-3/ Exercice 3",
+        "VI- Exercices",
+        "6-4/ Exercice 4"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "Sommaire"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi><mo>-</mo><mi>a</mi><mo> </mo><mfenced><mrow><mi>a</mi><mo>∈</mo><mi mathvariant=\"normal\">ℝ</mi></mrow></mfenced></math>",
+          "latex": "$x - a  \\left( a \\in \\mathbb{R} \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "I- Notion de polynôme"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>V</mi><mo>(</mo><mi>x</mi><mo>)</mo></math>",
+          "latex": "$V ( x )$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "I- Notion de polynôme"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>-</mo><mn>60</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>450</mn><mi>x</mi></math>",
+          "latex": "$2 {x}^{3} - 60 {x}^{2} + 450 x$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "130076",
+    "source_url": "https://www.alloschool.com/element/130076",
+    "stats": {
+      "total_slides": 25,
+      "total_mathml_elements": 213,
+      "total_converted_ok": 213,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 0,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 9 (Trigonométrie 1 - Règles du calcul trigonométrique)",
+        "Sommaire",
+        "I- Cercle trigonométrique",
+        "1-1/ Définition",
+        "1-2/ Remaque",
+        "1-3/ Abscisses curvilignes",
+        "II- Angle orienté de deux demi-droites – de deux vecteurs non nuls",
+        "2-1/ Radian – grade",
+        "2-2/ Mesure d’un angle orienté de deux demi-droites",
+        "2-3/ Angle déterminé par deux vecteurs non nuls",
+        "III- Lignes trigonométriques du réel x",
+        "IV- Signe de sin x et cos x et tan x",
+        "4-1/ Quadrant d’un cercle",
+        "4-2/ Signes des lignes trigonométriques",
+        "4-3/ Angles remarquables",
+        "V- Relations entre les angles",
+        "5-1/ Angles opposés",
+        "5-2/ Angles supplémentaires",
+        "5-3/ Angles opposés supplémentaires",
+        "5-4/ Angles complémentaires",
+        "5-5/ Angles opposés complémentaires",
+        "5-6/ Résumé des formules précédentes",
+        "VI- Exercices",
+        "6-1/ Exercice 1",
+        "6-2/ Exercice 2",
+        "6-3/ Exercice 3",
+        "6-4/ Exercice 4",
+        "I- Cercle trigonométrique",
+        "1-1/ Définition :",
+        "I- Cercle trigonométrique",
+        "1-2/ Remarque",
+        "I- Cercle trigonométrique",
+        "1-3/ Abscisses curvilignes",
+        "II- Angle orienté de deux demi-droites – de deux vecteurs non nuls",
+        "2-1/ Radian – grade",
+        "II- Angle orienté de deux demi-droites – de deux vecteurs non nuls",
+        "2-2/ Mesure d’un angle orienté de deux demi-droites",
+        "II- Angle orienté de deux demi-droites – de deux vecteurs non nuls",
+        "2-2/ Mesure d’un angle orienté de deux demi-droites",
+        "II- Angle orienté de deux demi-droites – de deux vecteurs non nuls",
+        "2-3/ Angle déterminé par deux vecteurs non nuls",
+        "II- Angle orienté de deux demi-droites – de deux vecteurs non nuls",
+        "2-3/ Angle déterminé par deux vecteurs non nuls",
+        "III- Lignes trigonométriques du réel x",
+        "III- Lignes trigonométriques du réel x",
+        "IV- Signe de sin x et cos x et tan x",
+        "4-1/ Quadrant d’un cercle",
+        "IV- Signe de sin x et cos x et tan x",
+        "4-2/ Signes des lignes trigonométriques",
+        "IV- Signe de sin x et cos x et tan x",
+        "4-3/ Angles remarquables",
+        "V- Relations entre les angles",
+        "5-1/ Angles opposés",
+        "V- Relations entre les angles",
+        "5-2/ Angles supplémentaires",
+        "V- Relations entre les angles",
+        "5-3/ Angles opposés supplémentaires",
+        "V- Relations entre les angles",
+        "5-4/ Angles complémentaires",
+        "V- Relations entre les angles",
+        "5-5/ Angles opposés complémentaires",
+        "V- Relations entre les angles",
+        "5-6/ Résumé des formules précédentes",
+        "VI- Exercices",
+        "6-1/ Exercice 1",
+        "VI- Exercices",
+        "6-2/ Exercice 2",
+        "VI- Exercices",
+        "6-3/ Exercice 3",
+        "VI- Exercices",
+        "6-4/ Exercice 4"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "Sommaire"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi></math>",
+          "latex": "$x$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "I- Cercle trigonométrique"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfenced><mi>C</mi></mfenced></math>",
+          "latex": "$\\left( C \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "I- Cercle trigonométrique"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>(</mo><mi>O</mi><mo>,</mo><mover><mrow><mi>O</mi><mi>I</mi></mrow><mo>→</mo></mover><mo>,</mo><mover><mrow><mi>O</mi><mi>J</mi></mrow><mo>→</mo></mover><mo>)</mo></math>",
+          "latex": "$( O , \\overset{\\to}{O I} , \\overset{\\to}{O J} )$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "133222",
+    "source_url": "https://www.alloschool.com/element/133222",
+    "stats": {
+      "total_slides": 4,
+      "total_mathml_elements": 39,
+      "total_converted_ok": 39,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 0,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": true,
+      "outline": [
+        "Mathématiques : Tronc Commun Sciences et Technologies",
+        "Semestre 1 Devoir 3 Modèle 1",
+        "I- Exercice 1 (4 pts)",
+        "II- Exercice 2 (4 pts)",
+        "III- Exercice 3 (12 pts)"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "I- Exercice 1 (4 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>A</mi><mfenced><mfrac><mrow><mn>127</mn><mi mathvariant=\"normal\">π</mi></mrow><mn>4</mn></mfrac></mfenced></math>",
+          "latex": "$A \\left( \\frac{127 \\pi}{4} \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "II- Exercice 2 (4 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi><mo>∈</mo><mfenced close=\"]\" open=\"[\"><mrow><mn>0</mn><mo>;</mo><mfrac><mi mathvariant=\"normal\">π</mi><mn>2</mn></mfrac></mrow></mfenced></math>",
+          "latex": "$x \\in \\left[ 0 ; \\frac{\\pi}{2} \\right]$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "III- Exercice 3 (12 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">ℝ</mi></math>",
+          "latex": "$\\mathbb{R}$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "130068",
+    "source_url": "https://www.alloschool.com/element/130068",
+    "stats": {
+      "total_slides": 18,
+      "total_mathml_elements": 152,
+      "total_converted_ok": 152,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 0,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 1 (Les ensembles de nombres IN, Z, Q, ID et IR)",
+        "Sommaire",
+        "I- Les ensembles ℕ , ℤ , D , ℚ et ℝ",
+        "1-1/ L'ensemble ℕ (nombres entiers naturels)",
+        "1-2/ L'ensemble ℤ (nombres entiers relatifs)",
+        "1-3/ L'ensemble D (nombres décimaux)",
+        "1-4/ L'ensemble ℚ (nombres rationnels)",
+        "1-5/ L'ensemble ℝ (nombres réels)",
+        "II- Règles de calculs",
+        "2-1/ Les fractions",
+        "2-2/ Les racines carrées",
+        "2-3/ Les identités remarquables",
+        "2-4/ Les puissances de 10",
+        "2-5/ L'écriture scientifique",
+        "III- Exercices",
+        "3-1/ Exercice 1",
+        "3-2/ Exercice 2",
+        "3-3/ Exercice 3",
+        "3-4/ Exercice 4",
+        "3-5/ Exercice 5",
+        "3-6/ Exercice 6",
+        "I- Les ensembles ℕ , ℤ , D , ℚ et ℝ",
+        "1-1/ L'ensemble ℕ (nombres entiers naturels)",
+        "I- Les ensembles ℕ , ℤ , D , ℚ et ℝ",
+        "1-2/ L'ensemble ℤ (nombres entiers relatifs)",
+        "I- Les ensembles ℕ , ℤ , D , ℚ et ℝ",
+        "1-3/ L'ensemble D (nombres décimaux)",
+        "I- Les ensembles ℕ , ℤ , D , ℚ et ℝ",
+        "1-4/ L'ensemble ℚ (nombres rationnels)",
+        "I- Les ensembles ℕ , ℤ , D , ℚ et ℝ",
+        "1-5/ L'ensemble ℝ (nombres réels)",
+        "II- Règles de calculs",
+        "2-1/ Les fractions",
+        "II- Règles de calculs",
+        "2-2/ Les racines carrées",
+        "II- Règles de calculs",
+        "2-3/ Les identités remarquables",
+        "II- Règles de calculs",
+        "2-4/ Les puissances de 10",
+        "II- Règles de calculs",
+        "2-5/ L'écriture scientifique",
+        "III- Exercices",
+        "3-1/ Exercice 1",
+        "III- Exercices",
+        "3-2/ Exercice 2",
+        "III- Exercices",
+        "3-3/ Exercice 3",
+        "III- Exercices",
+        "3-4/ Exercice 4",
+        "III- Exercices",
+        "3-5/ Exercice 5",
+        "III- Exercices",
+        "3-6/ Exercice 6"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "Sommaire"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">ℕ</mi></math>",
+          "latex": "$\\mathbb{N}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "I- Les ensembles ℕ , ℤ , D , ℚ et ℝ"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">ℕ</mi></math>",
+          "latex": "$\\mathbb{N}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "I- Les ensembles ℕ , ℤ , D , ℚ et ℝ"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">ℕ</mi></math>",
+          "latex": "$\\mathbb{N}$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "136010",
+    "source_url": "https://www.alloschool.com/element/136010",
+    "stats": {
+      "total_slides": 25,
+      "total_mathml_elements": 263,
+      "total_converted_ok": 263,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 0,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 14 (Géométrie dans l'espace)",
+        "Sommaire",
+        "I- Les axiomes de l’espace",
+        "II- Détermination d’un plan",
+        "III- Positions relatives dans l’espace",
+        "3-1/ Positions relatives de deux droites",
+        "3-2/ Positions relatives d’une droite et d’un plan",
+        "3-3/ Positions relatives de deux plans",
+        "IV- Parallélisme dans l’espace",
+        "4-1/ Parallélisme de deux droites",
+        "4-2/ Parallélisme d’une droite et un plan",
+        "4-3/ Parallélisme de deux plans",
+        "V- Orthogonalité dans l’espace",
+        "5-1/ Orthogonalité de deux droites",
+        "5-2/ Orthogonalité d’une droite et un plan",
+        "5-3/ Orthogonalité de deux plans",
+        "VI- Surfaces et volumes de certains solides",
+        "VII- Exercices",
+        "7-1/ Exercice 1",
+        "7-2/ Exercice 2",
+        "7-3/ Exercice 3",
+        "7-4/ Exercice 4",
+        "I- Les axiomes de l’espace",
+        "II- Détermination d’un plan",
+        "III- Positions relatives dans l’espace",
+        "3-1/ Positions relatives de deux droites",
+        "III- Positions relatives dans l’espace",
+        "3-2/ Positions relatives d’une droite et d’un plan",
+        "III- Positions relatives dans l’espace",
+        "3-3/ Positions relatives de deux plans",
+        "IV- Parallélisme dans l’espace",
+        "4-1/ Parallélisme de deux droites",
+        "IV- Parallélisme dans l’espace",
+        "4-1/ Parallélisme de deux droites",
+        "IV- Parallélisme dans l’espace",
+        "4-2/ Parallélisme d’une droite et un plan",
+        "IV- Parallélisme dans l’espace",
+        "4-2/ Parallélisme d’une droite et un plan",
+        "IV- Parallélisme dans l’espace",
+        "4-3/ Parallélisme de deux plans",
+        "IV- Parallélisme dans l’espace",
+        "4-3/ Parallélisme de deux plans",
+        "IV- Parallélisme dans l’espace",
+        "4-3/ Parallélisme de deux plans",
+        "V- Orthogonalité dans l’espace",
+        "5-1/ Orthogonalité de deux droites",
+        "V- Orthogonalité dans l’espace",
+        "5-1/ Orthogonalité de deux droites",
+        "V- Orthogonalité dans l’espace",
+        "5-2/ Orthogonalité d’une droite et un plan",
+        "V- Orthogonalité dans l’espace",
+        "5-2/ Orthogonalité d’une droite et un plan",
+        "V- Orthogonalité dans l’espace",
+        "5-3/ Orthogonalité de deux plans",
+        "V- Orthogonalité dans l’espace",
+        "5-3/ Orthogonalité de deux plans",
+        "VI- Surfaces et volumes de certains solides",
+        "VII- Exercices",
+        "7-1/ Exercice 1",
+        "VII- Exercices",
+        "7-2/ Exercice 2",
+        "VII- Exercices",
+        "7-3/ Exercice 3",
+        "VII- Exercices",
+        "7-4/ Exercice 4"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 3,
+        "heading": [
+          "I- Les axiomes de l’espace"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>A</mi></math>",
+          "latex": "$A$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "II- Détermination d’un plan"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfenced><mi>P</mi></mfenced></math>",
+          "latex": "$\\left( P \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 5,
+        "heading": [
+          "III- Positions relatives dans l’espace"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfenced><mi>D</mi></mfenced></math>",
+          "latex": "$\\left( D \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "130073",
+    "source_url": "https://www.alloschool.com/element/130073",
+    "stats": {
+      "total_slides": 17,
+      "total_mathml_elements": 214,
+      "total_converted_ok": 214,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 4,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 6 (La droite dans le plan)",
+        "Sommaire",
+        "I- Base d’un plan – Repère d’un plan – Coordonnées d’un point du plan",
+        "1-1/ Base d’un plan – Repère d’un plan",
+        "1-2/ Coordonnées d’un point du plan",
+        "1-3/ Coordonnées de la somme de deux vecteurs – Coordonnées du produit d’un vecteur par un réel",
+        "II- Déterminant de deux vecteurs",
+        "III- Condition de colinéarité de deux vecteurs",
+        "IV- Norme d’un vecteur - Distance entre deux points",
+        "V- Vecteur directeur d’une droite",
+        "VI- Représentation paramétrique et équation cartésienne d’une droite",
+        "6-1/ Représentation paramétrique d’une droite",
+        "6-2/ Équation cartésienne d’une droite",
+        "6-3/ Étude de l’ensemble des points M x , y / a x + b y + c = 0",
+        "VII- Droites parallèles dans le plan",
+        "IIX- Exercices",
+        "8-1/ Exercice 1",
+        "8-2/ Exercice 2",
+        "8-3/ Exercice 3",
+        "8-4/ Exercice 4",
+        "I- Base d’un plan – Repère d’un plan – Coordonnées d’un point du plan",
+        "1-1/ Base d’un plan – Repère d’un plan",
+        "I- Base d’un plan – Repère d’un plan – Coordonnées d’un point du plan",
+        "1-2/ Coordonnées d’un point du plan",
+        "I- Base d’un plan – Repère d’un plan – Coordonnées d’un point du plan",
+        "1-3/ Coordonnées de la somme de deux vecteurs – Coordonnées du produit d’un vecteur par un réel",
+        "II- Déterminant de deux vecteurs",
+        "III- Condition de colinéarité de deux vecteurs",
+        "IV- Norme d’un vecteur - Distance entre deux points",
+        "V- Vecteur directeur d’une droite",
+        "VI- Représentation paramétrique et équation cartésienne d’une droite",
+        "6-1/ Représentation paramétrique d’une droite",
+        "VI- Représentation paramétrique et équation cartésienne d’une droite",
+        "6-2/ Équation cartésienne d’une droite",
+        "VI- Représentation paramétrique et équation cartésienne d’une droite",
+        "6-3/ Étude de l’ensemble des points M x , y / a x + b y + c = 0 ; a , b ≠ 0 , 0",
+        "VII- Droites parallèles dans le plan",
+        "IIX- Exercices",
+        "8-1/ Exercice 1",
+        "IIX- Exercices",
+        "8-2/ Exercice 2",
+        "IIX- Exercices",
+        "8-3/ Exercice 3",
+        "IIX- Exercices",
+        "8-4/ Exercice 4"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "Sommaire"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfenced close=\"}\" open=\"{\"><mrow><mi>M</mi><mfenced><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow></mfenced><mo>/</mo><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mi>y</mi><mo>+</mo><mi>c</mi><mo>=</mo><mn>0</mn></mrow></mfenced></math>",
+          "latex": "$\\left\\{ M \\left( x , y \\right) / a x + b y + c = 0 \\right\\}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "I- Base d’un plan – Repère d’un plan – Coordonnées d’un point du plan"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>O</mi></math>",
+          "latex": "$O$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "I- Base d’un plan – Repère d’un plan – Coordonnées d’un point du plan"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo>(</mo><mi>P</mi><mo>)</mo></math>",
+          "latex": "$( P )$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "130069",
+    "source_url": "https://www.alloschool.com/element/130069",
+    "stats": {
+      "total_slides": 22,
+      "total_mathml_elements": 64,
+      "total_converted_ok": 64,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 0,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 2 (Arithmétique dans IN)",
+        "Sommaire",
+        "I- Nombres pairs – Nombres impairs",
+        "1-1/ Définition",
+        "1-2/ Remarques",
+        "II- Critères de divisibilité",
+        "III- Nombres premiers",
+        "3-1/ Nombres premiers",
+        "3-2/ Test de primalité",
+        "IV- Décomposition en facteurs premiers",
+        "4-1/ Définition",
+        "4-2/ Théorème",
+        "V- Diviseurs d’un entier naturel – Plus Grand Commun Diviseur de a et b (pgcd (a,b))",
+        "5-1/ Définition",
+        "5-2/ Théorème",
+        "5-3/ Entiers premiers entre eux",
+        "VI- Multiples d’un entier naturel – Plus Petit Commun Multiple de a et b (ppcm (a;b))",
+        "6-1/ Définition",
+        "6-2/ Théorème",
+        "6-3/ Remarques",
+        "VII- Division euclidienne dans ℕ",
+        "IIX- Exercices",
+        "8-1/ Exercice 1",
+        "8-2/ Exercice 2",
+        "8-3/ Exercice 3",
+        "8-4/ Exercice 4",
+        "8-5/ Exercice 5",
+        "8-6/ Exercice 6",
+        "I- Nombres pairs – Nombres impairs",
+        "1-1/ Définition",
+        "I- Nombres pairs – Nombres impairs",
+        "1-2/ Remarques",
+        "II- Critères de divisibilité",
+        "III- Nombres premiers",
+        "3-1/ Nombres premiers",
+        "III- Nombres premiers",
+        "3-2/ Test de primalité",
+        "IV- Décomposition en facteurs premiers",
+        "4-1/ Définition",
+        "IV- Décomposition en facteurs premiers",
+        "4-2/ Théorème",
+        "V- Diviseurs d’un entier naturel – Plus Grand Commun Diviseur de a et b (pgcd (a,b))",
+        "5-1/ Définition",
+        "V- Diviseurs d’un entier naturel – Plus Grand Commun Diviseur de a et b (pgcd (a,b))",
+        "5-2/ Théorème",
+        "V- Diviseurs d’un entier naturel – Plus Grand Commun Diviseur de a et b (pgcd (a,b))",
+        "5-3 Entiers premiers entre eux",
+        "VI- Multiples d’un entier naturel – Plus Petit Commun Multiple de a et b (ppcm (a;b))",
+        "6-1/ Définition",
+        "VI- Multiples d’un entier naturel – Plus Petit Commun Multiple de a et b (ppcm (a;b))",
+        "6-2/ Théorème",
+        "VI- Multiples d’un entier naturel – Plus Petit Commun Multiple de a et b (ppcm (a;b))",
+        "6-3/ Remarques",
+        "VII- Division euclidienne dans ℕ",
+        "IIX- Exercices",
+        "8-1/ Exercice 1",
+        "IIX- Exercices",
+        "8-2/ Exercice 2",
+        "IIX- Exercices",
+        "8-3/ Exercice 3",
+        "IIX- Exercices",
+        "8-4/ Exercice 4",
+        "IIX- Exercices",
+        "8-5/ Exercice 5",
+        "IIX- Exercices",
+        "8-6/ Exercice 6"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "Sommaire"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">ℕ</mi></math>",
+          "latex": "$\\mathbb{N}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "I- Nombres pairs – Nombres impairs"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>n</mi></math>",
+          "latex": "$n$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "I- Nombres pairs – Nombres impairs"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>n</mi><mo>∈</mo><mi mathvariant=\"normal\">ℕ</mi></math>",
+          "latex": "$n \\in \\mathbb{N}$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "130239",
+    "source_url": "https://www.alloschool.com/element/130239",
+    "stats": {
+      "total_slides": 7,
+      "total_mathml_elements": 64,
+      "total_converted_ok": 64,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 0,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun Sciences et Technologies",
+        "Semestre 1 Devoir 1 Modèle 1",
+        "I- Exercice 1 (5,5 pts)",
+        "II- Exercice 2 (3 pts)",
+        "III- Exercice 3 (2 pts)",
+        "IV- Exercice 4 (2,5 pts)",
+        "V- Exercice 5 (4 pts)",
+        "VI- Exercice 6 (3 pts)"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "I- Exercice 1 (5,5 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">ℕ</mi></math>",
+          "latex": "$\\mathbb{N}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "II- Exercice 2 (3 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>a</mi></math>",
+          "latex": "$a$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "III- Exercice 3 (2 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>n</mi></math>",
+          "latex": "$n$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "134175",
+    "source_url": "https://www.alloschool.com/element/134175",
+    "stats": {
+      "total_slides": 23,
+      "total_mathml_elements": 344,
+      "total_converted_ok": 344,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 14,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 11 (Généralités sur les fonctions)",
+        "Sommaire",
+        "I- Généralités sur les fonctions numériques",
+        "1-1/ Fonction numérique d’une variable numérique",
+        "1-2/ Représentation graphique (ou courbe représentative) d’une fonction numérique",
+        "1-3/ Égalité de deux fonctions",
+        "II- Fonction paire – fonction impaire",
+        "2-1/ Fonction paire",
+        "2-2/ Fonction impaire",
+        "III- Sens de variation d’une fonction",
+        "IV- Taux d’accroissement d’une fonction",
+        "V- Extremums d’une fonction",
+        "VI- Étude de certains fonctions",
+        "6-1/ Fonction f x = a x 2 a ≠ 0",
+        "6-2/ Fonction f x = a x a ≠ 0",
+        "6-3/ Fonction f x = a x 2 + b x + c a ≠ 0",
+        "6-4/ Fonction f x = a x + b c x + d a d - b c ≠ 0",
+        "VII- Exercices",
+        "7-1/ Exercice 1",
+        "7-2/ Exercice 2",
+        "7-3/ Exercice 3",
+        "7-4/ Exercice 4",
+        "I- Généralités sur les fonctions numériques",
+        "1-1/ Fonction numérique d’une variable numérique",
+        "I- Généralités sur les fonctions numériques",
+        "1-2/ Représentation graphique (ou courbe représentative) d’une fonction numérique",
+        "I- Généralités sur les fonctions numériques",
+        "1-3/ Égalité de deux fonctions",
+        "II- Fonction paire – fonction impaire",
+        "2-1/ Fonction paire",
+        "II- Fonction paire – fonction impaire",
+        "2-1/ Fonction paire",
+        "II- Fonction paire – fonction impaire",
+        "2-2/ Fonction impaire",
+        "II- Fonction paire – fonction impaire",
+        "2-2/ Fonction impaire",
+        "III- Sens de variation d’une fonction",
+        "III- Sens de variation d’une fonction",
+        "IV- Taux d’accroissement d’une fonction",
+        "IV- Taux d’accroissement d’une fonction",
+        "V- Extremums d’une fonction",
+        "V- Extremums d’une fonction",
+        "VI- Étude de certains fonctions",
+        "6-1/ Fonction f x = a x 2 a ≠ 0",
+        "VI- Étude de certains fonctions",
+        "6-2/ Fonction f x = a x a ≠ 0",
+        "VI- Étude de certains fonctions",
+        "6-3/ Fonction f x = a x 2 + b x + c a ≠ 0",
+        "VI- Étude de certains fonctions",
+        "6-4/ Fonction f x = a x + b c x + d a d - b c ≠ 0",
+        "VII- Exercices",
+        "7-1/ Exercice 1",
+        "VII- Exercices",
+        "7-2/ Exercice 2",
+        "VII- Exercices",
+        "7-3/ Exercice 3",
+        "VII- Exercices",
+        "7-4/ Exercice 4"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "Sommaire"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi><mfenced><mi>x</mi></mfenced><mo>=</mo><mi>a</mi><msup><mi>x</mi><mn>2</mn></msup><mo> </mo><mfenced><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow></mfenced></math>",
+          "latex": "$f \\left( x \\right) = a {x}^{2}  \\left( a \\neq 0 \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "I- Généralités sur les fonctions numériques"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi><mo>∈</mo><mi mathvariant=\"normal\">ℝ</mi></math>",
+          "latex": "$x \\in \\mathbb{R}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "I- Généralités sur les fonctions numériques"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>f</mi></math>",
+          "latex": "$f$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "135008",
+    "source_url": "https://www.alloschool.com/element/135008",
+    "stats": {
+      "total_slides": 4,
+      "total_mathml_elements": 25,
+      "total_converted_ok": 25,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 0,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": true,
+      "outline": [
+        "Mathématiques : Tronc Commun Sciences et Technologies",
+        "Semestre 2 Devoir 1 Modèle 1",
+        "I- Exercice 1 (4 pts)",
+        "II- Exercice 2 (4 pts)",
+        "III- Exercice 3 (12 pts)"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "I- Exercice 1 (4 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>x</mi><mo>∈</mo><mi mathvariant=\"normal\">ℝ</mi></math>",
+          "latex": "$x \\in \\mathbb{R}$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "II- Exercice 2 (4 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>A</mi><mi>B</mi><mi>C</mi></math>",
+          "latex": "$A B C$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "III- Exercice 3 (12 pts)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi mathvariant=\"normal\">ℝ</mi></math>",
+          "latex": "$\\mathbb{R}$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  },
+  {
+    "element_id": "130070",
+    "source_url": "https://www.alloschool.com/element/130070",
+    "stats": {
+      "total_slides": 14,
+      "total_mathml_elements": 127,
+      "total_converted_ok": 127,
+      "conversion_rate_pct": 100.0,
+      "total_warnings": 0,
+      "unhandled_tags": [],
+      "has_exercises": true,
+      "has_solutions": false,
+      "outline": [
+        "Mathématiques : Tronc Commun",
+        "Séance 3 (Calcul vectoriel dans le plan)",
+        "Sommaire",
+        "I- Rappel (Vecteurs du plan)",
+        "II- Opérations dans l’ensemble des vecteurs du plan P",
+        "2-1/ Somme de deux vecteurs",
+        "2-2/ Multiplication d’un vecteur par un nombre réel",
+        "III- Vecteurs colinéaires",
+        "IV- Milieu d’un segment",
+        "4-1/ Milieu d’un segment",
+        "4-2/ Milieux d’un triangle",
+        "V- Exercices",
+        "5-1/ Exercice 1",
+        "5-2/ Exercice 2",
+        "5-3/ Exercice 3",
+        "5-4/ Exercice 4",
+        "I- Rappel (Vecteurs du plan)",
+        "II- Opérations dans l’ensemble des vecteurs du plan P",
+        "2-1/ Somme de deux vecteurs",
+        "II- Opérations dans l’ensemble des vecteurs du plan P",
+        "2-1/ Somme de deux vecteurs",
+        "II- Opérations dans l’ensemble des vecteurs du plan P",
+        "2-1/ Somme de deux vecteurs",
+        "II- Opérations dans l’ensemble des vecteurs du plan P",
+        "2-2/ Multiplication d’un vecteur par un nombre réel",
+        "II- Opérations dans l’ensemble des vecteurs du plan P",
+        "2-2/ Multiplication d’un vecteur par un nombre réel",
+        "III- Vecteurs colinéaires",
+        "IV- Milieu d’un segment",
+        "",
+        "4-1/ Milieu d’un segment",
+        "V- Exercices",
+        "5-1/ Exercice 1",
+        "V- Exercices",
+        "5-2/ Exercice 2",
+        "V- Exercices",
+        "5-3/ Exercice 3",
+        "V- Exercices",
+        "5-4/ Exercice 4"
+      ]
+    },
+    "sample_conversions": [
+      {
+        "slide": 2,
+        "heading": [
+          "Sommaire"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfenced><mi>P</mi></mfenced></math>",
+          "latex": "$\\left( P \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 3,
+        "heading": [
+          "I- Rappel (Vecteurs du plan)"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>A</mi></math>",
+          "latex": "$A$",
+          "warnings": [],
+          "success": true
+        }
+      },
+      {
+        "slide": 4,
+        "heading": [
+          "II- Opérations dans l’ensemble des vecteurs du plan P"
+        ],
+        "first_math": {
+          "original_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfenced><mi>P</mi></mfenced></math>",
+          "latex": "$\\left( P \\right)$",
+          "warnings": [],
+          "success": true
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+@startuml
+!theme plain
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 18
+skinparam BoxPadding 12
+skinparam sequence {
+ ArrowColor #34465E
+ LifeLineBorderColor #8795A9
+ LifeLineBackgroundColor #F3F6FB
+ ParticipantBackgroundColor #EDF3FB
+ ParticipantBorderColor #54739A
+ ParticipantFontColor #1E334E
+ ActorBorderColor #54739A
+ ActorFontColor #1E334E
+ GroupBorderColor #8292A8
+ GroupHeaderFontColor #263D59
+ GroupBackgroundColor #F8FAFD
+ NoteBackgroundColor #FFF8E5
+ NoteBorderColor #C8AF70
+ ReferenceBackgroundColor #F0EBF8
+ ReferenceBorderColor #A28AB8
+}
+hide footbox
+autonumber
+title SD11 - Professor review of flagged feedback
+actor Professor as P
+boundary "Professor UI" as UI
+participant "grading-service" as G
+database "Grading DB" as DB
+queue Kafka as K
+P -> UI : Review flagged submission
+UI -> G : Read flagged feedback (via API Gateway)
+G -> G : Enforce ROLE_PROFESSOR and review access
+G -> DB : Read current revision, rubric criteria and working
+DB --> G : Provisional feedback and reasons
+G --> UI : Review context
+P -> UI : Provide criterion scores and justification
+UI -> G : Submit review with expected revision
+activate G
+G -> G : Check symbolic verdicts and evidence\nDo not override proven symbolic results
+critical Serialize review with recheck and finalization
+alt [stale revision or already finalized]
+G --> UI : Conflict; refresh feedback
+else [required checks remain unresolved]
+G -> DB : Retain FLAGGED and provisional reasons
+G --> UI : Provisional result
+else [all required checks resolved and marks justified]
+G -> DB : Atomic final feedback + grading.completed outbox\nFinalize current submission once
+DB --> G : Committed
+G --> UI : Final feedback
+ref over G,K : SD06 outbox delivery; SD08 idempotent mastery update
+end
+end
+deactivate G
+note over P,G : Additional capability from the supplied class model.\nAI remains the routine grader; professor approval is not universal.
+
+@enduml

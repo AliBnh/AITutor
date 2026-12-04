@@ -1,0 +1,22 @@
+server:
+  port: ${USER_PORT:8081}
+  error:
+    include-message: never
+spring:
+  datasource:
+    url: ${AITUTOR_DB_JDBC}
+    username: ${AITUTOR_DB_USER}
+    password: ${AITUTOR_DB_PASSWORD}
+  data:
+    redis:
+      url: ${AITUTOR_REDIS_URL}
+  flyway:
+    locations: ${AITUTOR_MIGRATIONS:filesystem:infra/migrations}
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

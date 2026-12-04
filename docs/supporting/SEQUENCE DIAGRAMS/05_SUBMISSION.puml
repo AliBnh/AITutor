@@ -1,0 +1,73 @@
+@startuml
+!theme plain
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 18
+skinparam BoxPadding 12
+skinparam sequence {
+ ArrowColor #34465E
+ LifeLineBorderColor #8795A9
+ LifeLineBackgroundColor #F3F6FB
+ ParticipantBackgroundColor #EDF3FB
+ ParticipantBorderColor #54739A
+ ParticipantFontColor #1E334E
+ ActorBorderColor #54739A
+ ActorFontColor #1E334E
+ GroupBorderColor #8292A8
+ GroupHeaderFontColor #263D59
+ GroupBackgroundColor #F8FAFD
+ NoteBackgroundColor #FFF8E5
+ NoteBorderColor #C8AF70
+ ReferenceBackgroundColor #F0EBF8
+ ReferenceBorderColor #A28AB8
+}
+hide footbox
+autonumber
+title SD05 - Submit ordered working for asynchronous grading
+caption FN-06 | UC07 | BR-03 | Reliability NFR
+actor Student as S
+boundary "Web app" as UI
+participant "progress-service" as P
+participant "content-service" as C
+database "Progress DB" as DB
+participant "Progress\noutbox relay" as O
+queue Kafka as K
+note over UI,P : Public calls traverse the API Gateway.\nOwner / role checks apply before reading or writing submissions.
+S -> UI : Submit ordered working
+UI -> P : POST /submissions\nexerciseId, steps[], request identity
+activate P
+P -> P : Validate at least one nonempty ordered line
+break [invalid working or attempt not eligible]
+ P --> UI : Validation error; nothing queued
+end
+P -> C : Obtain eligible exercise and rubric version
+C --> P : Immutable rubric version + linked skill codes
+break [exercise unavailable / outside scope]
+ P --> UI : Reject submission; nothing queued
+end
+group Local atomic transaction
+ P -> DB : Create Submission + SubmissionSteps + revision 1\nPin exercise / rubric versions and linked skills\nIncrement attempts once per linked skill; set lastPracticedAt\nInsert submission.created into outbox
+ DB --> P : Committed (or existing result for same request)
+end
+P --> UI : 202 Accepted {submissionId}
+deactivate P
+UI --> S : Correction in progress
+O -> DB : Read committed unsent outbox entries
+DB --> O : submission.created payload
+O ->> K : submission.created\nsubmissionId, revision, exerciseId, steps, rubricVersion
+K -->> O : Broker acknowledgement
+O -> DB : Mark outbox entry delivered
+note over O,K : Crash after acknowledgement may cause redelivery.\nConsumers deduplicate; the event is never sent before DB commit.
+ref over K : SD06 - AI grading
+opt [student chooses to view the solution after submitting]
+ UI -> P : Read solution for submitted own attempt
+ P -> C : Read pinned worked solution
+ C --> P : Solution
+ P --> UI : Worked solution
+end
+ref over UI,P : SD07 - Poll feedback; clarify a provisional result
+@enduml

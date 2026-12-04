@@ -1,0 +1,8 @@
+<map id="10_CURRICULUM_ADMINISTRATION_map" name="10_CURRICULUM_ADMINISTRATION_map">
+<area shape="rect" id="id1" href="token" title="token" alt="" coords="699,487,776,515"/>
+<area shape="rect" id="id2" href="valid" title="valid" alt="" coords="787,1327,873,1355"/>
+<area shape="rect" id="id3" href="role" title="role" alt="" coords="900,732,992,760"/>
+<area shape="rect" id="id4" href="authorized" title="authorized" alt="" coords="769,816,892,844"/>
+<area shape="rect" id="id5" href="summary" title="summary" alt="" coords="1450,1078,1621,1106"/>
+<area shape="rect" id="id6" href="invalid" title="invalid" alt="" coords="919,1243,1375,1271"/>
+</map>

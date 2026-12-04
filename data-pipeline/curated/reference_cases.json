@@ -1,0 +1,502 @@
+{
+  "A02-01": [
+    [
+      "correct",
+      "17×24=408; 413−408=5; 0≤5<17, donc q=24 et r=5.",
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "alternative",
+      "17×25=425>413. Le multiple précédent est 408=17×24. L'écart est 5, dans [0,17[.",
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "partial",
+      "17×24=408.",
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    [
+      "incorrect",
+      "413=17×23+19, donc je donne le quotient 23 et le reste 19.",
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "provisional",
+      "q=[illisible], r=[illisible].",
+      [
+        null,
+        null,
+        null
+      ]
+    ]
+  ],
+  "A02-02": [
+    [
+      "correct",
+      "N=13×8+11=115. Le reste 11 est dans [0,13[ et non nul, donc 13 ne divise pas N.",
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "alternative",
+      "Huit paquets font 104, puis 11 de plus donnent 115, donc 115=13×8+11. Comme 104<115<117, il n'est pas multiple de 13.",
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "partial",
+      "N=13×8+11.",
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    [
+      "incorrect",
+      "N=13×8=104, donc c'est un multiple.",
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "provisional",
+      "J'ai utilisé [illisible].",
+      [
+        null,
+        null,
+        null
+      ]
+    ]
+  ],
+  "A02-04": [
+    [
+      "correct",
+      "Un des deux entiers consécutifs est pair; le produit a donc un facteur 2. Pour n=0, il vaut 2×0.",
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "alternative",
+      "Si n=2k, n(n+1)=2[k(2k+1)]; sinon n=2k+1 et n+1=2(k+1), donc le produit est pair. Pour n=0, k=0 et le produit est nul.",
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "partial",
+      "Deux nombres consécutifs sont de parités opposées.",
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    [
+      "incorrect",
+      "n et n+1 sont tous deux impairs, donc leur produit est toujours pair.",
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "provisional",
+      "La preuve est dans un schéma non joint.",
+      [
+        null,
+        null,
+        null
+      ]
+    ]
+  ],
+  "A02-09": [
+    [
+      "correct",
+      "Le premier délai commun positif est le PPCM. 18=2×3² et 24=2³×3, donc PPCM=72 min et retour à 10 h 12.",
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "alternative",
+      "On factorise 18=2×9, 24=8×3. Les passages du premier sont 18,36,54,72; ceux du second 24,48,72. Leur premier délai commun est 72 min, donc 10 h 12.",
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "partial",
+      "Je cherche le plus petit multiple commun positif. 18=2×3² et 24=2³×3.",
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    [
+      "incorrect",
+      "18+24=42 minutes, donc 9 h 42.",
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "provisional",
+      "Mon tableau des retours est illisible.",
+      [
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  ],
+  "V03-03": [
+    [
+      "correct",
+      "AB=(−4,2). La translation impose CD=AB. Donc D=(2−4,−1+2)=(−2,1).",
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "alternative",
+      "La translation T(x,y)=(x−4,y+2) envoie A sur B; son déplacement constant est (−4,2), égal à CD. T(2,−1)=(−2,1).",
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "partial",
+      "AB=(−4,2).",
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    [
+      "incorrect",
+      "Le déplacement est (4,−2), et j'applique l'inverse à C : D=(6,−3).",
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "provisional",
+      "Les signes des coordonnées ne sont pas visibles.",
+      [
+        null,
+        null,
+        null
+      ]
+    ]
+  ],
+  "V03-08": [
+    [
+      "correct",
+      "a+b=5, a−b=1. En additionnant, a=3 puis b=2. Le couple vérifie les équations et elles imposent ces valeurs.",
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "alternative",
+      "Le système est a+b=5, a−b=1. Soustraire donne 2b=4 puis a=3. Le déterminant −2 est non nul, et (3,2) reconstitue (5,1).",
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "partial",
+      "Pour les composantes, a+b=5 et a−b=1.",
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "incorrect",
+      "a=5, b=1 car ce sont les coordonnées de w.",
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "provisional",
+      "J'ai trouvé a et b mais mon calcul joint est absent.",
+      [
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  ],
+  "V03-10": [
+    [
+      "correct",
+      "MN=MA+AN; MA=−AB/2 et AN=AC/2. Ainsi MN=(BA+AC)/2=BC/2.",
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "alternative",
+      "Choisissons A comme origine. Les vecteurs de position de M et N valent AB/2 et AC/2. Chasles donne MN=AN−AM=(AC−AB)/2=BC/2.",
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "partial",
+      "MN=MA+AN, et MA=−AB/2.",
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    [
+      "incorrect",
+      "MN=2BC parce que le grand triangle a des côtés plus longs.",
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "provisional",
+      "Voir le schéma; les labels ne sont pas lisibles.",
+      [
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  ],
+  "P04-03": [
+    [
+      "correct",
+      "La direction est (1,2), donc M′=(2+t,6+2t). Pour atteindre l'axe, 6+2t=0, soit t=−3. M′=(−1,0).",
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "alternative",
+      "La direction a une pente de 2, et la droite menée par M est y=2x+2. Pour y=0 on obtient x=−1, donc le déplacement horizontal t=−3 et M′=(−1,0).",
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "partial",
+      "J'écris M′=(2+t,6+2t) et 6+2t=0.",
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    [
+      "incorrect",
+      "Je prends la direction verticale, donc M′=(2,0).",
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "provisional",
+      "La valeur de t et ses étapes sont illisibles.",
+      [
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  ],
+  "P04-09": [
+    [
+      "correct",
+      "BC=√(36+64)=10. Aire=6×8/2=24 et aire=10×AH/2=5AH. Ainsi AH=4,8 cm.",
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "alternative",
+      "Pythagore donne 10 cm. Je découpe le triangle en deux par AH : les aires valent BH×AH/2 et HC×AH/2, somme 5AH. L'aire des deux côtés perpendiculaires vaut 24. Donc AH=24/5 cm.",
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "partial",
+      "BC=10 cm par Pythagore, et l'aire de ABC est 24 cm².",
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    [
+      "incorrect",
+      "BC=6+8=14 et AH=BC/2=7 cm.",
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "provisional",
+      "Mon dessin porte les mesures, mais n'est pas joint.",
+      [
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  ],
+  "G14-07": [
+    [
+      "correct",
+      "ABC est rectangle en B, donc AC²=25. CG est perpendiculaire au plan ABC, donc ACG est rectangle en C. AG²=25+144=169; AG=13 cm.",
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "alternative",
+      "On peut utiliser la face BCGF : BG²=4²+12²=160. AB est perpendiculaire au plan BCG, donc ABG est rectangle en B. AG²=9+160 et AG=13 cm.",
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    [
+      "partial",
+      "Le premier triangle ABC est rectangle en B et AC²=25.",
+      [
+        1,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "incorrect",
+      "AG=3+4+12=19 cm.",
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    [
+      "provisional",
+      "La suite des calculs n'est pas accessible.",
+      [
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "asset_id": "asset-38b61ef897bf6bebfa5e",
+    "source_url": "https://www.alloschool.com/files/as-soutien/alloschool-layer.png",
+    "parent_urls": [
+      "https://www.alloschool.com/element/130074"
+    ],
+    "role": "figure_or_branding_to_review",
+    "access_status": "discovered_not_fetched",
+    "alt": ""
+  },
+  {
+    "asset_id": "asset-1f077185ce1f7ef0746f",
+    "source_url": "https://www.alloschool.com/files/premium/maths/tc/s7/img1.jpg",
+    "parent_urls": [
+      "https://www.alloschool.com/element/130074"
+    ],
+    "role": "figure_or_branding_to_review",
+    "access_status": "discovered_not_fetched",
+    "alt": ""
+  },
+  {
+    "asset_id": "asset-752ef65c20f9a3df9b43",
+    "source_url": "https://www.alloschool.com/files/premium/maths/tc/s7/img2.jpg",
+    "parent_urls": [
+      "https://www.alloschool.com/element/130074"
+    ],
+    "role": "figure_or_branding_to_review",
+    "access_status": "discovered_not_fetched",
+    "alt": ""
+  },
+  {
+    "asset_id": "asset-00d0cb2784979c7be9df",
+    "source_url": "https://www.alloschool.com/files/premium/maths/tc/s7/img3.jpg",
+    "parent_urls": [
+      "https://www.alloschool.com/element/130074"
+    ],
+    "role": "figure_or_branding_to_review",
+    "access_status": "discovered_not_fetched",
+    "alt": ""
+  }
+]

@@ -1,0 +1,117 @@
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  BrowserRouter,
+  Link,
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+} from "react-router-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { useAuthStore } from "./session";
+import "./i18n";
+import "./style.css";
+
+const AuthPage = lazy(() =>
+  import("./pages").then((module) => ({ default: module.AuthPage })),
+);
+const AccountPage = lazy(() =>
+  import("./pages").then((module) => ({ default: module.AccountPage })),
+);
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { staleTime: 30_000, gcTime: 300_000, retry: 1 } },
+});
+
+function Guard({
+  children,
+  privatePage = false,
+}: {
+  children: ReactNode;
+  privatePage?: boolean;
+}) {
+  const { t } = useTranslation();
+  const { user, ready } = useAuthStore();
+  if (!ready) return <p role="status">{t("restore")}</p>;
+  if (privatePage && !user) return <Navigate to="/connexion" replace />;
+  if (!privatePage && user) return <Navigate to="/espace" replace />;
+  return children;
+}
+
+function Layout() {
+  const { t } = useTranslation();
+  const [online, setOnline] = useState(navigator.onLine);
+  useEffect(() => {
+    void useAuthStore.getState().refreshToken();
+    const update = () => {
+      setOnline(navigator.onLine);
+      if (navigator.onLine) void useAuthStore.getState().refreshToken();
+    };
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
+    return () => {
+      window.removeEventListener("online", update);
+      window.removeEventListener("offline", update);
+    };
+  }, []);
+  return (
+    <>
+      <header>
+        <Link to="/" className="brand">
+          <img src="/mark.svg" alt="" />
+          AITutor
+        </Link>
+      </header>
+      <main>
+        {online ? (
+          <Suspense fallback={<p role="status">{t("loading")}</p>}>
+            <Outlet />
+          </Suspense>
+        ) : (
+          <p className="panel" role="status">
+            {t("offline")}
+          </p>
+        )}
+      </main>
+    </>
+  );
+}
+const root = document.getElementById("root");
+if (!root) throw new Error("Missing root element");
+createRoot(root).render(
+  <QueryClientProvider client={queryClient}>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Navigate to="/connexion" replace />} />
+          <Route
+            path="connexion"
+            element={
+              <Guard>
+                <AuthPage key="login" create={false} />
+              </Guard>
+            }
+          />
+          <Route
+            path="inscription"
+            element={
+              <Guard>
+                <AuthPage key="register" create />
+              </Guard>
+            }
+          />
+          <Route
+            path="espace"
+            element={
+              <Guard privatePage>
+                <AccountPage />
+              </Guard>
+            }
+          />
+          <Route path="*" element={<Navigate to="/connexion" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  </QueryClientProvider>,
+);

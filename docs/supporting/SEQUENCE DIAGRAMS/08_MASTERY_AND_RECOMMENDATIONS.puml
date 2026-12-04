@@ -1,0 +1,73 @@
+@startuml
+!theme plain
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 18
+skinparam BoxPadding 12
+skinparam sequence {
+ ArrowColor #34465E
+ LifeLineBorderColor #8795A9
+ LifeLineBackgroundColor #F3F6FB
+ ParticipantBackgroundColor #EDF3FB
+ ParticipantBorderColor #54739A
+ ParticipantFontColor #1E334E
+ ActorBorderColor #54739A
+ ActorFontColor #1E334E
+ GroupBorderColor #8292A8
+ GroupHeaderFontColor #263D59
+ GroupBackgroundColor #F8FAFD
+ NoteBackgroundColor #FFF8E5
+ NoteBorderColor #C8AF70
+ ReferenceBackgroundColor #F0EBF8
+ ReferenceBorderColor #A28AB8
+}
+hide footbox
+autonumber
+title SD08 - Apply a final grade once and recommend practice
+caption FN-07 | UC11 / UC12 | Reliability NFR
+queue Kafka as K
+participant "progress-service" as P
+database "Progress DB" as DB
+participant "curriculum-service" as C
+participant "content-service" as E
+boundary "Web app" as UI
+K ->> P : grading.completed (submissionId, revision, final score)
+activate P
+P -> P : Validate final event and pinned submission context
+critical One local transaction for receipt and all skill updates
+ P -> DB : Insert unique finalization receipt (submissionId)
+ DB --> P : Inserted or already exists
+ alt [first final result]
+  loop [for each distinct skill linked to the submitted exercise version]
+   P -> DB : Update mastery and success statistics\nnewMastery = 0.7 * old + 0.3 * scoreRatio
+  end
+  P -> DB : Commit receipt + all skill updates\nPersist pending recommendation refresh if mastery changed
+ else [duplicate event]
+  P -> DB : No-op; retain existing progress
+ end
+end
+P ->> K : Commit consumer offset
+opt [durable recommendation refresh is pending]
+ P -> C : Read prerequisite graph for affected skills
+ C --> P : Prerequisite graph
+ P -> P : Identify weaknesses (mastery < 0.6)\nand blocked dependent skills
+ P -> E : Find eligible published exercises for weak skills
+ E --> P : Valid candidates
+ opt [new targeted exercise needed]
+  ref over P,E : SD09 - Generate and automatically validate an exercise
+ end
+ P -> DB : Store ranked recommendations and rationale\nMark pending refresh completed
+end
+deactivate P
+UI -> P : GET dashboard / weaknesses / recommendations
+activate P
+P -> DB : Read own progress and recommendations
+DB --> P : Skills, mastery, weak prerequisites, top 3 exercises
+P --> UI : Dashboard response
+deactivate P
+note over P,DB : FLAGGED / SURRENDERED never update mastery. Replay never adds attempts.\nMVP: the existing exercise-level score ratio applies once to each linked skill;\nthe current class model has no criterion-to-skill attribution.
+@enduml

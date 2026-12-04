@@ -1,0 +1,296 @@
+@startuml
+!theme plain
+skinparam dpi 240
+skinparam shadowing false
+skinparam roundcorner 5
+skinparam defaultFontName Arial
+skinparam ArrowFontName Arial
+skinparam ArrowFontSize 10
+skinparam classAttributeIconSize 0
+skinparam linetype spline
+
+skinparam nodesep 140
+skinparam ranksep 120
+
+' Styling
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #29417A
+    BorderThickness 1.2
+    ArrowColor #29417A
+    FontName Arial
+    FontSize 11
+    AttributeFontName Arial
+    AttributeFontSize 10
+}
+
+skinparam enum {
+    BackgroundColor #F6F8FC
+    BorderColor #29417A
+    BorderThickness 1.1
+    FontName Arial
+    FontSize 10
+}
+
+' ====================================================================
+' ENUMERATIONS (Domain Value Types)
+' ====================================================================
+package "Domain Enums" <<Rectangle>> {
+    enum Track {
+        TRONC_COMMUN_BIOF
+        PREMIERE_BAC_SM
+        PREMIERE_BAC_EXP
+        DEUXIEME_BAC_SM
+        DEUXIEME_BAC_PC
+        DEUXIEME_BAC_SVT
+    }
+
+    enum Semester {
+        SEMESTER_1
+        SEMESTER_2
+    }
+
+    enum DifficultyLevel {
+        FOUNDATIONAL
+        INTERMEDIATE
+        ADVANCED
+        EXAM_CHALLENGE
+    }
+
+    enum ErrorCategory {
+        CALCULATION
+        CONCEPTUAL
+        METHODOLOGICAL
+        NOTATION
+        OUT_OF_PROGRAM
+    }
+
+    enum SubmissionStatus {
+        SUBMITTED
+        PROCESSING
+        GRADED
+        SURRENDERED
+        FLAGGED
+    }
+
+    enum VerificationOutcome {
+        EQUIVALENT
+        NOT_EQUIVALENT
+        INCONCLUSIVE
+        NOT_APPLICABLE
+    }
+
+    enum HintType {
+        CONCEPT_CLUE
+        METHOD_HINT
+        FIRST_STEP_START
+    }
+}
+
+' ====================================================================
+' USERS & ROLES HIERARCHY
+' ====================================================================
+abstract class User {
+- email: String
+- passwordHash: String
+- firstName: String
+- lastName: String
+- suspended: Boolean
+- createdAt: LocalDateTime
+--
++ authenticate(password: String): Boolean
++ updateProfile(firstName: String, lastName: String): void
++ resetPassword(newPasswordHash: String): void
+}
+
+class Student {
+- targetTrack: Track
+- enrollmentDate: LocalDate
+--
++ submitSolution(exercise: Exercise, steps: List<SubmissionStep>): Submission
++ requestHint(exercise: Exercise, stepOrder: Integer): Hint
++ surrenderExercise(exercise: Exercise): Submission
+}
+
+class Professor {
+- academicSpecialty: String
+- institutionName: String
+--
++ createExercise(chapter: Chapter, exercise: Exercise): Exercise
++ validateChapter(chapter: Chapter): void
++ reviewFlaggedSubmission(submission: Submission): GradingFeedback
+}
+
+class Admin {
+--
++ createUserAccount(user: User): void
++ suspendUserAccount(user: User): void
++ manageCurriculumTracks(track: Track): void
+}
+
+User <|-- Student
+User <|-- Professor
+User <|-- Admin
+
+' ====================================================================
+' STUDENT PROGRESSION
+' ====================================================================
+class StudentSkillProgress {
+- masteryLevel: Double
+- attemptsCount: Integer
+- successRate: Double
+- lastPracticedAt: LocalDateTime
+--
++ updateProgress(score: Double, maxScore: Double): void
++ isWeakSkill(): Boolean
+}
+
+' ====================================================================
+' CURRICULUM & KNOWLEDGE GRAPH
+' ====================================================================
+class Chapter {
+- title: String
+- semester: Semester
+- targetTrack: Track
+- orderIndex: Integer
+--
++ getOrderedSkills(): List<Skill>
++ getInProgramSkills(): List<Skill>
+}
+
+class Skill {
+- code: String
+- name: String
+- inProgram: Boolean
+- description: String
+--
++ getPrerequisites(): List<Skill>
++ isUnlockedFor(student: Student): Boolean
+}
+
+class CourseSummary {
+- conceptSummaryLatex: String
+- keyTheoremsLatex: String
+- workedExamplesLatex: String
+- lastUpdatedAt: LocalDateTime
+--
++ updateSummary(conceptLatex: String, theoremsLatex: String): void
++ renderFormattedLatex(): String
+}
+
+' ====================================================================
+' EXERCISES & PEDAGOGICAL CONTENT
+' ====================================================================
+enum ExerciseOrigin {
+    IMPORTED
+    PROFESSOR_CREATED
+    AI_GENERATED
+}
+
+class Exercise {
+- origin: ExerciseOrigin
+- sourceUrl: String [0..1]
+- generatedAt: LocalDateTime [0..1]
+- title: String
+- statementLatex: String
+- solutionLatex: String
+- difficulty: DifficultyLevel
+- createdAt: LocalDateTime
+- totalPoints: Double
+- gradingNotes: String
+--
++ getOrderedHints(): List<Hint>
++ calculateMaxPoints(): Double
+}
+
+class Hint {
+- stepOrder: Integer
+- hintType: HintType
+- contentLatex: String
+--
++ revealContent(): String
+}
+
+
+class RubricStep {
+- stepNumber: Integer
+- expectedResultLatex: String
+- sympyValidationRule: String
+- allocatedPoints: Double
+--
++ verifyWithSympy(workingLatex: String): VerificationOutcome
+}
+
+' ====================================================================
+' SUBMISSION & EVALUATION
+' ====================================================================
+class Submission {
+- submittedAt: LocalDateTime
+- status: SubmissionStatus
+--
++ addStep(lineNumber: Integer, workingLatex: String): SubmissionStep
++ markAsGraded(): void
++ flagForReview(): void
+}
+
+class SubmissionStep {
+- lineNumber: Integer
+- workingLatex: String
+--
++ normalizeLatex(): String
+}
+
+class GradingFeedback {
+- totalScore: Double
+- maxPossibleScore: Double
+- sympyVerified: Boolean
+- confidenceScore: Double
+- evaluatedAt: LocalDateTime
+--
++ computeFinalScore(): Double
++ hasUncertainSteps(): Boolean
+}
+
+class StepEvaluation {
+- stepNumber: Integer
+- obtainedScore: Double
+- verificationOutcome: VerificationOutcome
+- uncertaintyReason: String [0..1]
+- errorCategory: ErrorCategory [0..1]
+- pedagogicalExplanationLatex: String
+--
++ isInconclusive(): Boolean
++ adjustScore(newScore: Double, explanation: String): void
+}
+
+' ====================================================================
+' STRUCTURAL ASSOCIATIONS & MULTIPLICITIES
+' ====================================================================
+Chapter "1..*" -down- "1..*" Skill : contains
+Student "1" -left- "0..*" StudentSkillProgress : tracks
+StudentSkillProgress "0..*" -down- "1" Skill : measures
+
+Skill "1..*" -left-> "0..*" Skill : requires
+Skill "1..*" -left- "0..1" CourseSummary
+
+Skill "1..*" -down- "0..*" Exercise : is assessed by
+Exercise "1" -right- "0..*" Submission : receives
+Student "1" -down- "0..*" Submission : makes
+
+Exercise "1..*" -down- "0..*" Hint : offers
+Exercise "1" -down- "1..*" RubricStep : defines
+
+Submission "1" -down- "0..1" GradingFeedback : receives
+GradingFeedback "1" -down- "1..*" StepEvaluation : contains
+StepEvaluation "0..*" -left- "1" RubricStep : assesses
+
+Submission "1" *-right- "0..*" SubmissionStep : owns
+StepEvaluation "0..*" -right- "0..*" SubmissionStep : references
+
+/'Professor -- Chapter : evaluated by'/
+/'Professor -- Exercise : created by'/
+Chapter "0..*" -left- "1..*" Professor : validated by
+Exercise "0..*" -left- "0..1" Professor : created by
+
+User "0..*" -[norank]- "0..*" Admin : suspended by
+@enduml
