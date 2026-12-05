@@ -1,0 +1,11 @@
+FROM python:3.11-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 FASTEMBED_CACHE_PATH=/models
+COPY data-pipeline/requirements.txt data-pipeline/requirements.txt
+COPY apps/phase2/requirements.txt apps/phase2/requirements.txt
+RUN pip install --no-cache-dir -r apps/phase2/requirements.txt \
+    && mkdir /models && chown 10001:10001 /models
+COPY data-pipeline data-pipeline
+COPY apps/phase2 apps/phase2
+WORKDIR /app/apps/phase2
+USER 10001:10001

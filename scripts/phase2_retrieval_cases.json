@@ -1,0 +1,77 @@
+[
+  [
+    1,
+    "Classer des nombres",
+    "Classer un nombre dans le plus petit ensemble naturel entier décimal ou rationnel"
+  ],
+  [
+    2,
+    "Critères de divisibilité",
+    "Quel chiffre manquant permet de satisfaire le critère de divisibilité par 9 ?"
+  ],
+  [
+    3,
+    "Vecteur et opposé",
+    "Coordonnées du vecteur AB et du vecteur opposé BA"
+  ],
+  [
+    4,
+    "Projetés sur un axe",
+    "Projection orthogonale de deux points sur un axe horizontal"
+  ],
+  [
+    5,
+    "Comparaison exacte",
+    "Comparer exactement les fractions sept douzièmes et cinq huitièmes"
+  ],
+  [
+    6,
+    "Lire une équation",
+    "Trouver le vecteur directeur et les intersections avec les axes à partir d’une équation de droite"
+  ],
+  [
+    7,
+    "Définition",
+    "Décider quelles expressions définissent un polynôme et déterminer leur degré"
+  ],
+  [
+    8,
+    "Équation linéaire",
+    "Résoudre une équation linéaire en développant une parenthèse et en regroupant les x"
+  ],
+  [
+    9,
+    "Degrés vers radians",
+    "Convertir 150 degrés en radians"
+  ],
+  [
+    10,
+    "Équation de sinus",
+    "Solutions de l’équation sinus égal à un demi entre zéro et deux pi"
+  ],
+  [
+    11,
+    "Calculer une image",
+    "Calculer les images de deux nombres par une fonction définie par une expression"
+  ],
+  [
+    12,
+    "Translation",
+    "Appliquer une translation donnée par un vecteur à un point"
+  ],
+  [
+    13,
+    "Coordonnées",
+    "Calculer le produit scalaire de deux vecteurs par leurs coordonnées"
+  ],
+  [
+    14,
+    "Déterminer un plan",
+    "Déterminer un plan par trois points non alignés et comparer deux plans"
+  ],
+  [
+    15,
+    "Fréquences",
+    "Déduire des fréquences à partir des effectifs de trois réponses"
+  ]
+]

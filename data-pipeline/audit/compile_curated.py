@@ -11,8 +11,10 @@ CRITERION = re.compile(r"(.+?) \(([1-9][0-9]*)\)$")
 
 
 def compile_chapter(path):
-    raw = path.read_bytes()
-    content = raw.decode("utf-8-sig").replace("\r\n", "\n")
+    # Git may check out text with CRLF. Bind verification to the same
+    # catalogue bytes on all platforms, ignoring only this transport detail.
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    content = raw.decode("utf-8-sig")
     overview, sections = content.split("## Exercices et corrigés\n", 1)
     chapter_match = re.match(r"# Chapitre ([0-9]+) · (.+)\n", overview)
     if not chapter_match:

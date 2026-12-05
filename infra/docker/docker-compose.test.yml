@@ -21,3 +21,8 @@ services:
       timeout: 2s
       retries: 20
     mem_limit: 128m
+  qdrant:
+    image: qdrant/qdrant:v1.12.5
+    profiles: [phase2]
+    ports: ["127.0.0.1::6333"]
+    mem_limit: 512m

@@ -1,0 +1,130 @@
+openapi: 3.1.0
+info: {title: AITutor curriculum and content, version: 1.0.0}
+servers: [{url: /api/v1}]
+security: [{Bearer: []}]
+paths:
+  /curriculum/chapters:
+    get:
+      responses:
+        '200': {description: Ordered TC Sciences BIOF chapters and their skills}
+  /curriculum/chapters/{id}/skills:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      parameters: [{name: filter, in: query, schema: {enum: [in_program_only, all]}}]
+      responses:
+        '200': {description: Skills for this chapter}
+  /curriculum/skills/{id}/summary:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      responses:
+        '200': {description: Course summary and worked examples}
+        '404': {description: Summary unavailable}
+  /curriculum/skills/{id}/prerequisites:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      responses:
+        '200': {description: Reachable prerequisite adjacency and strongly connected components}
+  /content/exercises:
+    get:
+      parameters:
+        - {name: skill, in: query, schema: {type: string}}
+        - {name: difficulty, in: query, schema: {enum: [FOUNDATIONAL, INTERMEDIATE, ADVANCED, EXAM_CHALLENGE]}}
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+        - {name: offset, in: query, schema: {type: integer, minimum: 0}}
+      responses:
+        '200': {description: Page of eligible exercise projections}
+  /content/exercises/{id}:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      responses:
+        '200': {description: Current statement, public UUID, version and difficulty}
+        '404': {description: Exercise unavailable}
+  /content/exercises/{id}/rubric:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      responses:
+        '200': {description: Current scoring version, total and point allocations}
+        '404': {description: Rubric unavailable}
+  /admin/chapters:
+    post:
+      summary: Professor creates a chapter with at least one existing skill
+      responses:
+        '201': {description: Chapter created}
+        '403': {description: Professor grant required}
+  /admin/skills/{id}:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    patch:
+      summary: Professor updates versioned skill metadata or scope
+      responses:
+        '200': {description: Updated skill}
+        '409': {description: Stale revision}
+    put:
+      summary: Professor updates versioned skill metadata
+      responses:
+        '200': {description: Updated skill}
+        '409': {description: Stale revision}
+  /admin/skills/{id}/summary:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    put:
+      summary: Professor creates or replaces a course summary
+      responses:
+        '200': {description: Summary identifier and version}
+        '409': {description: Stale revision}
+  /admin/skills/{id}/prerequisites:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      summary: Professor adds a prerequisite edge using the current skill version
+      responses:
+        '200': {description: Resulting skill version}
+        '409': {description: Stale revision}
+  /admin/skills/{id}/prerequisites/{prerequisite}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - {name: prerequisite, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: version, in: query, required: true, schema: {type: integer, minimum: 0}}
+    delete:
+      summary: Professor removes a prerequisite edge
+      responses:
+        '200': {description: Resulting skill version}
+        '409': {description: Stale revision}
+  /admin/exercises:
+    post:
+      summary: Professor creates and validates an exercise
+      responses:
+        '201': {description: Version and validation outcome}
+        '403': {description: Professor grant required}
+  /admin/exercises/{id}:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    put:
+      summary: Professor creates a replacement version and validates it
+      responses:
+        '200': {description: Version and validation outcome}
+        '409': {description: Stale revision}
+    delete:
+      summary: Professor withdraws the given current version
+      parameters: [{name: version, in: query, required: true, schema: {type: integer, minimum: 1}}]
+      responses:
+        '204': {description: Current version withdrawn}
+        '409': {description: Stale revision}
+  /admin/exercises/{id}/rubric:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      summary: Professor replaces scoring criteria as a new exercise version
+      responses:
+        '200': {description: New version and validation outcome}
+        '409': {description: Stale revision}
+  /admin/exercises/{id}/rubric/steps/{step_number}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+      - {name: step_number, in: path, required: true, schema: {type: integer, minimum: 1}}
+    put:
+      summary: Professor replaces one scoring criterion as a new exercise version
+      responses:
+        '200': {description: New version and validation outcome}
+        '404': {description: Criterion unavailable}
+        '409': {description: Stale revision}
+components:
+  parameters:
+    Id: {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+  securitySchemes:
+    Bearer: {type: http, scheme: bearer, bearerFormat: JWT}

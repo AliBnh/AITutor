@@ -4,5 +4,11 @@
 **/target
 **/dist
 **/__pycache__
-data-pipeline
+data-pipeline/raw
+data-pipeline/discovery/raw
+data-pipeline/discovery/evidence
+data-pipeline/discovery/samples
+data-pipeline/staging
+data-pipeline/quarantine
+data-pipeline/state/*.sqlite3*
 docs

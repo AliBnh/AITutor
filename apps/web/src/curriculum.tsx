@@ -1,0 +1,351 @@
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { ReactFlow, Background, type Edge, type Node } from "@xyflow/react";
+import ReactMarkdown from "react-markdown";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import { api } from "./session";
+import "@xyflow/react/dist/style.css";
+import "katex/dist/katex.min.css";
+
+type Skill = { id: string; code: string; name: string; inProgram: boolean };
+type Chapter = { id: string; title: string; semester: number; skills: Skill[] };
+type Course = {
+  conceptSummaryLatex: string;
+  keyTheoremsLatex: string | null;
+  workedExamplesLatex: string | null;
+};
+type Exercise = {
+  id: string;
+  title: string;
+  statementLatex: string;
+  difficulty: string;
+};
+type Graph = {
+  root: string;
+  adjacency: Record<string, string[]>;
+  components: string[][];
+};
+type Rubric = {
+  totalPoints: number;
+  steps: { stepNumber: number; allocatedPoints: number }[];
+};
+
+function load<T>(path: string) {
+  return api.get<T>(path).then(({ data }) => data);
+}
+
+function MathContent({ children }: { children: string }) {
+  return (
+    <div className="math-content">
+      <ReactMarkdown
+        remarkPlugins={[remarkMath]}
+        rehypePlugins={[[rehypeKatex, { trust: false }]]}
+      >
+        {children}
+      </ReactMarkdown>
+    </div>
+  );
+}
+
+function Status({ failed, loading }: { failed: boolean; loading: boolean }) {
+  if (failed)
+    return (
+      <p role="alert">
+        Le contenu est indisponible. Réessayez dans un instant.
+      </p>
+    );
+  return loading ? <p role="status">Chargement…</p> : null;
+}
+
+function ChapterSkills({
+  chapter,
+  includeOutside,
+}: {
+  chapter: Chapter;
+  includeOutside: boolean;
+}) {
+  const expanded = useQuery({
+    queryKey: ["chapter", chapter.id, "all"],
+    queryFn: () =>
+      load<Skill[]>(`/curriculum/chapters/${chapter.id}/skills?filter=all`),
+    enabled: includeOutside,
+  });
+  const skills = includeOutside
+    ? (expanded.data ?? chapter.skills)
+    : chapter.skills;
+  return (
+    <>
+      {includeOutside && (
+        <Status failed={expanded.isError} loading={expanded.isPending} />
+      )}
+      <ul>
+        {skills.map((skill) => (
+          <li key={skill.id}>
+            {skill.inProgram ? (
+              <Link to={`/programme/competences/${skill.id}`}>
+                {skill.name}
+              </Link>
+            ) : (
+              <>
+                <s>{skill.name}</s> <span className="hint">Hors programme</span>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+export function CurriculumPage() {
+  const chapters = useQuery({
+    queryKey: ["chapters"],
+    queryFn: () => load<Chapter[]>("/curriculum/chapters"),
+  });
+  const [includeOutside, setIncludeOutside] = useState(false);
+  return (
+    <section className="catalogue">
+      <h1>Programme de mathématiques</h1>
+      <label className="scope-option">
+        <input
+          type="checkbox"
+          checked={includeOutside}
+          onChange={(event) => setIncludeOutside(event.target.checked)}
+        />{" "}
+        Afficher les compétences hors programme
+      </label>
+      <Status failed={chapters.isError} loading={chapters.isPending} />
+      {chapters.data?.map((chapter) => (
+        <details key={chapter.id} className="chapter">
+          <summary>{chapter.title}</summary>
+          <ChapterSkills chapter={chapter} includeOutside={includeOutside} />
+        </details>
+      ))}
+    </section>
+  );
+}
+
+function Prerequisites({
+  id,
+  names,
+}: {
+  id: string;
+  names: Map<string, string>;
+}) {
+  const graph = useQuery({
+    queryKey: ["graph", id],
+    queryFn: () => load<Graph>(`/curriculum/skills/${id}/prerequisites`),
+  });
+  const data = graph.data;
+  if (!data) return <Status failed={graph.isError} loading={graph.isPending} />;
+  const nodes: Node[] = [];
+  const edges: Edge[] = [];
+  data.components.forEach((group, column) =>
+    group.forEach((node, row) => {
+      nodes.push({
+        id: node,
+        position: { x: column * 220, y: row * 100 },
+        data: { label: names.get(node) ?? "Compétence" },
+        style: { width: 180, borderColor: node === id ? "#39695b" : "#82948c" },
+      });
+      for (const target of data.adjacency[node] ?? []) {
+        edges.push({ id: `${node}-${target}`, source: node, target });
+      }
+    }),
+  );
+  return (
+    <>
+      <div className="graph" aria-label="Graphe des prérequis">
+        <ReactFlow nodes={nodes} edges={edges} fitView nodesDraggable={false}>
+          <Background />
+        </ReactFlow>
+      </div>
+      {nodes.length === 1 && edges.length === 0 && (
+        <p>Aucun prérequis renseigné.</p>
+      )}
+      <ul>
+        {Object.entries(data.adjacency)
+          .filter(([, targets]) => targets.length > 0)
+          .map(([studentSkill, targets]) => (
+            <li key={studentSkill}>
+              {names.get(studentSkill) ?? "Compétence"} →{" "}
+              {targets
+                .map((target) => names.get(target) ?? "Compétence")
+                .join(", ")}
+            </li>
+          ))}
+      </ul>
+    </>
+  );
+}
+
+function ExerciseList({ skill }: { skill: string }) {
+  const [offset, setOffset] = useState(0);
+  const [difficulty, setDifficulty] = useState("");
+  const results = useQuery({
+    queryKey: ["exercises", skill, difficulty, offset],
+    queryFn: () =>
+      load<{ items: Exercise[]; hasMore: boolean }>(
+        `/content/exercises?skill=${encodeURIComponent(skill)}&limit=10&offset=${offset}${difficulty ? `&difficulty=${difficulty}` : ""}`,
+      ),
+  });
+  return (
+    <>
+      <label className="catalogue-controls">
+        Niveau
+        <select
+          value={difficulty}
+          onChange={(event) => {
+            setDifficulty(event.target.value);
+            setOffset(0);
+          }}
+        >
+          <option value="">Tous les niveaux</option>
+          <option value="FOUNDATIONAL">Fondamental</option>
+          <option value="INTERMEDIATE">Intermédiaire</option>
+          <option value="ADVANCED">Avancé</option>
+          <option value="EXAM_CHALLENGE">Défi d’examen</option>
+        </select>
+      </label>
+      <Status failed={results.isError} loading={results.isPending} />
+      {results.data?.items.length === 0 && <p>Aucun exercice publié.</p>}
+      <ul>
+        {results.data?.items.map((exercise) => (
+          <li key={exercise.id}>
+            <Link to={`/programme/exercices/${exercise.id}`}>
+              {exercise.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div className="catalogue-controls">
+        {offset > 0 && (
+          <button onClick={() => setOffset((old) => old - 10)}>
+            Page précédente
+          </button>
+        )}
+        {results.data?.hasMore && (
+          <button onClick={() => setOffset((old) => old + 10)}>
+            Page suivante
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+
+export function SkillPage() {
+  const { id = "" } = useParams();
+  const [section, setSection] = useState<"Cours" | "Exercices" | "Prérequis">(
+    "Cours",
+  );
+  const chapters = useQuery({
+    queryKey: ["chapters"],
+    queryFn: () => load<Chapter[]>("/curriculum/chapters"),
+  });
+  const skills = chapters.data?.flatMap((chapter) => chapter.skills) ?? [];
+  const skill = skills.find((item) => item.id === id);
+  const course = useQuery({
+    queryKey: ["course", id],
+    queryFn: () => load<Course>(`/curriculum/skills/${id}/summary`),
+    enabled: Boolean(skill) && section === "Cours",
+  });
+  return (
+    <section className="catalogue">
+      <Link to="/programme">Retour au programme</Link>
+      <Status failed={chapters.isError} loading={chapters.isPending} />
+      {!skill && chapters.isSuccess && <p>Compétence indisponible.</p>}
+      {skill && (
+        <>
+          <h1>{skill.name}</h1>
+          <nav
+            aria-label="Contenu de la compétence"
+            className="catalogue-controls"
+          >
+            {(["Cours", "Exercices", "Prérequis"] as const).map((tab) => (
+              <button
+                key={tab}
+                aria-pressed={section === tab}
+                onClick={() => setSection(tab)}
+              >
+                {tab}
+              </button>
+            ))}
+          </nav>
+          {section === "Cours" && (
+            <>
+              <Status failed={course.isError} loading={course.isPending} />
+              {course.data && (
+                <>
+                  <MathContent>{course.data.conceptSummaryLatex}</MathContent>
+                  {course.data.keyTheoremsLatex && (
+                    <details>
+                      <summary>Théorèmes</summary>
+                      <MathContent>{course.data.keyTheoremsLatex}</MathContent>
+                    </details>
+                  )}
+                  {course.data.workedExamplesLatex && (
+                    <details>
+                      <summary>Exemples corrigés</summary>
+                      <MathContent>
+                        {course.data.workedExamplesLatex}
+                      </MathContent>
+                    </details>
+                  )}
+                </>
+              )}
+            </>
+          )}
+          {section === "Exercices" && (
+            <ExerciseList key={id} skill={skill.code} />
+          )}
+          {section === "Prérequis" && (
+            <Prerequisites
+              id={id}
+              names={new Map(skills.map((item) => [item.id, item.name]))}
+            />
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+export function ExercisePage() {
+  const { id = "" } = useParams();
+  const exercise = useQuery({
+    queryKey: ["exercise", id],
+    queryFn: () => load<Exercise>(`/content/exercises/${id}`),
+  });
+  const rubric = useQuery({
+    queryKey: ["rubric", id],
+    queryFn: () => load<Rubric>(`/content/exercises/${id}/rubric`),
+    enabled: exercise.isSuccess,
+  });
+  return (
+    <section className="catalogue">
+      <Link to="/programme">Retour au programme</Link>
+      <Status failed={exercise.isError} loading={exercise.isPending} />
+      {exercise.data && (
+        <>
+          <h1>{exercise.data.title}</h1>
+          <MathContent>{exercise.data.statementLatex}</MathContent>
+          <h2>Barème</h2>
+          <Status failed={rubric.isError} loading={rubric.isPending} />
+          {rubric.data && (
+            <>
+              <p>Total : {rubric.data.totalPoints} points</p>
+              <ol>
+                {rubric.data.steps.map((step) => (
+                  <li key={step.stepNumber}>{step.allocatedPoints} points</li>
+                ))}
+              </ol>
+            </>
+          )}
+        </>
+      )}
+    </section>
+  );
+}

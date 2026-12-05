@@ -1,0 +1,52 @@
+x-phase2: &phase2
+  image: aitutor-phase2:dev
+  build:
+    context: ../..
+    dockerfile: infra/docker/Dockerfile.phase2
+  environment:
+    AITUTOR_DB_HOST: postgres
+    AITUTOR_DB_USER: aitutor
+    AITUTOR_DB_PASSWORD: ${AITUTOR_DB_PASSWORD:?required}
+    AITUTOR_USER_URL: http://user-service:8081
+    AITUTOR_INTERNAL_KEY: ${AITUTOR_INTERNAL_KEY:?required}
+    QDRANT_URL: http://qdrant:6333
+    AITUTOR_MODELS_OFFLINE: ${AITUTOR_MODELS_OFFLINE:-0}
+  depends_on:
+    user-service:
+      condition: service_healthy
+  mem_limit: 256m
+
+services:
+  gateway:
+    environment:
+      AITUTOR_CURRICULUM_URL: http://curriculum-service:8082
+      AITUTOR_CONTENT_URL: http://content-service:8083
+    depends_on:
+      curriculum-service:
+        condition: service_started
+      content-service:
+        condition: service_started
+  curriculum-service:
+    <<: *phase2
+    command: [uvicorn, "curriculum:app", --host, 0.0.0.0, --port, "8082", --no-access-log]
+  content-service:
+    <<: *phase2
+    command: [uvicorn, "content:app", --host, 0.0.0.0, --port, "8083", --no-access-log]
+  catalogue-seed:
+    <<: *phase2
+    profiles: [seed]
+    command: [python, seed.py]
+    mem_limit: 512m
+  rag-service:
+    <<: *phase2
+    command: [uvicorn, "rag:app", --host, 0.0.0.0, --port, "8084", --no-access-log]
+    volumes: [phase2_models:/models]
+    mem_limit: 1536m
+  publication-index:
+    <<: *phase2
+    command: [python, index_worker.py]
+    volumes: [phase2_models:/models]
+    mem_limit: 640m
+
+volumes:
+  phase2_models:
