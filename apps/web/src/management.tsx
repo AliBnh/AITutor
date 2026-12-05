@@ -5,7 +5,7 @@ import { api, useAuthStore } from "./session";
 type Operation = {
   name: string;
   path: string;
-  method: "POST" | "PATCH" | "PUT" | "DELETE";
+  method: "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
   sample?: object;
 };
 
@@ -105,6 +105,22 @@ const professorActions: Operation[] = [
     path: "/admin/exercises/{id}?version={version}",
     method: "DELETE",
   },
+  {
+    name: "Consulter une correction provisoire",
+    path: "/submissions/{id}/review",
+    method: "GET",
+  },
+  {
+    name: "Valider une correction",
+    path: "/submissions/{id}/review",
+    method: "POST",
+    sample: {
+      expectedRevision: 1,
+      marks: [
+        { stepNumber: 1, score: "0", evidenceLines: [], justification: "" },
+      ],
+    },
+  },
 ];
 const parameterLabels: Record<string, string> = {
   id: "Identifiant",
@@ -118,6 +134,7 @@ function ActionForm({ action }: { action: Operation }) {
     () => JSON.stringify(action.sample, null, 2) ?? "",
   );
   const [status, setStatus] = useState("");
+  const [reviewContext, setReviewContext] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const createsAccount = action.path === "/admin/users";
@@ -133,6 +150,7 @@ function ActionForm({ action }: { action: Operation }) {
         let data: unknown;
         setError("");
         setStatus("");
+        setReviewContext("");
         try {
           data = createsAccount
             ? {
@@ -157,6 +175,8 @@ function ActionForm({ action }: { action: Operation }) {
         void api
           .request({ url, method: action.method, data })
           .then(({ data }) => {
+            if (action.method === "GET")
+              setReviewContext(JSON.stringify(data, null, 2));
             const result = [data?.id, data?.version, data?.validation].filter(
               (value) => value !== undefined,
             );
@@ -265,6 +285,12 @@ function ActionForm({ action }: { action: Operation }) {
       )}
       <button disabled={busy}>{busy ? "Enregistrement…" : action.name}</button>
       {status && <p role="status">{status}</p>}
+      {reviewContext && (
+        <label>
+          Contexte de correction
+          <textarea rows={12} readOnly value={reviewContext} />
+        </label>
+      )}
       {error && <p role="alert">{error}</p>}
     </form>
   );

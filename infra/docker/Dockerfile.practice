@@ -3,5 +3,5 @@ WORKDIR /app
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 COPY apps/phase2/practice-requirements.txt requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
-COPY apps/phase2/common.py apps/phase2/practice.py apps/phase2/tutor.py ./
+COPY apps/phase2/common.py apps/phase2/practice.py apps/phase2/tutor.py apps/phase2/grading_store.py ./
 USER 10001:10001

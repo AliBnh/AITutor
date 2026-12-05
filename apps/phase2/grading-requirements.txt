@@ -1,0 +1,8 @@
+fastapi==0.165.1
+starlette==1.10.0
+pydantic==2.9.2
+SQLAlchemy==2.0.35
+psycopg2-binary==2.9.13
+sympy==1.14.0
+kafka-python==2.2.15
+redis==6.4.0

@@ -68,7 +68,7 @@ def account(email):
     return {"email": email, "password": PASSWORD, "firstName": "Lina", "lastName": "Test"}
 
 
-def practice_checks(call, student, exercise, env):
+def practice_checks(call, student, exercise, env, teacher):
     from sqlalchemy import create_engine, text
     catalogue = create_engine(env["DATABASE_URL"])
     with catalogue.begin() as db:
@@ -113,6 +113,45 @@ def practice_checks(call, student, exercise, env):
     other = assert_response(call("/auth/register", "POST", payload=account("phase3-other@example.test")),
                             201)["accessToken"]
     assert_response(call(reveal, token=other), 404)
+    feedback = f"/submissions/{attempt}/feedback"
+    review = f"/submissions/{attempt}/review"
+    assert_response(call(feedback, token=other), 404)
+    assert_response(call(review, token=student), 403)
+
+    def deliver(operation, revision):
+        source = ("import sys; from uuid import UUID; from common import engine; "
+                  f"from grading_worker import {operation}\n"
+                  f"with engine().begin() as db: {operation}(db, UUID(sys.argv[1]), int(sys.argv[2]))")
+        command(env, "-c", source, attempt, str(revision))
+
+    deliver("evaluate", 1)
+    flagged = assert_response(call(feedback, token=student), 200)
+    assert flagged["status"] == "FLAGGED" and flagged["criteria"]
+    change = {"requestId": str(uuid4()), "expectedRevision": 1,
+              "steps": [{"lineNumber": 1, "workingLatex": "Explication complémentaire."}]}
+    assert_response(call(f"/submissions/{attempt}/clarifications", "POST", token=student, payload=change), 202)
+    assert_response(call(f"/submissions/{attempt}/clarifications", "POST", token=student, payload=change), 202)
+    deliver("evaluate", 1)
+    assert assert_response(call(feedback, token=student), 200)["status"] == "SUBMITTED"
+    deliver("evaluate", 2)
+    context = assert_response(call(review, token=teacher), 200)
+    assert context["revision"] == 2 and context["steps"] == change["steps"]
+    marks = [{"stepNumber": step["stepNumber"], "score": "0", "evidenceLines": [],
+              "justification": "Aucun élément de démonstration ne satisfait ce critère."}
+             for step in context["criteria"]]
+    assert_response(call(review, "POST", token=teacher, payload={"expectedRevision": 1, "marks": marks}), 409)
+    assert_response(call(review, "POST", token=teacher, payload={"expectedRevision": 2, "marks": marks}), 200)
+    assert assert_response(call(feedback, token=student), 200)["status"] == "GRADED"
+    deliver("apply_finalization", 2)
+    deliver("apply_finalization", 2)
+    catalogue = create_engine(env["DATABASE_URL"])
+    with catalogue.connect() as db:
+        progress = db.execute(text("""SELECT p.attempts_count,p.finalized_count
+            FROM progress.submissions s JOIN progress.submission_skills ss ON ss.submission_id=s.id
+            JOIN progress.student_skill_progress p ON p.student_user_id=s.student_user_id AND p.skill_id=ss.skill_id
+            WHERE s.public_id=:attempt"""), {"attempt": attempt}).all()
+        assert progress and all(tuple(row) == (1, 1) for row in progress)
+    catalogue.dispose()
     second = str(uuid4())
     surrendered = assert_response(call("/submissions/surrender", "POST", token=student,
                                        payload={**body, "attemptId": second, "steps": []}), 200)
@@ -166,7 +205,7 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
     practice_student = assert_response(call("/auth/register", "POST",
         payload=account("phase3-practice@example.test")), 201)["accessToken"]
     catalogue = assert_response(call("/content/exercises", token=practice_student), 200)
-    practice_checks(call, practice_student, catalogue["items"][0], env)
+    practice_checks(call, practice_student, catalogue["items"][0], env, teacher)
     reset_limit()
     chapters = assert_response(call("/curriculum/chapters", token=student), 200)
     assert [row["orderIndex"] for row in chapters] == list(range(1,16))
