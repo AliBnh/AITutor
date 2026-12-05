@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import time
+from uuid import uuid4
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from phase1_acceptance import ROOT, PASSWORD, assert_response, port, request
@@ -19,7 +20,7 @@ GUIDANCE = (
 def configure_phase2(env, pg, qdrant):
     env["DATABASE_URL"] = f"postgresql://aitutor:{env['AITUTOR_DB_PASSWORD']}@127.0.0.1:{pg}/aitutor"
     env["QDRANT_URL"] = f"http://127.0.0.1:{qdrant}"
-    for service in ("CURRICULUM", "CONTENT", "RAG"):
+    for service in ("CURRICULUM", "CONTENT", "RAG", "PRACTICE"):
         env[f"AITUTOR_{service}_URL"] = f"http://127.0.0.1:{port()}"
 
 
@@ -34,7 +35,7 @@ def drain(env):
 def start_phase2(stack, logs, env):
     command(env, "seed.py")
     command(env, "seed.py")
-    for service in ("curriculum", "content", "rag"):
+    for service in ("curriculum", "content", "rag", "practice"):
         address = env[f"AITUTOR_{service.upper()}_URL"]
         stream = stack.enter_context((logs / (service + ".log")).open("w", encoding="utf-8"))
         process = subprocess.Popen([sys.executable, "-B", "-m", "uvicorn", service + ":app", "--host",
@@ -65,6 +66,53 @@ def start_phase2(stack, logs, env):
 
 def account(email):
     return {"email": email, "password": PASSWORD, "firstName": "Lina", "lastName": "Test"}
+
+
+def practice_checks(call, student, exercise, env):
+    from sqlalchemy import create_engine, text
+    catalogue = create_engine(env["DATABASE_URL"])
+    with catalogue.begin() as db:
+        for level, (kind, guidance) in enumerate(zip(
+                ("CONCEPT_CLUE", "METHOD_HINT", "FIRST_STEP_START"), GUIDANCE, strict=True), 1):
+            db.execute(text("""WITH h AS (
+                INSERT INTO content.hints(hint_type,step_order,content_latex)
+                VALUES (:kind,:level,:guidance) RETURNING id),
+                e AS (SELECT id,version FROM content.exercises WHERE public_id=:exercise),
+                linked AS (INSERT INTO content.exercise_hints(exercise_id,hint_id)
+                    SELECT e.id,h.id FROM e,h RETURNING exercise_id,hint_id)
+                INSERT INTO content.reviewed_hint_versions(exercise_id,hint_id,exercise_version)
+                SELECT linked.exercise_id,linked.hint_id,e.version FROM linked,e"""),
+                {"kind": kind, "level": level, "guidance": guidance, "exercise": exercise["id"]})
+    catalogue.dispose()
+    attempt = str(uuid4())
+    body = {"attemptId": attempt, "exerciseId": exercise["id"], "exerciseVersion": exercise["version"],
+            "steps": [{"lineNumber": 1, "workingLatex": "P(x)=ax^2+bx+c"}]}
+    reveal = f"/submissions/{attempt}/solution"
+    hints_url = f"/exercises/{exercise['id']}/hints/next"
+    hint_request = {"attemptId": attempt, "exerciseVersion": exercise["version"], "expectedLevel": 0}
+    assert_response(call(hints_url, "POST", token=student, payload={**hint_request, "expectedLevel": 2}), 409)
+    for level in range(3):
+        args = {**hint_request, "expectedLevel": level}
+        hint = assert_response(call(hints_url, "POST", token=student, payload=args), 200)
+        assert hint == {"level": level + 1, "hintLatex": GUIDANCE[level]}
+        assert assert_response(call(hints_url, "POST", token=student, payload=args), 200) == hint
+    assert_response(call(hints_url, "POST", token=student, payload={**hint_request, "expectedLevel": 3}), 409)
+    assert_response(call(reveal, token=student), 404)
+    assert_response(call("/submissions", "POST", token=student, payload={**body, "steps": []}), 422)
+    first = assert_response(call("/submissions", "POST", token=student, payload=body), 202)
+    assert first["submissionId"] == attempt
+    assert assert_response(call("/submissions", "POST", token=student, payload=body), 202) == first
+    assert_response(call("/submissions/surrender", "POST", token=student, payload=body), 409)
+    assert assert_response(call(reveal, token=student), 200)["solutionLatex"]
+    other = assert_response(call("/auth/register", "POST", payload=account("phase3-other@example.test")),
+                            201)["accessToken"]
+    assert_response(call(reveal, token=other), 404)
+    second = str(uuid4())
+    surrendered = assert_response(call("/submissions/surrender", "POST", token=student,
+                                       payload={**body, "attemptId": second, "steps": []}), 200)
+    assert surrendered["status"] == "SURRENDERED"
+    assert assert_response(call(f"/submissions/{second}/solution", token=student), 200)["solutionLatex"]
+    print("PASS: durable practice submission, idempotent retry, ownership and surrender", flush=True)
 
 
 def exercise(version, b):
@@ -103,6 +151,8 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
     assert_response(call("/admin/users", "POST", token=admin,
                          payload={**account(teacher_email), "roles":["PROFESSOR"]}), 201)
     teacher = login(teacher_email)
+    catalogue = assert_response(call("/content/exercises", token=student), 200)
+    practice_checks(call, student, catalogue["items"][0], env)
     chapters = assert_response(call("/curriculum/chapters", token=student), 200)
     assert [row["orderIndex"] for row in chapters] == list(range(1,16))
     assert_response(call("/curriculum/chapters"), 401)
@@ -116,6 +166,12 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
         assert all(set(row) == {"id", "title", "version", "difficulty", "statementLatex"} for row in page["items"])
         references[chapter["orderIndex"]] = (skill["code"], {row["title"]: row["id"] for row in page["items"]})
     seven, eight = [chapters[index]["skills"][0]["id"] for index in (6,7)]
+    out_of_program = assert_response(call("/tutor/concept", "POST", token=student,
+        payload={"skillId": seven, "question": "Calculer une intégrale de Riemann"}), 422)
+    assert out_of_program["error"] == "out_of_program"
+    withheld = assert_response(call("/tutor/concept", "POST", token=student,
+        payload={"skillId": seven, "question": "Contacter student@example.test"}), 422)
+    assert withheld["error"] == "context_withheld"
     chapter = chapters[6]["id"]
     page = assert_response(call("/content/exercises?skill=CH7_POLYNOMIALS&limit=1", token=student), 200)
     sample = page["items"][0]["id"]
@@ -212,5 +268,19 @@ def browser_check(origin, gateway, reset_limit, email):
             expect(page.get_by_role("heading", name="Barème")).to_be_visible()
             expect(page.get_by_text("Total :", exact=False)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth") == 390
+            submit = page.get_by_role("button", name="Envoyer ma démarche")
+            expect(submit).to_be_disabled()
+            expect(page.get_by_role("button", name="Voir le corrigé")).to_have_count(0)
+            working = page.get_by_label("Une étape par ligne (LaTeX)")
+            working.fill("P(x)=ax^2+bx+c\nP(0)=c")
+            expect(page.get_by_label("Aperçu de la démarche").locator("li")).to_have_count(2)
+            submit.click()
+            expect(page.get_by_text("Votre démarche est enregistrée.")).to_be_visible()
+            page.get_by_role("button", name="Voir le corrigé").click()
+            expect(page.get_by_label("Corrigé")).to_be_visible()
+            page.reload()
+            page.get_by_role("button", name="Abandonner", exact=True).click()
+            page.get_by_role("button", name="Confirmer l’abandon").click()
+            expect(page.get_by_text("Tentative abandonnée.")).to_be_visible()
     reset_limit()
-    print("PASS: French browser course, graph, exercise and rubric flow", flush=True)
+    print("PASS: French browser course, graph, workspace, submission, solution reveal and surrender", flush=True)

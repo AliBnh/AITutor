@@ -6,6 +6,7 @@ import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { api } from "./session";
+import { Practice } from "./practice";
 import "@xyflow/react/dist/style.css";
 import "katex/dist/katex.min.css";
 
@@ -18,6 +19,7 @@ type Course = {
 };
 type Exercise = {
   id: string;
+  version: number;
   title: string;
   statementLatex: string;
   difficulty: string;
@@ -46,6 +48,53 @@ function MathContent({ children }: { children: string }) {
         {children}
       </ReactMarkdown>
     </div>
+  );
+}
+
+function ConceptHelp({ skillId }: { skillId: string }) {
+  const [question, setQuestion] = useState("");
+  const [answer, setAnswer] = useState("");
+  const [isPending, setPending] = useState(false);
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        setPending(true);
+        setAnswer("");
+        void api
+          .post<{ conceptLatex: string }>(
+            "/tutor/concept",
+            {
+              skillId,
+              question,
+            },
+            { timeout: 50000 },
+          )
+          .then(({ data }) => setAnswer(data.conceptLatex))
+          .catch(() =>
+            setAnswer("Le tuteur n’a pas trouvé de réponse dans ce cours."),
+          )
+          .finally(() => setPending(false));
+      }}
+    >
+      <label htmlFor="concept-question">Question sur ce cours</label>
+      <input
+        id="concept-question"
+        value={question}
+        minLength={3}
+        maxLength={500}
+        onChange={(event) => setQuestion(event.target.value)}
+        required
+      />
+      <button type="submit" disabled={question.trim().length < 3 || isPending}>
+        Demander une explication
+      </button>
+      <div aria-live="polite">
+        {isPending
+          ? "Recherche dans le programme…"
+          : answer && <MathContent>{answer}</MathContent>}
+      </div>
+    </form>
   );
 }
 
@@ -280,6 +329,7 @@ export function SkillPage() {
               {course.data && (
                 <>
                   <MathContent>{course.data.conceptSummaryLatex}</MathContent>
+                  <ConceptHelp key={id} skillId={id} />
                   {course.data.keyTheoremsLatex && (
                     <details>
                       <summary>Théorèmes</summary>
@@ -331,19 +381,31 @@ export function ExercisePage() {
       {exercise.data && (
         <>
           <h1>{exercise.data.title}</h1>
-          <MathContent>{exercise.data.statementLatex}</MathContent>
-          <h2>Barème</h2>
-          <Status failed={rubric.isError} loading={rubric.isPending} />
-          {rubric.data && (
-            <>
-              <p>Total : {rubric.data.totalPoints} points</p>
-              <ol>
-                {rubric.data.steps.map((step) => (
-                  <li key={step.stepNumber}>{step.allocatedPoints} points</li>
-                ))}
-              </ol>
-            </>
-          )}
+          <div className="practice-layout">
+            <div>
+              <MathContent>{exercise.data.statementLatex}</MathContent>
+              <h2>Barème</h2>
+              <Status failed={rubric.isError} loading={rubric.isPending} />
+              {rubric.data && (
+                <>
+                  <p>Total : {rubric.data.totalPoints} points</p>
+                  <ol>
+                    {rubric.data.steps.map((step) => (
+                      <li key={step.stepNumber}>
+                        {step.allocatedPoints} points
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              )}
+            </div>
+            <Practice
+              key={id + ":" + exercise.data.version}
+              exerciseId={id}
+              version={exercise.data.version}
+              renderMath={(value) => <MathContent>{value}</MathContent>}
+            />
+          </div>
         </>
       )}
     </section>
