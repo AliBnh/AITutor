@@ -72,6 +72,27 @@ services:
     command: [python, index_worker.py]
     volumes: [phase2_models:/models]
     mem_limit: 640m
+  grading-worker:
+    image: aitutor-grading:dev
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.grading
+    command: [python, grading_worker.py]
+    environment:
+      AITUTOR_DB_HOST: postgres
+      AITUTOR_DB_USER: aitutor
+      AITUTOR_DB_NAME: ${AITUTOR_DB_NAME:-aitutor}
+      AITUTOR_DB_PASSWORD: ${AITUTOR_DB_PASSWORD:?required}
+      AITUTOR_KAFKA_BOOTSTRAP: kafka:29092
+      AITUTOR_GRADING_GROUP: ${AITUTOR_GRADING_GROUP:-aitutor-phase4}
+      AITUTOR_KAFKA_TOPIC_PREFIX: ${AITUTOR_KAFKA_TOPIC_PREFIX:-}
+      AITUTOR_REDIS_URL: redis://redis:6379
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    depends_on:
+      user-service: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+    restart: on-failure
+    mem_limit: 256m
 
 volumes:
   phase2_models:

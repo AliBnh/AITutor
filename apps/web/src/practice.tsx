@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from "react";
+import { Link } from "react-router-dom";
 import { api } from "./session";
+import { FeedbackPanel } from "./feedback";
 
 export function Practice({
   exerciseId,
@@ -56,6 +58,10 @@ export function Practice({
     <section aria-label="Votre démarche">
       <h2>Votre démarche</h2>
       <label htmlFor="working">Une étape par ligne (LaTeX)</label>
+      <p className="hint">
+        Vous pouvez préciser un résultat exact par critère, par exemple «
+        Critère 1: 1/2 ».
+      </p>
       <textarea
         id="working"
         rows={8}
@@ -146,10 +152,18 @@ export function Practice({
       )}
       {result && (
         <p role="status">
-          {result === "SUBMITTED"
+          {result !== "SURRENDERED"
             ? "Votre démarche est enregistrée."
             : "Tentative abandonnée."}
         </p>
+      )}
+      {result && result !== "SURRENDERED" && (
+        <>
+          <Link to={`/corrections/${attemptId}`}>
+            Ouvrir la correction séparément
+          </Link>
+          <FeedbackPanel id={attemptId} renderMath={renderMath} />
+        </>
       )}
       {result && !solution && (
         <button

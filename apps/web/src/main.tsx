@@ -115,6 +115,11 @@ const SkillPage = lazy(() =>
 const ExercisePage = lazy(() =>
   import("./curriculum").then((module) => ({ default: module.ExercisePage })),
 );
+const SubmissionResultPage = lazy(() =>
+  import("./curriculum").then((module) => ({
+    default: module.SubmissionResultPage,
+  })),
+);
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing root element");
 createRoot(root).render(
@@ -168,6 +173,14 @@ createRoot(root).render(
             element={
               <Guard privatePage>
                 <SkillPage />
+              </Guard>
+            }
+          />
+          <Route
+            path="corrections/:id"
+            element={
+              <Guard privatePage>
+                <SubmissionResultPage />
               </Guard>
             }
           />

@@ -6,6 +6,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { api } from "./session";
 import { Practice } from "./practice";
+import { FeedbackPanel } from "./feedback";
 import "katex/dist/katex.min.css";
 
 const Prerequisites = lazy(() => import("./prerequisites"));
@@ -42,6 +43,21 @@ function MathContent({ children }: { children: string }) {
       >
         {children}
       </ReactMarkdown>
+    </div>
+  );
+}
+
+export function SubmissionResultPage() {
+  const { id = "" } = useParams();
+  return (
+    <div className="catalogue">
+      <Link to="/programme">Retour au programme</Link>
+      <h1>Résultat de la tentative</h1>
+      <FeedbackPanel
+        key={id}
+        id={id}
+        renderMath={(value) => <MathContent>{value}</MathContent>}
+      />
     </div>
   );
 }
