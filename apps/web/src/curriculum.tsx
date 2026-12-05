@@ -1,14 +1,14 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ReactFlow, Background, type Edge, type Node } from "@xyflow/react";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { api } from "./session";
 import { Practice } from "./practice";
-import "@xyflow/react/dist/style.css";
 import "katex/dist/katex.min.css";
+
+const Prerequisites = lazy(() => import("./prerequisites"));
 
 type Skill = { id: string; code: string; name: string; inProgram: boolean };
 type Chapter = { id: string; title: string; semester: number; skills: Skill[] };
@@ -23,11 +23,6 @@ type Exercise = {
   title: string;
   statementLatex: string;
   difficulty: string;
-};
-type Graph = {
-  root: string;
-  adjacency: Record<string, string[]>;
-  components: string[][];
 };
 type Rubric = {
   totalPoints: number;
@@ -195,60 +190,6 @@ export function CurriculumPage() {
   );
 }
 
-function Prerequisites({
-  id,
-  names,
-}: {
-  id: string;
-  names: Map<string, string>;
-}) {
-  const graph = useQuery({
-    queryKey: ["graph", id],
-    queryFn: () => load<Graph>(`/curriculum/skills/${id}/prerequisites`),
-  });
-  const data = graph.data;
-  if (!data) return <Status failed={graph.isError} loading={graph.isPending} />;
-  const nodes: Node[] = [];
-  const edges: Edge[] = [];
-  data.components.forEach((group, column) =>
-    group.forEach((node, row) => {
-      nodes.push({
-        id: node,
-        position: { x: column * 220, y: row * 100 },
-        data: { label: names.get(node) ?? "Compétence" },
-        style: { width: 180, borderColor: node === id ? "#39695b" : "#82948c" },
-      });
-      for (const target of data.adjacency[node] ?? []) {
-        edges.push({ id: `${node}-${target}`, source: node, target });
-      }
-    }),
-  );
-  return (
-    <>
-      <div className="graph" aria-label="Graphe des prérequis">
-        <ReactFlow nodes={nodes} edges={edges} fitView nodesDraggable={false}>
-          <Background />
-        </ReactFlow>
-      </div>
-      {nodes.length === 1 && edges.length === 0 && (
-        <p>Aucun prérequis renseigné.</p>
-      )}
-      <ul>
-        {Object.entries(data.adjacency)
-          .filter(([, targets]) => targets.length > 0)
-          .map(([studentSkill, targets]) => (
-            <li key={studentSkill}>
-              {names.get(studentSkill) ?? "Compétence"} →{" "}
-              {targets
-                .map((target) => names.get(target) ?? "Compétence")
-                .join(", ")}
-            </li>
-          ))}
-      </ul>
-    </>
-  );
-}
-
 function ExerciseList({ skill }: { skill: string }) {
   const [offset, setOffset] = useState(0);
   const [difficulty, setDifficulty] = useState("");
@@ -371,10 +312,12 @@ export function SkillPage() {
             <ExerciseList key={id} skill={skill.code} />
           )}
           {section === "Prérequis" && (
-            <Prerequisites
-              id={id}
-              names={new Map(skills.map((item) => [item.id, item.name]))}
-            />
+            <Suspense fallback={<p role="status">Chargement du graphe…</p>}>
+              <Prerequisites
+                id={id}
+                names={new Map(skills.map((item) => [item.id, item.name]))}
+              />
+            </Suspense>
           )}
         </>
       )}
