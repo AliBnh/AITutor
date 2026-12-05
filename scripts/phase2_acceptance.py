@@ -91,6 +91,12 @@ def practice_checks(call, student, exercise, env):
     hints_url = f"/exercises/{exercise['id']}/hints/next"
     hint_request = {"attemptId": attempt, "exerciseVersion": exercise["version"], "expectedLevel": 0}
     assert_response(call(hints_url, "POST", token=student, payload={**hint_request, "expectedLevel": 2}), 409)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        retries = [pool.submit(call, hints_url, "POST", token=student, payload=hint_request) for _ in range(2)]
+        outcomes = [retry.result() for retry in retries]
+    assert any(status == 200 for status, _, _ in outcomes)
+    assert all(status == 409 or (status == 200 and payload["level"] == 1)
+               for status, payload, _ in outcomes)
     for level in range(3):
         args = {**hint_request, "expectedLevel": level}
         hint = assert_response(call(hints_url, "POST", token=student, payload=args), 200)
@@ -112,7 +118,13 @@ def practice_checks(call, student, exercise, env):
                                        payload={**body, "attemptId": second, "steps": []}), 200)
     assert surrendered["status"] == "SURRENDERED"
     assert assert_response(call(f"/submissions/{second}/solution", token=student), 200)["solutionLatex"]
-    print("PASS: durable practice submission, idempotent retry, ownership and surrender", flush=True)
+    race = {**body, "attemptId": str(uuid4())}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        competing = [pool.submit(call, path, "POST", token=student, payload=race)
+                     for path in ("/submissions", "/submissions/surrender")]
+        statuses = sorted(result.result()[0] for result in competing)
+    assert statuses in ([200, 409], [202, 409]), statuses
+    print("PASS: progressive hint replay, durable submission, terminal race, ownership and surrender", flush=True)
 
 
 def exercise(version, b):
