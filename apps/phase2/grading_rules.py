@@ -7,6 +7,7 @@ import re
 import pipeline  # noqa: F401
 from typed_math_rules import verify_rule
 from grading_algebra import coefficients, exact_rational
+from grading_proofs import proof_evidence
 
 EVIDENCE = re.compile(r"crit[eè]re\s+([1-9][0-9]?)\s*:\s*(.+)", re.IGNORECASE)
 FRACTION = re.compile(r"(-?)\\(?:d?frac)\{(-?[0-9]+)\}\{([0-9]+)\}")
@@ -25,7 +26,7 @@ def candidate(raw):
                 parsed["sign"] = int(parsed["sign"])
             return parsed
         except ValueError:
-            return None
+            return value
     return value
 
 
@@ -45,13 +46,14 @@ def verify_evidence(rule, value):
     return verify_rule(rule, value)
 
 
-def grade(criteria, steps):
+def grade(criteria, steps, context=None):
     evidence = defaultdict(list)
     for line in steps:
         match = EVIDENCE.fullmatch(line["working_latex"].strip())
         if match:
             evidence[int(match[1])].append((line["line_number"], candidate(match[2])))
     results = []
+    established = {}
     for criterion in criteria:
         entries = evidence[criterion["step_number"]]
         try:
@@ -65,12 +67,16 @@ def grade(criteria, steps):
         verdicts = {verifier(rule, value) for _, value in entries} if rule else set()
         if verdicts == {"PASS"}:
             outcome, explanation = "EQUIVALENT", "Le résultat indiqué est équivalent au résultat attendu."
+        elif rule is None and proof_evidence(context, criteria, criterion, entries, established):
+            outcome, explanation = "EQUIVALENT", "Les hypothèses et l’étape de démonstration ont été vérifiées."
         elif verdicts == {"FAIL"}:
             outcome, explanation = "NOT_EQUIVALENT", "Le résultat indiqué diffère du résultat attendu. Vérifiez le calcul."
         else:
             outcome = "INCONCLUSIVE"
             explanation = ("Précisez le résultat associé à ce critère et indiquez votre raisonnement."
                            if rule else "Ce critère demande une vérification du raisonnement.")
+        if outcome == "EQUIVALENT":
+            established[criterion["step_number"]] = max(line for line, _ in entries)
         results.append({**criterion, "score": criterion["allocated_points"] if outcome == "EQUIVALENT" else Decimal(0),
                         "outcome": outcome, "explanation": explanation, "category": None,
                         "lines": [line for line, _ in entries],

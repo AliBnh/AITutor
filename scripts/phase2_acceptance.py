@@ -118,11 +118,11 @@ def practice_checks(call, student, exercise, env, teacher):
     assert_response(call(feedback, token=other), 404)
     assert_response(call(review, token=student), 403)
 
-    def deliver(operation, revision):
+    def deliver(operation, revision, target=attempt):
         source = ("import sys; from uuid import UUID; from common import engine; "
                   f"from grading_worker import {operation}\n"
                   f"with engine().begin() as db: {operation}(db, UUID(sys.argv[1]), int(sys.argv[2]))")
-        command(env, "-c", source, attempt, str(revision))
+        command(env, "-c", source, target, str(revision))
 
     deliver("evaluate", 1)
     flagged = assert_response(call(feedback, token=student), 200)
@@ -152,6 +152,23 @@ def practice_checks(call, student, exercise, env, teacher):
             WHERE s.public_id=:attempt"""), {"attempt": attempt}).all()
         assert progress and all(tuple(row) == (1, 1) for row in progress)
     catalogue.dispose()
+    geometry = assert_response(call("/content/exercises?skill=CH14_SPACE_GEOMETRY", token=student), 200)
+    plane = next(item for item in geometry["items"] if item["title"] == "Déterminer un plan")
+    valid_proof = [
+        "Critère 1: {C,B,A} ∈ Q; {B,A,C} ∈ P",
+        "Critère 2: C notin (AB); B != A; nonalignes(A,B,C)",
+        "Critère 3: Q = P; plan_unique(A,B,C)",
+    ]
+    for evidence, expected in [(valid_proof, "GRADED"), ([valid_proof[-1]], "FLAGGED")]:
+        geometry_id = str(uuid4())
+        assert_response(call("/submissions", "POST", token=student, payload={
+            "attemptId": geometry_id, "exerciseId": plane["id"], "exerciseVersion": plane["version"],
+            "steps": [{"lineNumber": i, "workingLatex": line} for i, line in enumerate(evidence, 1)],
+        }), 202)
+        deliver("evaluate", 1, geometry_id)
+        result = assert_response(call(f"/submissions/{geometry_id}/feedback", token=student), 200)
+        assert result["status"] == expected
+        assert result["totalScore"] == (3 if expected == "GRADED" else 0)
     second = str(uuid4())
     surrendered = assert_response(call("/submissions/surrender", "POST", token=student,
                                        payload={**body, "attemptId": second, "steps": []}), 200)
