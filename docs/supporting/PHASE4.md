@@ -18,6 +18,8 @@ Two version-bound geometry proofs can also receive automatic marks. The proof fo
 
 A proof certificate is an explicitly labelled symbolic justification, alongside any explanatory writing. It is not a general French proof parser. The proof regression set includes equivalent permutations and ratios, missing premises, swapped order, false hypotheses, conflicts, changed weights, and unrelated exercise versions. It establishes coverage for these two proofs, not full-year narrative accuracy.
 
+The legacy JSONL audit file has 70 cases across 31 source exercises. All 70 contain at least one imported draft criterion, and none carries a typed rule. Its four alternative-form cases and four inconclusive cases are too sparse to establish either alternative-method accuracy or safe abstention across the programme. These counts describe the file, independently of any model score.
+
 ## Verification and operations
 
 Run `python -B -m pytest apps/phase2/tests -q` and `python -B scripts/phase1_acceptance.py --phase2 --browser` after building the Java modules and web application. The isolated acceptance harness covers acknowledgement-independent grading handlers, clarification replay, current-revision enforcement, Professor role checks and once-only mastery receipts. A Docker smoke against the actual broker complements the isolated checks.
