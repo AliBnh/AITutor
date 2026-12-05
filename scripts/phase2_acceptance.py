@@ -185,6 +185,22 @@ def practice_checks(call, student, exercise, env, teacher):
     deliver("evaluate", 1, minimum_id)
     result = assert_response(call(f"/submissions/{minimum_id}/feedback", token=student), 200)
     assert result["status"] == "GRADED" and result["totalScore"] == 4
+    distance = next(item for item in projection["items"] if item["title"] == "Rapport et distance")
+    working_id = str(uuid4())
+    working = [
+        "AM / AB = 3/12.",
+        "La projection parallèle conserve les rapports sur un segment.",
+        "Donc A′M′ = 8/4 cm.",
+        "Ainsi M′B′ = 8-2 cm.",
+    ]
+    assert_response(call("/submissions", "POST", token=student, payload={
+        "attemptId": working_id, "exerciseId": distance["id"], "exerciseVersion": distance["version"],
+        "steps": [{"lineNumber": i, "workingLatex": line} for i, line in enumerate(working, 1)],
+    }), 202)
+    deliver("evaluate", 1, working_id)
+    result = assert_response(call(f"/submissions/{working_id}/feedback", token=student), 200)
+    assert result["status"] == "GRADED" and result["totalScore"] == 4
+    assert [criterion["evidenceLines"] for criterion in result["criteria"]] == [[1], [2], [3], [4]]
     second = str(uuid4())
     surrendered = assert_response(call("/submissions/surrender", "POST", token=student,
                                        payload={**body, "attemptId": second, "steps": []}), 200)

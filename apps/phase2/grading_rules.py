@@ -8,6 +8,7 @@ import pipeline  # noqa: F401
 from typed_math_rules import verify_rule
 from grading_algebra import coefficients, exact_rational
 from grading_proofs import proof_evidence
+from grading_writing import extract, resolve_spec, verified_proof
 
 EVIDENCE = re.compile(r"crit[eè]re\s+([1-9][0-9]?)\s*:\s*(.+)", re.IGNORECASE)
 FRACTION = re.compile(r"(-?)\\(?:d?frac)\{(-?[0-9]+)\}\{([0-9]+)\}")
@@ -48,10 +49,24 @@ def verify_evidence(rule, value):
 
 def grade(criteria, steps, context=None):
     evidence = defaultdict(list)
+    writing_spec = resolve_spec(context, criteria)
+    inferred = []
+    unsupported_writing = False
     for line in steps:
-        match = EVIDENCE.fullmatch(line["working_latex"].strip())
+        working = line["working_latex"].strip()
+        match = EVIDENCE.fullmatch(working)
         if match:
             evidence[int(match[1])].append((line["line_number"], candidate(match[2])))
+        else:
+            attributed = extract(writing_spec, working)
+            if attributed:
+                number, value = attributed
+                inferred.append((number, line["line_number"], candidate(value)))
+            elif working:
+                unsupported_writing = True
+    if not unsupported_writing:
+        for number, line_number, value in inferred:
+            evidence[number].append((line_number, value))
     results = []
     established = {}
     for criterion in criteria:
@@ -67,7 +82,8 @@ def grade(criteria, steps, context=None):
         verdicts = {verifier(rule, value) for _, value in entries} if rule else set()
         if verdicts == {"PASS"}:
             outcome, explanation = "EQUIVALENT", "Le résultat indiqué est équivalent au résultat attendu."
-        elif rule is None and proof_evidence(context, criteria, criterion, entries, established):
+        elif rule is None and (proof_evidence(context, criteria, criterion, entries, established)
+                               or verified_proof(writing_spec, criterion["step_number"], entries)):
             outcome, explanation = "EQUIVALENT", "Les hypothèses et l’étape de démonstration ont été vérifiées."
         elif verdicts == {"FAIL"}:
             outcome, explanation = "NOT_EQUIVALENT", "Le résultat indiqué diffère du résultat attendu. Vérifiez le calcul."
