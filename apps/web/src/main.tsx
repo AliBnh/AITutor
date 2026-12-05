@@ -4,6 +4,7 @@ import {
   BrowserRouter,
   Link,
   Navigate,
+  NavLink,
   Outlet,
   Route,
   Routes,
@@ -11,6 +12,7 @@ import {
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { useAuthStore } from "./session";
+import { Landing } from "./landing";
 import "./i18n";
 import "./style.css";
 
@@ -19,6 +21,9 @@ const AuthPage = lazy(() =>
 );
 const AccountPage = lazy(() =>
   import("./pages").then((module) => ({ default: module.AccountPage })),
+);
+const ManagementPage = lazy(() =>
+  import("./management").then((module) => ({ default: module.ManagementPage })),
 );
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, gcTime: 300_000, retry: 1 } },
@@ -41,6 +46,7 @@ function Guard({
 
 function Layout() {
   const { t } = useTranslation();
+  const user = useAuthStore((state) => state.user);
   const [online, setOnline] = useState(navigator.onLine);
   useEffect(() => {
     void useAuthStore.getState().refreshToken();
@@ -57,13 +63,36 @@ function Layout() {
   }, []);
   return (
     <>
-      <header>
+      <a className="skip-link" href="#main-content">
+        Aller au contenu
+      </a>
+      <header className="site-header">
         <Link to="/" className="brand">
-          <img src="/mark.svg" alt="" />
+          <span aria-hidden className="brand-symbol">
+            ƒ
+          </span>
           AITutor
         </Link>
+        <nav aria-label="Navigation principale">
+          {user ? (
+            <>
+              <NavLink to="/espace">Mon espace</NavLink>
+              <NavLink to="/programme">Programme</NavLink>
+              {user.roles.some(
+                (role) => role === "ADMIN" || role === "PROFESSOR",
+              ) && <NavLink to="/gestion">Gestion</NavLink>}
+            </>
+          ) : (
+            <>
+              <NavLink to="/connexion">Connexion</NavLink>
+              <NavLink className="button" to="/inscription">
+                Créer un compte
+              </NavLink>
+            </>
+          )}
+        </nav>
       </header>
-      <main>
+      <main id="main-content">
         {online ? (
           <Suspense fallback={<p role="status">{t("loading")}</p>}>
             <Outlet />
@@ -93,7 +122,7 @@ createRoot(root).render(
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route index element={<Navigate to="/connexion" replace />} />
+          <Route index element={<Landing />} />
           <Route
             path="connexion"
             element={
@@ -115,6 +144,14 @@ createRoot(root).render(
             element={
               <Guard privatePage>
                 <AccountPage />
+              </Guard>
+            }
+          />
+          <Route
+            path="gestion"
+            element={
+              <Guard privatePage>
+                <ManagementPage />
               </Guard>
             }
           />

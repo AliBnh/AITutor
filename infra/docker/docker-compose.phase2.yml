@@ -21,17 +21,42 @@ services:
     environment:
       AITUTOR_CURRICULUM_URL: http://curriculum-service:8082
       AITUTOR_CONTENT_URL: http://content-service:8083
+      AITUTOR_PRACTICE_URL: http://practice-service:8085
     depends_on:
       curriculum-service:
         condition: service_started
       content-service:
         condition: service_started
+      practice-service:
+        condition: service_healthy
   curriculum-service:
     <<: *phase2
     command: [uvicorn, "curriculum:app", --host, 0.0.0.0, --port, "8082", --no-access-log]
   content-service:
     <<: *phase2
     command: [uvicorn, "content:app", --host, 0.0.0.0, --port, "8083", --no-access-log]
+  practice-service:
+    <<: *phase2
+    image: aitutor-practice:dev
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.practice
+    environment:
+      AITUTOR_DB_HOST: postgres
+      AITUTOR_DB_USER: aitutor
+      AITUTOR_DB_NAME: ${AITUTOR_DB_NAME:-aitutor}
+      AITUTOR_DB_PASSWORD: ${AITUTOR_DB_PASSWORD:?required}
+      AITUTOR_USER_URL: http://user-service:8081
+      AITUTOR_INTERNAL_KEY: ${AITUTOR_INTERNAL_KEY:?required}
+      AITUTOR_REDIS_URL: redis://redis:6379
+      AITUTOR_RAG_URL: http://rag-service:8084
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    command: [uvicorn, "practice:app", --host, 0.0.0.0, --port, "8085", --no-access-log]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8085/openapi.json', timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
   catalogue-seed:
     <<: *phase2
     profiles: [seed]

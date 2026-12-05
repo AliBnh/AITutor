@@ -1,0 +1,161 @@
+openapi: 3.1.0
+info:
+  title: AITutor Practice
+  version: 1.0.0
+servers:
+  - url: /api/v1
+security:
+  - bearer: []
+paths:
+  /submissions:
+    post:
+      summary: Record ordered working for an authenticated student
+      requestBody:
+        $ref: '#/components/requestBodies/Attempt'
+      responses:
+        '202':
+          description: Working durably recorded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        '409':
+          description: Attempt already closed with different inputs, or exercise version changed
+        '422':
+          description: Working is empty, malformed, or out of order
+  /submissions/surrender:
+    post:
+      summary: Record explicit surrender, optionally preserving working
+      requestBody:
+        $ref: '#/components/requestBodies/Attempt'
+      responses:
+        '200':
+          description: Surrender recorded without grading
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Receipt'
+        '409':
+          description: Attempt already closed with different inputs, or exercise version changed
+  /submissions/{attemptId}/solution:
+    parameters:
+      - in: path
+        name: attemptId
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      summary: Read the pinned worked solution for an owned closed attempt
+      responses:
+        '200':
+          description: Worked solution
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [solutionLatex]
+                properties:
+                  solutionLatex: {type: string}
+        '404':
+          description: Solution unavailable or caller does not own a closed attempt
+  /exercises/{exerciseId}/hints/next:
+    parameters:
+      - in: path
+        name: exerciseId
+        required: true
+        schema: {type: string, format: uuid}
+    post:
+      summary: Issue the next progressive hint or replay the same successful request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [attemptId, exerciseVersion, expectedLevel]
+              properties:
+                attemptId: {type: string, format: uuid}
+                exerciseVersion: {type: integer, minimum: 1}
+                expectedLevel: {type: integer, minimum: 0, maximum: 3}
+      responses:
+        '200':
+          description: A concept, method, or first-step hint
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [hintLatex, level]
+                properties:
+                  hintLatex: {type: string}
+                  level: {type: integer, minimum: 1, maximum: 3}
+        '409':
+          description: Hint schedule or revision conflict
+        '422':
+          description: Outside curriculum, insufficient context, or withheld context
+        '503':
+          description: Tutor or a dependency is temporarily unavailable
+  /tutor/concept:
+    post:
+      summary: Find a reviewed concept explanation in the current skill
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [skillId, question]
+              properties:
+                skillId: {type: string, format: uuid}
+                question: {type: string, minLength: 3, maxLength: 500}
+      responses:
+        '200':
+          description: Reviewed concept summary
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [conceptLatex]
+                properties:
+                  conceptLatex: {type: string}
+        '422':
+          description: Outside curriculum, insufficient context, or withheld context
+        '503':
+          description: Local retrieval is temporarily unavailable
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer, bearerFormat: JWT}
+  requestBodies:
+    Attempt:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Attempt'
+  schemas:
+    Attempt:
+      type: object
+      additionalProperties: false
+      required: [attemptId, exerciseId, exerciseVersion, steps]
+      properties:
+        attemptId: {type: string, format: uuid}
+        exerciseId: {type: string, format: uuid}
+        exerciseVersion: {type: integer, minimum: 1}
+        steps:
+          type: array
+          maxItems: 30
+          items:
+            type: object
+            additionalProperties: false
+            required: [lineNumber, workingLatex]
+            properties:
+              lineNumber: {type: integer, minimum: 1, maximum: 30}
+              workingLatex: {type: string, minLength: 1, maxLength: 1000}
+    Receipt:
+      type: object
+      required: [submissionId, revision, status]
+      properties:
+        submissionId: {type: string, format: uuid}
+        revision: {type: integer, minimum: 1}
+        status:
+          enum: [SUBMITTED, PROCESSING, GRADED, FLAGGED, SURRENDERED]

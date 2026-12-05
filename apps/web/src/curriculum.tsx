@@ -1,13 +1,14 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ReactFlow, Background, type Edge, type Node } from "@xyflow/react";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { api } from "./session";
-import "@xyflow/react/dist/style.css";
+import { Practice } from "./practice";
 import "katex/dist/katex.min.css";
+
+const Prerequisites = lazy(() => import("./prerequisites"));
 
 type Skill = { id: string; code: string; name: string; inProgram: boolean };
 type Chapter = { id: string; title: string; semester: number; skills: Skill[] };
@@ -18,14 +19,10 @@ type Course = {
 };
 type Exercise = {
   id: string;
+  version: number;
   title: string;
   statementLatex: string;
   difficulty: string;
-};
-type Graph = {
-  root: string;
-  adjacency: Record<string, string[]>;
-  components: string[][];
 };
 type Rubric = {
   totalPoints: number;
@@ -46,6 +43,53 @@ function MathContent({ children }: { children: string }) {
         {children}
       </ReactMarkdown>
     </div>
+  );
+}
+
+function ConceptHelp({ skillId }: { skillId: string }) {
+  const [question, setQuestion] = useState("");
+  const [answer, setAnswer] = useState("");
+  const [isPending, setPending] = useState(false);
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        setPending(true);
+        setAnswer("");
+        void api
+          .post<{ conceptLatex: string }>(
+            "/tutor/concept",
+            {
+              skillId,
+              question,
+            },
+            { timeout: 50000 },
+          )
+          .then(({ data }) => setAnswer(data.conceptLatex))
+          .catch(() =>
+            setAnswer("Le tuteur n’a pas trouvé de réponse dans ce cours."),
+          )
+          .finally(() => setPending(false));
+      }}
+    >
+      <label htmlFor="concept-question">Question sur ce cours</label>
+      <input
+        id="concept-question"
+        value={question}
+        minLength={3}
+        maxLength={500}
+        onChange={(event) => setQuestion(event.target.value)}
+        required
+      />
+      <button type="submit" disabled={question.trim().length < 3 || isPending}>
+        Demander une explication
+      </button>
+      <div aria-live="polite">
+        {isPending
+          ? "Recherche dans le programme…"
+          : answer && <MathContent>{answer}</MathContent>}
+      </div>
+    </form>
   );
 }
 
@@ -105,9 +149,27 @@ export function CurriculumPage() {
     queryFn: () => load<Chapter[]>("/curriculum/chapters"),
   });
   const [includeOutside, setIncludeOutside] = useState(false);
+  const [search, setSearch] = useState("");
+  const matching = chapters.data?.filter((chapter) =>
+    [chapter.title, ...chapter.skills.map((skill) => skill.name)].some((name) =>
+      name
+        .toLocaleLowerCase("fr")
+        .includes(search.trim().toLocaleLowerCase("fr")),
+    ),
+  );
   return (
     <section className="catalogue">
+      <p className="eyebrow">Tronc commun · Sciences BIOF</p>
       <h1>Programme de mathématiques</h1>
+      <label className="catalogue-search">
+        Rechercher un chapitre
+        <input
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Ex. Polynômes"
+        />
+      </label>
       <label className="scope-option">
         <input
           type="checkbox"
@@ -117,67 +179,14 @@ export function CurriculumPage() {
         Afficher les compétences hors programme
       </label>
       <Status failed={chapters.isError} loading={chapters.isPending} />
-      {chapters.data?.map((chapter) => (
+      {matching?.length === 0 && <p role="status">Aucun chapitre trouvé.</p>}
+      {matching?.map((chapter) => (
         <details key={chapter.id} className="chapter">
           <summary>{chapter.title}</summary>
           <ChapterSkills chapter={chapter} includeOutside={includeOutside} />
         </details>
       ))}
     </section>
-  );
-}
-
-function Prerequisites({
-  id,
-  names,
-}: {
-  id: string;
-  names: Map<string, string>;
-}) {
-  const graph = useQuery({
-    queryKey: ["graph", id],
-    queryFn: () => load<Graph>(`/curriculum/skills/${id}/prerequisites`),
-  });
-  const data = graph.data;
-  if (!data) return <Status failed={graph.isError} loading={graph.isPending} />;
-  const nodes: Node[] = [];
-  const edges: Edge[] = [];
-  data.components.forEach((group, column) =>
-    group.forEach((node, row) => {
-      nodes.push({
-        id: node,
-        position: { x: column * 220, y: row * 100 },
-        data: { label: names.get(node) ?? "Compétence" },
-        style: { width: 180, borderColor: node === id ? "#39695b" : "#82948c" },
-      });
-      for (const target of data.adjacency[node] ?? []) {
-        edges.push({ id: `${node}-${target}`, source: node, target });
-      }
-    }),
-  );
-  return (
-    <>
-      <div className="graph" aria-label="Graphe des prérequis">
-        <ReactFlow nodes={nodes} edges={edges} fitView nodesDraggable={false}>
-          <Background />
-        </ReactFlow>
-      </div>
-      {nodes.length === 1 && edges.length === 0 && (
-        <p>Aucun prérequis renseigné.</p>
-      )}
-      <ul>
-        {Object.entries(data.adjacency)
-          .filter(([, targets]) => targets.length > 0)
-          .map(([studentSkill, targets]) => (
-            <li key={studentSkill}>
-              {names.get(studentSkill) ?? "Compétence"} →{" "}
-              {targets
-                .map((target) => names.get(target) ?? "Compétence")
-                .join(", ")}
-            </li>
-          ))}
-      </ul>
-    </>
   );
 }
 
@@ -280,6 +289,7 @@ export function SkillPage() {
               {course.data && (
                 <>
                   <MathContent>{course.data.conceptSummaryLatex}</MathContent>
+                  <ConceptHelp key={id} skillId={id} />
                   {course.data.keyTheoremsLatex && (
                     <details>
                       <summary>Théorèmes</summary>
@@ -302,10 +312,12 @@ export function SkillPage() {
             <ExerciseList key={id} skill={skill.code} />
           )}
           {section === "Prérequis" && (
-            <Prerequisites
-              id={id}
-              names={new Map(skills.map((item) => [item.id, item.name]))}
-            />
+            <Suspense fallback={<p role="status">Chargement du graphe…</p>}>
+              <Prerequisites
+                id={id}
+                names={new Map(skills.map((item) => [item.id, item.name]))}
+              />
+            </Suspense>
           )}
         </>
       )}
@@ -331,19 +343,32 @@ export function ExercisePage() {
       {exercise.data && (
         <>
           <h1>{exercise.data.title}</h1>
-          <MathContent>{exercise.data.statementLatex}</MathContent>
-          <h2>Barème</h2>
-          <Status failed={rubric.isError} loading={rubric.isPending} />
-          {rubric.data && (
-            <>
-              <p>Total : {rubric.data.totalPoints} points</p>
-              <ol>
-                {rubric.data.steps.map((step) => (
-                  <li key={step.stepNumber}>{step.allocatedPoints} points</li>
-                ))}
-              </ol>
-            </>
-          )}
+          <div className="practice-layout">
+            <div>
+              <MathContent>{exercise.data.statementLatex}</MathContent>
+              <h2>Barème</h2>
+              <Status failed={rubric.isError} loading={rubric.isPending} />
+              {rubric.data && (
+                <>
+                  <p>Total : {rubric.data.totalPoints} points</p>
+                  <ol>
+                    {rubric.data.steps.map((step) => (
+                      <li key={step.stepNumber}>
+                        {step.allocatedPoints}{" "}
+                        {step.allocatedPoints === 1 ? "point" : "points"}
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              )}
+            </div>
+            <Practice
+              key={id + ":" + exercise.data.version}
+              exerciseId={id}
+              version={exercise.data.version}
+              renderMath={(value) => <MathContent>{value}</MathContent>}
+            />
+          </div>
         </>
       )}
     </section>
