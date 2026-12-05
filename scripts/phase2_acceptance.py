@@ -163,9 +163,10 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
     assert_response(call("/admin/users", "POST", token=admin,
                          payload={**account(teacher_email), "roles":["PROFESSOR"]}), 201)
     teacher = login(teacher_email)
-    catalogue = assert_response(call("/content/exercises", token=student), 200)
-    practice_checks(call, student, catalogue["items"][0], env)
-    # The isolated runner may reach both suites in one gateway rate-limit window.
+    practice_student = assert_response(call("/auth/register", "POST",
+        payload=account("phase3-practice@example.test")), 201)["accessToken"]
+    catalogue = assert_response(call("/content/exercises", token=practice_student), 200)
+    practice_checks(call, practice_student, catalogue["items"][0], env)
     reset_limit()
     chapters = assert_response(call("/curriculum/chapters", token=student), 200)
     assert [row["orderIndex"] for row in chapters] == list(range(1,16))
