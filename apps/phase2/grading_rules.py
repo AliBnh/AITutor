@@ -1,0 +1,78 @@
+"""Apply the curated exact rule vocabulary to explicitly attributed evidence."""
+from collections import defaultdict
+from decimal import Decimal
+import json
+import re
+
+import pipeline  # noqa: F401
+from typed_math_rules import verify_rule
+from grading_algebra import coefficients, exact_rational
+
+EVIDENCE = re.compile(r"crit[eè]re\s+([1-9][0-9]?)\s*:\s*(.+)", re.IGNORECASE)
+FRACTION = re.compile(r"(-?)\\(?:d?frac)\{(-?[0-9]+)\}\{([0-9]+)\}")
+
+
+def candidate(raw):
+    value = raw.strip().removeprefix("$").removesuffix("$").strip().replace("−", "-")
+    fraction = FRACTION.fullmatch(value)
+    if fraction:
+        sign, numerator, denominator = fraction.groups()
+        return f"{int(sign + '1') * int(numerator)}/{denominator}"
+    if value.startswith(("[", "{")):
+        try:
+            parsed = json.loads(value, parse_float=str, parse_int=str)
+            if isinstance(parsed, dict) and parsed.get("sign") in ("-1", "0", "1"):
+                parsed["sign"] = int(parsed["sign"])
+            return parsed
+        except ValueError:
+            return None
+    return value
+
+
+def symbolic_rational(rule, value):
+    try:
+        return ("PASS" if exact_rational(value) == exact_rational(rule["expected"]) else "FAIL")
+    except (TypeError, ValueError, KeyError, ZeroDivisionError):
+        return "INCONCLUSIVE"
+
+
+def verify_evidence(rule, value):
+    if rule.get("operation") in {"polynomial", "polynomial_product"} and isinstance(value, str):
+        try:
+            value = [str(term) for term in coefficients(value)]
+        except (ValueError, ZeroDivisionError):
+            return "INCONCLUSIVE"
+    return verify_rule(rule, value)
+
+
+def grade(criteria, steps):
+    evidence = defaultdict(list)
+    for line in steps:
+        match = EVIDENCE.fullmatch(line["working_latex"].strip())
+        if match:
+            evidence[int(match[1])].append((line["line_number"], candidate(match[2])))
+    results = []
+    for criterion in criteria:
+        entries = evidence[criterion["step_number"]]
+        try:
+            rule = json.loads(criterion["sympy_validation_rule"] or "null")
+        except ValueError:
+            rule = None
+        if not isinstance(rule, dict):
+            rule = None
+        sympy = rule is not None and rule.get("operation") == "rational"
+        verifier = symbolic_rational if sympy else verify_evidence
+        verdicts = {verifier(rule, value) for _, value in entries} if rule else set()
+        if verdicts == {"PASS"}:
+            outcome, explanation = "EQUIVALENT", "Le résultat indiqué est équivalent au résultat attendu."
+        elif verdicts == {"FAIL"}:
+            outcome, explanation = "NOT_EQUIVALENT", "Le résultat indiqué diffère du résultat attendu. Vérifiez le calcul."
+        else:
+            outcome = "INCONCLUSIVE"
+            explanation = ("Précisez le résultat associé à ce critère et indiquez votre raisonnement."
+                           if rule else "Ce critère demande une vérification du raisonnement.")
+        results.append({**criterion, "score": criterion["allocated_points"] if outcome == "EQUIVALENT" else Decimal(0),
+                        "outcome": outcome, "explanation": explanation, "category": None,
+                        "lines": [line for line, _ in entries],
+                        "sympy_verified": sympy and outcome in ("EQUIVALENT", "NOT_EQUIVALENT")})
+    return results
