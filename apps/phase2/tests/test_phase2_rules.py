@@ -6,7 +6,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from content import Exercise, QUADRATIC_GUIDANCE, math_outcome
 from graph import advanced_unlocked, prerequisite_graph
-from rag import OUTSIDE, Retrieval, normalize, search
+from rag import OUTSIDE, Retrieval, dense_candidates, normalize, search
+from deliver_publication_outbox import point_id
 from compile_curated import BASE, compile_chapter
 
 
@@ -62,3 +63,26 @@ def test_retrieval_ignores_stale_payload_and_distinguishes_scope():
     assert search(body, rows, [stale], lambda *_: [1.0]) == []
     fresh = SimpleNamespace(payload={"content_id":"one","version":2},score=.99)
     assert search(body,rows,[fresh],lambda *_:[1.0])[0]["version"] == 2
+
+
+def test_dense_limit_is_applied_after_skill_and_version_filter():
+    from qdrant_client import QdrantClient, models
+
+    client = QdrantClient(":memory:")
+    try:
+        client.create_collection("test", vectors_config=models.VectorParams(
+            size=2, distance=models.Distance.COSINE))
+        indexed = [
+            (f"other-{index}", 1, [1.0, 0.0]) for index in range(35)
+        ] + [("eligible", 1, [1.0, 0.0]), ("eligible", 2, [0.8, 0.6])]
+        client.upsert("test", [
+            models.PointStruct(id=point_id(identifier, version), vector=vector, payload={
+                "content_id": identifier, "version": version, "track": "TRONC_COMMUN_BIOF",
+                "in_program": True, "publication_state": "PUBLISHED",
+            })
+            for identifier, version, vector in indexed
+        ])
+        hits = dense_candidates([{"public_id": "eligible", "version": 2}], client, [1, 0], "test")
+        assert [hit.id for hit in hits] == [point_id("eligible", 2)]
+    finally:
+        client.close()
