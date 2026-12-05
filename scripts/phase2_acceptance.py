@@ -137,11 +137,11 @@ def exercise(version, b):
             "quadratic": {"observations": [["0","2"],["1","4"],["-1","6"]], "coefficients": ["3",b,"2"]}}
 
 
-def ask(env, query, skill=None, authenticated=True):
+def ask(env, query, skill=None, authenticated=True, **options):
     headers = {"Content-Type": "application/json"}
     if authenticated:
         headers["X-AITutor-Internal"] = env["AITUTOR_INTERNAL_KEY"]
-    body = json.dumps({"query":query, "filters":{"skill_code":skill}}).encode()
+    body = json.dumps({"query":query, "filters":{"skill_code":skill}, **options}).encode()
     try:
         answer = urlopen(Request(env["AITUTOR_RAG_URL"] + "/internal/rag/retrieve",
                                  headers=headers, data=body, method="POST"), timeout=160)
@@ -184,10 +184,19 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
     withheld = assert_response(call("/tutor/concept", "POST", token=student,
         payload={"skillId": seven, "question": "Contacter student@example.test"}), 422)
     assert withheld["error"] == "context_withheld"
+    concept = assert_response(call("/tutor/concept", "POST", token=student,
+        payload={"skillId": seven, "question": "Déterminer les coefficients d’un polynôme du second degré"}), 200)
+    assert len(concept["conceptLatex"]) > 50
     chapter = chapters[6]["id"]
     page = assert_response(call("/content/exercises?skill=CH7_POLYNOMIALS&limit=1", token=student), 200)
     sample = page["items"][0]["id"]
     assert page["hasMore"]
+    anchored = assert_response(ask(env, "Étudier cet exercice", "CH7_POLYNOMIALS",
+                                   mode="lexical", anchor=sample), 200)
+    assert anchored["items"][0]["id"] == sample
+    refused = assert_response(ask(env, "Étudier cet exercice", "CH6_LINE_PLANE",
+                                  mode="lexical", anchor=sample), 200)
+    assert refused == {"status": "INSUFFICIENT_CONTEXT", "items": []}
     rubric = assert_response(call(f"/content/exercises/{sample}/rubric", token=student), 200)
     assert all(set(step) == {"stepNumber", "allocatedPoints"} for step in rubric["steps"])
     assert sum(item["allocatedPoints"] for item in rubric["steps"]) == rubric["totalPoints"]

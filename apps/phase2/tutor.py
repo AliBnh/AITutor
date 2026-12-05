@@ -102,7 +102,8 @@ def retrieve_context(state: TutorState):
         raise HTTPException(422, "context_withheld")
     context = context[:750]
     retrieval = request_json(os.environ["AITUTOR_RAG_URL"] + "/internal/rag/retrieve",
-                             {"query": context, "filters": {"skill_code": state["exercise"]["skill"]}},
+                             {"query": context, "filters": {"skill_code": state["exercise"]["skill"]},
+                              "mode": "lexical", "anchor": state["exercise"].get("public_id")},
                              {"X-AITutor-Internal": os.environ["AITUTOR_INTERNAL_KEY"]}, 35)
     if retrieval["status"] == "OUT_OF_PROGRAM":
         raise HTTPException(422, "out_of_program")
@@ -203,7 +204,7 @@ def mount_hints(app, student):
     def next_hint(exercise_id: UUID, body: HintRequest, actor=Depends(student)):
         params = {"exercise": exercise_id, "attempt": body.attemptId}
         with engine().connect() as db:
-            exercise = one(db, """SELECT e.id,e.version,e.statement_latex,
+            exercise = one(db, """SELECT e.id,e.version,e.statement_latex,CAST(e.public_id AS text) AS public_id,
                 (SELECT min(s.code) FROM content.exercise_skills es
                     JOIN curriculum.skills s ON s.id=es.skill_id WHERE es.exercise_id=e.id) AS skill
                 FROM content.eligible_tc_exercises e WHERE e.public_id=:exercise

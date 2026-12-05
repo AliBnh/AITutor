@@ -6,6 +6,7 @@ import math
 import os
 import re
 import unicodedata
+from typing import Literal
 from uuid import UUID
 
 from fastapi import FastAPI, Header, HTTPException
@@ -49,6 +50,8 @@ class Retrieval(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     query: str = Field(min_length=1, max_length=1000)
     filters: Filters = Field(default_factory=Filters)
+    mode: Literal["hybrid", "lexical"] = "hybrid"
+    anchor: UUID | None = None
 
 
 @lru_cache
@@ -173,6 +176,18 @@ def retrieve(body: Retrieval, internal: str = Header(default="", alias="X-AITuto
             documents = candidates(db, body.filters)
         if not documents:
             return {"status": "INSUFFICIENT_CONTEXT", "items": []}
+        if body.mode == "lexical":
+            catalogue = {str(row["public_id"]): row for row in documents}
+            selected = sparse_rank(body.query, catalogue)
+            if body.anchor is not None:
+                anchor = str(body.anchor)
+                if anchor not in catalogue:
+                    return {"status": "INSUFFICIENT_CONTEXT", "items": []}
+                selected = [anchor, *(key for key in selected if key != anchor)]
+            return {"status": "OK" if selected else "INSUFFICIENT_CONTEXT", "items": [
+                {"id": row["public_id"], "version": row["version"], "statementLatex": row["statement_latex"]}
+                for row in (catalogue[key] for key in selected[:5])
+            ]}
         vector = next(embedder().query_embed(body.query)).tolist()
         hits = dense_candidates(documents, qdrant(), vector, collection())
         found = search(body, documents, hits, model_scores)

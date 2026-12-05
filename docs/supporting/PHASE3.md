@@ -4,7 +4,7 @@ The French exercise page captures ordered LaTeX working, offers three progressiv
 
 The practice service uses the existing identity check. The caller supplies an attempt UUID as its terminal request identity. A retry must carry the same exercise version, action, and normalized working. Concurrent terminal requests for that UUID are serialized in PostgreSQL. Hint state is separate, versioned, scoped to the student and attempt, and expires after 24 hours.
 
-Reviewed content hints take priority. Migration V9 records review for an exercise and hint at a specific exercise version. Unreviewed imported hints are ineligible by default. Missing hints go through local curriculum retrieval followed by structured Groq selection from chapter-specific scaffolds. The provider receives curated exercise text and candidate teaching prompts. Free-form concept questions stay in local retrieval and return an existing reviewed course explanation when grounded.
+Reviewed content hints take priority. Migration V9 records review for an exercise and hint at a specific exercise version. Unreviewed imported hints are ineligible by default. Missing hints use lexical retrieval scoped to the current eligible exercise and skill, followed by structured Groq selection from chapter-specific scaffolds. The provider receives curated exercise text and candidate teaching prompts. Free-form concept questions stay in local retrieval and return an existing reviewed course explanation when grounded. Phase 2 callers continue to use hybrid retrieval by default.
 
 ## Run and verify
 
