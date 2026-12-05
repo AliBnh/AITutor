@@ -21,6 +21,12 @@ MIDPOINT = {
     "rubric_version": "draft-v0",
     "statement_latex": "A et B se projettent sur une droite d en A′ et B′ distincts, selon une même direction autorisée. I est le milieu de [AB]. Prouver que son projeté est le milieu de [A′B′].",
 }
+MINIMUM = {
+    "import_key": "curated-P04-08",
+    "exercise_version": 1,
+    "rubric_version": "draft-v0",
+    "statement_latex": "Dans un repère orthonormé, M=(2,5) et d est l’axe horizontal. Montrer que la distance de M à un point P quelconque de d est au moins 5, avec égalité pour un seul P.",
+}
 
 
 def rubric(*guidance):
@@ -40,6 +46,13 @@ MIDPOINT_RUBRIC = rubric(
     "Le point du segment situé à la moitié de sa longueur est son milieu.",
 )
 MIDPOINT_RUBRIC[0]["sympy_validation_rule"] = '{"operation":"rational","expected":"1/2"}'
+MINIMUM_RUBRIC = rubric(
+    "Pied orthogonal",
+    "Pour P≠H, Pythagore donne MP²=MH²+HP² dans le triangle rectangle.",
+    "Si P≠H alors HP²>0 et donc MP>5.",
+    "Pour P=H, MP=5 et ce cas est unique.",
+)
+MINIMUM_RUBRIC[0]["sympy_validation_rule"] = '{"operation":"rational_tuple","expected":["2","0"]}'
 PLAN_CERTIFICATE = [
     "Critère 1: {C,B,A} ∈ Q; {B,A,C} ∈ P",
     "Critère 2: C notin (AB); B != A; nonalignes(A,B,C)",
@@ -51,6 +64,12 @@ MIDPOINT_CERTIFICATE = [
     "Critère 3: I′ ∈ [A′B′]; A′I′/A′B′ = (3-1)/4",
     "Critère 4: milieu(I′,[A′B′]); milieu_par_rapport",
 ]
+MINIMUM_CERTIFICATE = [
+    "Critère 1: [2,0]",
+    "Critère 2: P≠H; rectangle(MHP,H); MP²=HP²+25",
+    "Critère 3: MP>5; HP²>0; P≠H",
+    "Critère 4: MH=5; MP=MH; P=H; minimum_unique(H)",
+]
 
 
 def evaluate(context, rules, evidence):
@@ -60,6 +79,7 @@ def evaluate(context, rules, evidence):
 @pytest.mark.parametrize("context,rules,proof", [
     (PLAN, PLAN_RUBRIC, PLAN_CERTIFICATE),
     (MIDPOINT, MIDPOINT_RUBRIC, MIDPOINT_CERTIFICATE),
+    (MINIMUM, MINIMUM_RUBRIC, MINIMUM_CERTIFICATE),
 ])
 def test_valid_proof_awards_each_mark(context, rules, proof):
     results = evaluate(context, rules, proof)
@@ -98,3 +118,11 @@ def test_changed_rubric_weight_or_wrong_ratio_never_finalizes_the_proof():
     wrong = [*MIDPOINT_CERTIFICATE[:2], "Critère 3: I' in [A'B']; A'I'/A'B'=3/4", MIDPOINT_CERTIFICATE[3]]
     assert [r["outcome"] for r in evaluate(MIDPOINT, MIDPOINT_RUBRIC, wrong)] == [
         "EQUIVALENT", "EQUIVALENT", "INCONCLUSIVE", "INCONCLUSIVE"]
+
+
+def test_minimum_requires_the_off_foot_case_and_a_strict_inequality():
+    evidence = list(MINIMUM_CERTIFICATE)
+    evidence[2] = "Critère 3: P=H; HP²>0; MP>5"
+    assert [r["outcome"] for r in evaluate(MINIMUM, MINIMUM_RUBRIC, evidence)] == [
+        "EQUIVALENT", "EQUIVALENT", "INCONCLUSIVE", "INCONCLUSIVE"]
+    assert not any(r["score"] for r in evaluate(MINIMUM, MINIMUM_RUBRIC, [evidence[-1]]))

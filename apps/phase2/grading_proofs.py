@@ -8,6 +8,7 @@ from grading_algebra import exact_rational
 
 PLAN_STATEMENT = "A et B sont distincts; C n’est pas sur (AB). Un plan P contient (AB) et C. Un plan Q contient A, B et C. Montrer que P=Q."
 MIDPOINT_STATEMENT = "A et B se projettent sur une droite d en A′ et B′ distincts, selon une même direction autorisée. I est le milieu de [AB]. Prouver que son projeté est le milieu de [A′B′]."
+MINIMUM_STATEMENT = "Dans un repère orthonormé, M=(2,5) et d est l’axe horizontal. Montrer que la distance de M à un point P quelconque de d est au moins 5, avec égalité pour un seul P."
 PLAN_RULES = {
     1: ("A et B appartiennent à P puisque (AB) y est incluse, et C appartient à P. Q contient les trois par hypothèse.", ()),
     2: ("C est extérieur à (AB), donc A,B,C ne sont pas alignés.", ()),
@@ -18,12 +19,18 @@ MIDPOINT_RULES = {
     3: ("A′I′/A′B′=AI/AB et I′ appartient au segment.", (1, 2)),
     4: ("Le point du segment situé à la moitié de sa longueur est son milieu.", (3,)),
 }
+MINIMUM_RULES = {
+    2: ("Pour P≠H, Pythagore donne MP²=MH²+HP² dans le triangle rectangle.", (1,)),
+    3: ("Si P≠H alors HP²>0 et donc MP>5.", (2,)),
+    4: ("Pour P=H, MP=5 et ce cas est unique.", (3,)),
+}
 
 
 def tokens(value):
     if not isinstance(value, str):
         return []
-    return re.sub(r"\s+", "", value).casefold().replace("′", "'").replace("∈", "in").split(";")
+    return (re.sub(r"\s+", "", value).casefold().replace("′", "'").replace("∈", "in")
+            .replace("≠", "!=").replace("²", "^2").split(";"))
 
 
 def plane(step, value):
@@ -61,9 +68,25 @@ def midpoint(step, value):
     return len(clauses) == 2 and set(clauses) == {"milieu_par_rapport", "milieu(i',[a'b'])"}
 
 
+def minimum(step, value):
+    clauses = tokens(value)
+    if step == 2:
+        branches = ({"p!=h", "rectangle(mhp,h)", f"mp^2={term}"} for term in (
+            "mh^2+hp^2", "hp^2+mh^2", "25+hp^2", "hp^2+25"))
+        return len(clauses) == 3 and any(set(clauses) == branch for branch in branches)
+    if step == 3:
+        return len(clauses) == 3 and set(clauses) == {"p!=h", "hp^2>0", "mp>5"}
+    return len(clauses) == 4 and set(clauses) == {"p=h", "mp=mh", "mh=5", "minimum_unique(h)"}
+
+
 PROOFS = {
     "curated-G14-01": (PLAN_STATEMENT, PLAN_RULES, plane, 3),
     "curated-P04-05": (MIDPOINT_STATEMENT, MIDPOINT_RULES, midpoint, 4),
+    "curated-P04-08": (MINIMUM_STATEMENT, MINIMUM_RULES, minimum, 4),
+}
+FIRST_RULES = {
+    midpoint: ("Rapport AI/AB", {"operation": "rational", "expected": "1/2"}),
+    minimum: ("Pied orthogonal", {"operation": "rational_tuple", "expected": ["2", "0"]}),
 }
 
 
@@ -80,13 +103,14 @@ def proof_evidence(context, criteria, criterion, entries, established):
            or indexed[number].get("sympy_validation_rule")
            for number, (expected, _) in rules.items()):
         return False
-    if check is midpoint:
+    if check in FIRST_RULES:
+        guidance, rule = FIRST_RULES[check]
         first = indexed.get(1, {})
-        if (first.get("scoring_guidance") != "Rapport AI/AB"
+        if (first.get("scoring_guidance") != guidance
                 or first.get("allocated_points") != Decimal(1)):
             return False
         try:
-            if json.loads(first.get("sympy_validation_rule") or "null") != {"operation": "rational", "expected": "1/2"}:
+            if json.loads(first.get("sympy_validation_rule") or "null") != rule:
                 return False
         except (TypeError, ValueError):
             return False

@@ -169,6 +169,22 @@ def practice_checks(call, student, exercise, env, teacher):
         result = assert_response(call(f"/submissions/{geometry_id}/feedback", token=student), 200)
         assert result["status"] == expected
         assert result["totalScore"] == (3 if expected == "GRADED" else 0)
+    projection = assert_response(call("/content/exercises?skill=CH4_PROJECTION", token=student), 200)
+    minimum = next(item for item in projection["items"] if item["title"] == "Projection et distance minimale")
+    minimum_id = str(uuid4())
+    evidence = [
+        "Critère 1: [2,0]",
+        "Critère 2: P≠H; rectangle(MHP,H); MP²=HP²+25",
+        "Critère 3: MP>5; HP²>0; P≠H",
+        "Critère 4: MH=5; MP=MH; P=H; minimum_unique(H)",
+    ]
+    assert_response(call("/submissions", "POST", token=student, payload={
+        "attemptId": minimum_id, "exerciseId": minimum["id"], "exerciseVersion": minimum["version"],
+        "steps": [{"lineNumber": i, "workingLatex": line} for i, line in enumerate(evidence, 1)],
+    }), 202)
+    deliver("evaluate", 1, minimum_id)
+    result = assert_response(call(f"/submissions/{minimum_id}/feedback", token=student), 200)
+    assert result["status"] == "GRADED" and result["totalScore"] == 4
     second = str(uuid4())
     surrendered = assert_response(call("/submissions/surrender", "POST", token=student,
                                        payload={**body, "attemptId": second, "steps": []}), 200)
