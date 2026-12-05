@@ -10,11 +10,12 @@ from uuid import UUID
 
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
-from qdrant_client import QdrantClient
+from qdrant_client import QdrantClient, models
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 
 import pipeline  # noqa: F401
 from common import configure, engine, rows
+from deliver_publication_outbox import point_id
 from publication_storage_probe import student_filter
 
 app = FastAPI(title="AITutor curriculum retrieval")
@@ -151,6 +152,15 @@ def search(body, document_rows, dense_hits, rerank):
              "statementLatex": catalogue[key]["statement_latex"]} for key, _ in order[:5]]
 
 
+def dense_candidates(document_rows, client, vector, index_name):
+    allowed = student_filter()
+    allowed.must.append(models.HasIdCondition(has_id=[
+        point_id(row["public_id"], row["version"]) for row in document_rows
+    ]))
+    return client.query_points(index_name, query=vector, query_filter=allowed,
+                               with_payload=True, limit=30).points
+
+
 @app.post("/internal/rag/retrieve")
 def retrieve(body: Retrieval, internal: str = Header(default="", alias="X-AITutor-Internal")):
     key = os.environ["AITUTOR_INTERNAL_KEY"]
@@ -159,16 +169,16 @@ def retrieve(body: Retrieval, internal: str = Header(default="", alias="X-AITuto
     if body.filters.track != TRACK or OUTSIDE.search(normalize(body.query)):
         return {"status": "OUT_OF_PROGRAM", "items": []}
     try:
-        vector = next(embedder().query_embed(body.query)).tolist()
-        hits = qdrant().query_points(collection(), query=vector, query_filter=student_filter(),
-                                    with_payload=True, limit=30).points
         with engine().connect() as db:
-            found = search(body, candidates(db, body.filters), hits, model_scores)
-            current = []
-            for result in found:
-                eligible = lookup(db, result["id"])
-                if eligible and eligible["version"] == result["version"]:
-                    current.append(result)
+            documents = candidates(db, body.filters)
+        if not documents:
+            return {"status": "INSUFFICIENT_CONTEXT", "items": []}
+        vector = next(embedder().query_embed(body.query)).tolist()
+        hits = dense_candidates(documents, qdrant(), vector, collection())
+        found = search(body, documents, hits, model_scores)
+        with engine().connect() as db:
+            latest = {row["public_id"]: row["version"] for row in candidates(db, body.filters)}
+            current = [result for result in found if latest.get(result["id"]) == result["version"]]
     except (OSError, RuntimeError, ValueError, ResponseHandlingException, UnexpectedResponse) as exc:
         raise HTTPException(503, "dependency_unavailable") from exc
     return {"status": "OK" if current else "INSUFFICIENT_CONTEXT", "items": current}
