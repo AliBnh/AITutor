@@ -154,9 +154,27 @@ export function CurriculumPage() {
     queryFn: () => load<Chapter[]>("/curriculum/chapters"),
   });
   const [includeOutside, setIncludeOutside] = useState(false);
+  const [search, setSearch] = useState("");
+  const matching = chapters.data?.filter((chapter) =>
+    [chapter.title, ...chapter.skills.map((skill) => skill.name)].some((name) =>
+      name
+        .toLocaleLowerCase("fr")
+        .includes(search.trim().toLocaleLowerCase("fr")),
+    ),
+  );
   return (
     <section className="catalogue">
+      <p className="eyebrow">Tronc commun · Sciences BIOF</p>
       <h1>Programme de mathématiques</h1>
+      <label className="catalogue-search">
+        Rechercher un chapitre
+        <input
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Ex. Polynômes"
+        />
+      </label>
       <label className="scope-option">
         <input
           type="checkbox"
@@ -166,7 +184,8 @@ export function CurriculumPage() {
         Afficher les compétences hors programme
       </label>
       <Status failed={chapters.isError} loading={chapters.isPending} />
-      {chapters.data?.map((chapter) => (
+      {matching?.length === 0 && <p role="status">Aucun chapitre trouvé.</p>}
+      {matching?.map((chapter) => (
         <details key={chapter.id} className="chapter">
           <summary>{chapter.title}</summary>
           <ChapterSkills chapter={chapter} includeOutside={includeOutside} />
@@ -392,7 +411,8 @@ export function ExercisePage() {
                   <ol>
                     {rubric.data.steps.map((step) => (
                       <li key={step.stepNumber}>
-                        {step.allocatedPoints} points
+                        {step.allocatedPoints}{" "}
+                        {step.allocatedPoints === 1 ? "point" : "points"}
                       </li>
                     ))}
                   </ol>

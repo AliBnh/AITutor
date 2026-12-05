@@ -77,6 +77,7 @@ export function Practice({
         <>
           <button
             type="button"
+            className="secondary"
             disabled={busy || !!pendingFinish || hint?.level === 3}
             onClick={() =>
               void run(async () => {
@@ -115,6 +116,7 @@ export function Practice({
           {!confirm && (
             <button
               type="button"
+              className="secondary"
               disabled={busy || !!pendingFinish}
               onClick={() => setConfirm(true)}
             >

@@ -5,7 +5,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
-import { useAuthStore } from "./session";
+import { api, useAuthStore } from "./session";
+import { Landing } from "./landing";
 
 const credentials = z.object({
   email: z.string().email().max(255),
@@ -57,49 +58,57 @@ export function AuthPage({ create }: { create: boolean }) {
     }
   });
   return (
-    <section className="panel">
-      <h1>{t(create ? "register" : "login")}</h1>
-      <form onSubmit={submit} noValidate>
-        {create && (
-          <div className="names">
-            <label>
-              {t("firstName")}
-              <input autoComplete="given-name" {...register("firstName")} />
-            </label>
-            <label>
-              {t("lastName")}
-              <input autoComplete="family-name" {...register("lastName")} />
-            </label>
-          </div>
-        )}
-        <label>
-          {t("email")}
-          <input type="email" autoComplete="email" {...register("email")} />
-        </label>
-        <label>
-          {t("password")}
-          <input
-            type="password"
-            autoComplete={create ? "new-password" : "current-password"}
-            {...register("password")}
-          />
-        </label>
-        {create && <p className="hint">Au moins 12 caractÃ¨res.</p>}
-        {(message || Object.keys(formState.errors).length > 0) && (
-          <p className="error" role="alert">
-            {message || t("invalid")}
-          </p>
-        )}
-        <button disabled={formState.isSubmitting}>
-          {t(
-            formState.isSubmitting ? "loading" : create ? "register" : "login",
+    <div className="auth-layout">
+      <section className="panel auth-panel">
+        <p className="eyebrow">Votre espace de travail</p>
+        <h1>{t(create ? "register" : "login")}</h1>
+        <form onSubmit={submit} noValidate>
+          {create && (
+            <div className="names">
+              <label>
+                {t("firstName")}
+                <input autoComplete="given-name" {...register("firstName")} />
+              </label>
+              <label>
+                {t("lastName")}
+                <input autoComplete="family-name" {...register("lastName")} />
+              </label>
+            </div>
           )}
-        </button>
-      </form>
-      <Link to={create ? "/connexion" : "/inscription"}>
-        {t(create ? "login" : "register")}
-      </Link>
-    </section>
+          <label>
+            {t("email")}
+            <input type="email" autoComplete="email" {...register("email")} />
+          </label>
+          <label>
+            {t("password")}
+            <input
+              type="password"
+              autoComplete={create ? "new-password" : "current-password"}
+              {...register("password")}
+            />
+          </label>
+          {create && <p className="hint">Au moins 12 caractères.</p>}
+          {(message || Object.keys(formState.errors).length > 0) && (
+            <p className="error" role="alert">
+              {message || t("invalid")}
+            </p>
+          )}
+          <button disabled={formState.isSubmitting}>
+            {t(
+              formState.isSubmitting
+                ? "loading"
+                : create
+                  ? "register"
+                  : "login",
+            )}
+          </button>
+        </form>
+        <Link to={create ? "/connexion" : "/inscription"}>
+          {t(create ? "login" : "register")}
+        </Link>
+      </section>
+      <Landing compact />
+    </div>
   );
 }
 
@@ -107,20 +116,70 @@ export function AccountPage() {
   const { t } = useTranslation();
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
+  const [error, setError] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [confirm, setConfirm] = useState(false);
   return (
-    <section className="panel">
-      <h1>{t("account")}</h1>
-      <p>Bonjour {user?.firstName}.</p>
-      <p>
-        <Link to="/programme">Consulter le programme</Link>
-      </p>
-      <button
-        onClick={() =>
-          void logout().catch(() => window.alert(t("unavailable")))
-        }
-      >
-        {t("logout")}
-      </button>
+    <section className="dashboard">
+      <div className="dashboard-hero">
+        <p className="eyebrow">Votre espace de travail</p>
+        <h1>{t("account")}</h1>
+        <p>Bonjour {user?.firstName}.</p>
+        <p>Retrouvez les cours et exercices de votre programme.</p>
+        <Link className="button" to="/programme">
+          Consulter le programme
+        </Link>
+      </div>
+      <div className="profile-panel">
+        <h2>Compte</h2>
+        <p>
+          {user?.firstName} {user?.lastName}
+        </p>
+        {error && (
+          <p className="error" role="alert">
+            {t("unavailable")}
+          </p>
+        )}
+        <button
+          className="secondary"
+          onClick={() => void logout().catch(() => setError(true))}
+        >
+          {t("logout")}
+        </button>
+        <details className="account-privacy">
+          <summary>Confidentialité du compte</summary>
+          <p>La suppression anonymise le profil et ferme votre session.</p>
+          {!confirm ? (
+            <button className="secondary" onClick={() => setConfirm(true)}>
+              Supprimer mon compte
+            </button>
+          ) : (
+            <div className="hero-actions">
+              <button
+                disabled={deleting}
+                onClick={() => {
+                  setDeleting(true);
+                  setError(false);
+                  void api
+                    .delete("/users/me")
+                    .then(() => logout())
+                    .catch(() => setError(true))
+                    .finally(() => setDeleting(false));
+                }}
+              >
+                Confirmer la suppression
+              </button>
+              <button
+                className="secondary"
+                disabled={deleting}
+                onClick={() => setConfirm(false)}
+              >
+                Annuler
+              </button>
+            </div>
+          )}
+        </details>
+      </div>
     </section>
   );
 }

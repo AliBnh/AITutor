@@ -264,10 +264,10 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
     assert len(missed) <= 3, missed
     print(f"PASS: chapter-stratified retrieval recall@5 {len(cohort)-len(missed)}/{len(cohort)}; misses {missed}", flush=True)
     if browser:
-        browser_check(origin, gateway, reset_limit, student_email)
+        browser_check(origin, gateway, reset_limit, student_email, admin_email, teacher_email)
 
 
-def browser_check(origin, gateway, reset_limit, email):
+def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_email):
     from phase1_browser import serve
     from playwright.sync_api import expect, sync_playwright
     reset_limit()
@@ -306,5 +306,20 @@ def browser_check(origin, gateway, reset_limit, email):
             page.get_by_role("button", name="Abandonner", exact=True).click()
             page.get_by_role("button", name="Confirmer l’abandon").click()
             expect(page.get_by_text("Tentative abandonnée.")).to_be_visible()
+            page.goto(origin + "/gestion")
+            expect(page.get_by_text("Ce compte n’a pas accès à la gestion.")).to_be_visible()
+            for account_email, expected_option in (
+                (admin_email, "Créer un compte"),
+                (teacher_email, "Créer un chapitre"),
+            ):
+                reset_limit()
+                page = browser.new_page(viewport={"width": 1024, "height": 768})
+                page.goto(origin + "/connexion")
+                page.get_by_label("Adresse e-mail").fill(account_email)
+                page.get_by_label("Mot de passe").fill(PASSWORD)
+                page.get_by_role("button", name="Se connecter").click()
+                page.get_by_role("link", name="Gestion").click()
+                expect(page.get_by_label("Opération").locator("option").first).to_have_text(expected_option)
+                page.close()
     reset_limit()
     print("PASS: French browser course, graph, workspace, submission, solution reveal and surrender", flush=True)
