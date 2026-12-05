@@ -165,6 +165,8 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
     teacher = login(teacher_email)
     catalogue = assert_response(call("/content/exercises", token=student), 200)
     practice_checks(call, student, catalogue["items"][0], env)
+    # The isolated runner may reach both suites in one gateway rate-limit window.
+    reset_limit()
     chapters = assert_response(call("/curriculum/chapters", token=student), 200)
     assert [row["orderIndex"] for row in chapters] == list(range(1,16))
     assert_response(call("/curriculum/chapters"), 401)
