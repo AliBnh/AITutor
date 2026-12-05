@@ -9,7 +9,7 @@ permissions:
 jobs:
   phase1:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -48,3 +48,18 @@ jobs:
       - run: python -m pip install -r scripts/phase1-test-requirements.txt
       - run: python -m playwright install --with-deps chromium firefox webkit
       - run: python -B scripts/phase1_acceptance.py --browser
+      - name: Install Phase 2 server dependencies
+        run: python -m pip install -r apps/phase2/requirements.txt
+      - name: Cache local retrieval models
+        uses: actions/cache@v4
+        with:
+          path: /tmp/fastembed_cache
+          key: phase2-nomic-bge-int8-v1
+      - run: python -B -m pytest apps/phase2/tests -q
+      - run: python -B apps/phase2/provision_models.py
+        env:
+          HF_HUB_DISABLE_XET: '1'
+      - name: Verify the Phase 2 catalogue, publication and retrieval
+        run: python -B scripts/phase1_acceptance.py --phase2 --browser
+        env:
+          AITUTOR_MODELS_OFFLINE: '1'

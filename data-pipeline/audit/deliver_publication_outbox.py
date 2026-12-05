@@ -10,7 +10,7 @@ def point_id(public_id, version):
     return str(uuid5(NAMESPACE_URL, f"aitutor:exercise:{public_id}:{version}"))
 
 
-def deliver_pending(connection, client, collection, embed, batch_size=50):
+def deliver_pending(connection, client, collection, embed, batch_size=50, *, find_current=lookup):
     """Deliver a bounded batch. Call in a transaction and retry failed batches.
 
     Qdrant writes have deterministic IDs and wait for acknowledgement before
@@ -37,7 +37,7 @@ def deliver_pending(connection, client, collection, embed, batch_size=50):
         version = event["exercise_version"]
         identifier = event["public_id"]
         vector_id = point_id(identifier, version)
-        current = lookup(connection, identifier)
+        current = find_current(connection, identifier)
         if event["action"] == "UPSERT" and current and current["version"] == version:
             client.upsert(collection, points=[models.PointStruct(
                 id=vector_id, vector=embed(current["statement_latex"]),

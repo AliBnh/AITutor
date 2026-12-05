@@ -172,6 +172,9 @@ def main():
     compose = ["docker", "compose", "-p", project, "-f", str(ROOT / "infra/docker/docker-compose.test.yml")]
     logs = Path(tempfile.mkdtemp(prefix=project + "-"))
     env = dict(os.environ, AITUTOR_DB_PASSWORD=secrets.token_hex(24))
+    phase2 = "--phase2" in sys.argv
+    if phase2:
+        env["COMPOSE_PROFILES"] = "phase2"
     def docker(*args, **kwargs):
         return subprocess.run(compose + list(args), cwd=ROOT, env=env, check=True, **kwargs)
     def external_port(service, internal):
@@ -189,6 +192,9 @@ def main():
                    AITUTOR_INTERNAL_KEY=secrets.token_hex(32), AITUTOR_WEB_ORIGIN=origin,
                    AITUTOR_SECURE_COOKIE="false", USER_PORT=str(user_port), GATEWAY_PORT=str(gateway_port),
                    AITUTOR_USER_URL=user)
+        if phase2:
+            from phase2_acceptance import configure_phase2
+            configure_phase2(env, pg, external_port("qdrant", "6333"))
         admin_address = "bootstrap@example.test"
         bootstrap = dict(env, AITUTOR_BOOTSTRAP_EMAIL=admin_address, AITUTOR_BOOTSTRAP_PASSWORD=PASSWORD)
         jar = ROOT / "apps/user-service/target/user-service-0.1.0-SNAPSHOT.jar"
@@ -205,16 +211,25 @@ def main():
         migration_rows = docker("exec", "-T", "postgres", "psql", "-U", "aitutor", "-Atc",
             "SELECT string_agg(version, ',' ORDER BY installed_rank) FROM flyway_schema_history WHERE success",
             capture_output=True, text=True).stdout.strip()
-        assert migration_rows == "1,2,3,4,5,6,7", migration_rows
+        expected_versions = sorted(int(path.name.split("__", 1)[0][1:])
+                                   for path in (ROOT / "infra/migrations").glob("V*.sql"))
+        assert migration_rows == ",".join(map(str, expected_versions)), migration_rows
         legacy_role = docker("exec", "-T", "postgres", "psql", "-U", "aitutor", "-Atc",
             "SELECT r.role FROM users.account_roles r JOIN users.users u ON u.id=r.user_id "
             "WHERE u.email='legacy@example.test'", capture_output=True, text=True).stdout.strip()
         assert legacy_role == "PROFESSOR", legacy_role
-        print("PASS: clean PostgreSQL migrated through V7, preserved legacy grants and bootstrapped the Admin", flush=True)
+        print(f"PASS: PostgreSQL migrated through V{expected_versions[-1]}, preserved legacy grants and bootstrapped the Admin", flush=True)
         with ExitStack() as stack:
             wait_http(user, start(stack, logs, "user-service", env, java))
+            if phase2:
+                from phase2_acceptance import start_phase2
+                start_phase2(stack, logs, env)
             wait_http(gateway, start(stack, logs, "api-gateway", env, java))
-            fixtures(admin_address, origin, gateway, reset_limit)
+            if phase2:
+                from phase2_acceptance import phase2_checks
+                phase2_checks(env, admin_address, origin, gateway, reset_limit, browser="--browser" in sys.argv)
+            else:
+                fixtures(admin_address, origin, gateway, reset_limit)
             if "--browser" in sys.argv:
                 from phase1_browser import browser_checks
                 browser_checks(ROOT, gateway, origin, reset_limit)

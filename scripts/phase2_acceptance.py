@@ -1,0 +1,216 @@
+"""Exercise Phase 2 through Spring Gateway and isolated real stores."""
+from concurrent.futures import ThreadPoolExecutor
+import json
+import subprocess
+import sys
+import time
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+from phase1_acceptance import ROOT, PASSWORD, assert_response, port, request
+
+SERVICE = ROOT / "apps/phase2"
+GUIDANCE = (
+    "Écrire P(x)=ax²+bx+c et identifier le terme constant.",
+    "Utiliser les autres observations pour déterminer a et b.",
+    "Vérifier les trois observations et que a est non nul.",
+)
+
+
+def configure_phase2(env, pg, qdrant):
+    env["DATABASE_URL"] = f"postgresql://aitutor:{env['AITUTOR_DB_PASSWORD']}@127.0.0.1:{pg}/aitutor"
+    env["QDRANT_URL"] = f"http://127.0.0.1:{qdrant}"
+    for service in ("CURRICULUM", "CONTENT", "RAG"):
+        env[f"AITUTOR_{service}_URL"] = f"http://127.0.0.1:{port()}"
+
+
+def command(env, script, *args, timeout=180):
+    subprocess.run([sys.executable, "-B", script, *args], cwd=SERVICE, env=env, check=True, timeout=timeout)
+
+
+def drain(env):
+    command(env, "index_worker.py", "--once", timeout=800)
+
+
+def start_phase2(stack, logs, env):
+    command(env, "seed.py")
+    command(env, "seed.py")
+    for service in ("curriculum", "content", "rag"):
+        address = env[f"AITUTOR_{service.upper()}_URL"]
+        stream = stack.enter_context((logs / (service + ".log")).open("w", encoding="utf-8"))
+        process = subprocess.Popen([sys.executable, "-B", "-m", "uvicorn", service + ":app", "--host",
+                                    "127.0.0.1", "--port", address.rsplit(":", 1)[1]],
+                                   cwd=SERVICE, env=env, stdout=stream, stderr=subprocess.STDOUT)
+        def stop(proc=process):
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait()
+        stack.callback(stop)
+        for _ in range(45):
+            if process.poll() is not None:
+                raise RuntimeError(f"{service} exited unexpectedly")
+            try:
+                if request(address, "/openapi.json")[0] == 200:
+                    break
+            except (URLError, OSError):
+                pass
+            time.sleep(1)
+        else:
+            raise RuntimeError(f"{service} did not start")
+    drain(env)
+
+
+def account(email):
+    return {"email": email, "password": PASSWORD, "firstName": "Lina", "lastName": "Test"}
+
+
+def exercise(version, b):
+    return {"version": version, "title": "Polynôme défini par trois valeurs",
+            "statementLatex": "Déterminer P de degré 2 tel que P(0)=2 et P(1)=4 et P(-1)=6.",
+            "solutionLatex": "Poser P(x)=ax²+bx+c. Résoudre le système obtenu avec les trois observations. "
+                             f"On trouve a=3, b={b}, c=2. Vérifier ces coefficients dans les trois équations.",
+            "difficulty": "INTERMEDIATE", "skills": ["CH7_POLYNOMIALS"], "totalPoints": "3",
+            "criteria": [{"points": "1", "guidance": guide} for guide in GUIDANCE],
+            "quadratic": {"observations": [["0","2"],["1","4"],["-1","6"]], "coefficients": ["3",b,"2"]}}
+
+
+def ask(env, query, skill=None, authenticated=True):
+    headers = {"Content-Type": "application/json"}
+    if authenticated:
+        headers["X-AITutor-Internal"] = env["AITUTOR_INTERNAL_KEY"]
+    body = json.dumps({"query":query, "filters":{"skill_code":skill}}).encode()
+    try:
+        answer = urlopen(Request(env["AITUTOR_RAG_URL"] + "/internal/rag/retrieve",
+                                 headers=headers, data=body, method="POST"), timeout=160)
+    except HTTPError as error:
+        answer = error
+    with answer:
+        return answer.status, json.load(answer), answer.headers
+
+
+def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=False):
+    def call(path, method="GET", **kwargs):
+        return request(gateway, "/api/v1" + path, method, **kwargs)
+    student_email = "phase2-student@example.test"
+    teacher_email = "phase2-professor@example.test"
+    student = assert_response(call("/auth/register", "POST", payload=account(student_email)), 201)["accessToken"]
+    def login(email):
+        return assert_response(call("/auth/login", "POST", payload={"email":email,"password":PASSWORD}), 200)["accessToken"]
+    admin = login(admin_email)
+    assert_response(call("/admin/users", "POST", token=admin,
+                         payload={**account(teacher_email), "roles":["PROFESSOR"]}), 201)
+    teacher = login(teacher_email)
+    chapters = assert_response(call("/curriculum/chapters", token=student), 200)
+    assert [row["orderIndex"] for row in chapters] == list(range(1,16))
+    assert_response(call("/curriculum/chapters"), 401)
+    references = {}
+    for chapter in chapters:
+        skill, = chapter["skills"]
+        summary = assert_response(call(f"/curriculum/skills/{skill['id']}/summary", token=student), 200)
+        assert len(summary["conceptSummaryLatex"]) > 50
+        page = assert_response(call(f"/content/exercises?skill={skill['code']}", token=student), 200)
+        assert len(page["items"]) == 10 and not page["hasMore"]
+        assert all(set(row) == {"id", "title", "version", "difficulty", "statementLatex"} for row in page["items"])
+        references[chapter["orderIndex"]] = (skill["code"], {row["title"]: row["id"] for row in page["items"]})
+    seven, eight = [chapters[index]["skills"][0]["id"] for index in (6,7)]
+    chapter = chapters[6]["id"]
+    page = assert_response(call("/content/exercises?skill=CH7_POLYNOMIALS&limit=1", token=student), 200)
+    sample = page["items"][0]["id"]
+    assert page["hasMore"]
+    rubric = assert_response(call(f"/content/exercises/{sample}/rubric", token=student), 200)
+    assert all(set(step) == {"stepNumber", "allocatedPoints"} for step in rubric["steps"])
+    assert sum(item["allocatedPoints"] for item in rubric["steps"]) == rubric["totalPoints"]
+    for token in (student, admin):
+        assert_response(call(f"/admin/skills/{seven}", "PATCH", token=token, payload={"version":0,"inProgram":False}), 403)
+    for first, second in [(seven,eight),(eight,seven)]:
+        assert_response(call(f"/admin/skills/{first}/prerequisites", "POST", token=teacher,
+                             payload={"version":0,"prerequisiteId":second}), 200)
+    graph = assert_response(call(f"/curriculum/skills/{seven}/prerequisites", token=student), 200)
+    assert any(set(group) == {seven,eight} for group in graph["components"])
+    def scope(version, visible, status):
+        return assert_response(call(f"/admin/skills/{seven}", "PATCH", token=teacher,
+                                    payload={"version":version,"inProgram":visible}), status)
+    scope(0, False, 409)
+    scope(1, False, 200)
+    assert assert_response(call(f"/curriculum/chapters/{chapter}/skills", token=student), 200) == []
+    assert not assert_response(call(f"/curriculum/chapters/{chapter}/skills?filter=all", token=student), 200)[0]["inProgram"]
+    assert_response(call(f"/content/exercises/{sample}", token=student), 404)
+    scope(2, True, 200)
+    print("PASS: full-year catalogue, safe DTOs, permissions, cycles and scope", flush=True)
+    wrong = assert_response(call("/admin/exercises", "POST", token=teacher, payload=exercise(0,"1")), 201)
+    assert wrong["validation"] == "FAIL"
+    key = wrong["id"]
+    assert_response(call(f"/content/exercises/{key}", token=student), 404)
+    assert_response(call(f"/content/exercises/{key}/rubric", token=student), 404)
+    unknown = exercise(0,"-1")
+    unknown.pop("quadratic")
+    provisional = assert_response(call("/admin/exercises", "POST", token=teacher, payload=unknown), 201)
+    assert provisional["validation"] == "INCONCLUSIVE"
+    assert_response(call(f"/content/exercises/{provisional['id']}", token=student), 404)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        edits = list(pool.map(lambda _: call(f"/admin/exercises/{key}", "PUT", token=teacher,
+                                            payload=exercise(1,"-1")), range(2)))
+    assert sorted(edit[0] for edit in edits) == [200,409], edits
+    assert assert_response(call(f"/content/exercises/{key}", token=student), 200)["version"] == 2
+    drain(env)
+    query = "polynôme défini par trois valeurs P(0)=2, P(1)=4 et P(-1)=6"
+    assert_response(ask(env,query,authenticated=False),401)
+    match = assert_response(ask(env,query,"CH7_POLYNOMIALS"),200)
+    assert any(item["id"] == key and item["version"] == 2 for item in match["items"]), match
+    for query_text, status in (
+        ("calculer une intégrale de Riemann","OUT_OF_PROGRAM"),
+        ("trouver les nombres complexes","OUT_OF_PROGRAM"),
+        ("date de lancement du satellite Sputnik","INSUFFICIENT_CONTEXT"),
+        ("population de Madagascar en 1909","INSUFFICIENT_CONTEXT"),
+    ):
+        assert assert_response(ask(env,query_text),200) == {"status":status,"items":[]}, query_text
+    assert_response(call(f"/admin/exercises/{key}?version=2","DELETE",token=teacher),204)
+    assert_response(call(f"/content/exercises/{key}",token=student),404)
+    assert key not in {item["id"] for item in assert_response(ask(env,query,"CH7_POLYNOMIALS"),200)["items"]}
+    drain(env)
+    drain(env)
+    print("PASS: publication, concurrent correction, hybrid retrieval, withdrawal and replay", flush=True)
+    cohort = json.loads((ROOT / "scripts/phase2_retrieval_cases.json").read_text(encoding="utf-8"))
+    missed = []
+    for chapter_number, title, text in cohort:
+        code, ids = references[chapter_number]
+        expected = ids[title]
+        result = assert_response(ask(env, text, code), 200)
+        if expected not in {item["id"] for item in result["items"]}:
+            missed.append(chapter_number)
+    assert len(missed) <= 3, missed
+    print(f"PASS: chapter-stratified retrieval recall@5 {len(cohort)-len(missed)}/{len(cohort)}; misses {missed}", flush=True)
+    if browser:
+        browser_check(origin, gateway, reset_limit, student_email)
+
+
+def browser_check(origin, gateway, reset_limit, email):
+    from phase1_browser import serve
+    from playwright.sync_api import expect, sync_playwright
+    reset_limit()
+    with serve(ROOT / "apps/web/dist", gateway, origin), sync_playwright() as pw:
+        with pw.chromium.launch() as browser:
+            page = browser.new_page(viewport={"width":390,"height":844})
+            page.goto(origin + "/connexion")
+            page.get_by_label("Adresse e-mail").fill(email)
+            page.get_by_label("Mot de passe").fill(PASSWORD)
+            page.get_by_role("button", name="Se connecter").click()
+            page.get_by_role("link", name="Consulter le programme").click()
+            expect(page.locator("details.chapter")).to_have_count(15)
+            poly = page.locator("details.chapter").nth(6)
+            poly.locator("summary").click()
+            poly.get_by_role("link").click()
+            expect(page.locator(".math-content")).to_be_visible()
+            page.get_by_role("button", name="Prérequis", exact=True).click()
+            expect(page.get_by_label("Graphe des prérequis")).to_be_visible()
+            page.get_by_role("button", name="Exercices", exact=True).click()
+            expect(page.locator(".catalogue li")).to_have_count(10)
+            page.locator(".catalogue li a").first.click()
+            expect(page.get_by_role("heading", name="Barème")).to_be_visible()
+            expect(page.get_by_text("Total :", exact=False)).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth") == 390
+    reset_limit()
+    print("PASS: French browser course, graph, exercise and rubric flow", flush=True)

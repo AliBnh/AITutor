@@ -111,6 +111,9 @@ export function AccountPage() {
     <section className="panel">
       <h1>{t("account")}</h1>
       <p>Bonjour {user?.firstName}.</p>
+      <p>
+        <Link to="/programme">Consulter le programme</Link>
+      </p>
       <button
         onClick={() =>
           void logout().catch(() => window.alert(t("unavailable")))
