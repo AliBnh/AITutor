@@ -106,6 +106,30 @@ def test_unlabelled_euclidean_reasoning_requires_matching_bounds(working, expect
     assert (result["outcome"], result["lines"]) == (expected, lines)
 
 
+@pytest.mark.parametrize("dividend,divisor", [(117, 8), (91, 11), (68, 17), (5, 7)])
+def test_written_division_checks_the_correct_calculations_and_bounds(dividend, divisor):
+    q, r = divmod(dividend, divisor)
+    product = q * divisor
+    statement = f"Diviser {dividend} par {divisor}. Donner quotient et reste et expliquer pourquoi ce reste convient."
+    guidance = (f"Calculer le produit {divisor}×{q}.", f"Soustraire ce produit de {dividend}.",
+                f"Donner quotient puis reste et vérifier 0≤r<{divisor}.")
+    rules = [{"operation": "rational", "expected": str(value)} for value in (product, r)] + [
+        {"operation": "euclidean_division", "dividend": str(dividend), "divisor": str(divisor)}]
+    criteria = [{"step_number": n, "allocated_points": 1, "scoring_guidance": label,
+                 "sympy_validation_rule": json.dumps(rule)}
+                for n, (label, rule) in enumerate(zip(guidance, rules, strict=True), 1)]
+
+    def outcomes(working):
+        return [item["outcome"] for item in grade(criteria, [{"line_number": 1, "working_latex": working}],
+                                                  {"statement_latex": statement})]
+
+    working = f"{divisor}×{q}={product}; {dividend}−{product}={r}; 0≤{r}<{divisor}, donc q={q} et r={r}."
+    assert outcomes(working) == ["EQUIVALENT"] * 3
+    assert outcomes(working.replace(f"×{q}", f"×{q + 1}")) == ["INCONCLUSIVE"] * 3
+    assert outcomes(working.replace(f"<{divisor}", f"<{divisor + 1}")) == ["INCONCLUSIVE"] * 3
+    assert outcomes(working.replace(f"q={q}", f"q={q + 1}")) == ["EQUIVALENT", "EQUIVALENT", "NOT_EQUIVALENT"]
+
+
 @pytest.mark.parametrize("exercise,answer,verified", [
     ("V03-01", ["AB=(4+2,1-3)", "BA=(−6;2)"], {1, 2}),
     ("V03-01", ["AB=(4+2,1-3)", "BA=(−6;2)", "Donc BA=−AB"], {1, 2, 3}),

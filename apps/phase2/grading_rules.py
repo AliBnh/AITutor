@@ -7,10 +7,13 @@ import re
 import pipeline  # noqa: F401
 from typed_math_rules import verify_rule
 from grading_algebra import coefficients, exact_rational, verified_chain
+from grading_clauses import split_outside_groups
 from grading_proofs import bound_proof, proof_evidence, unlabelled_proof
 from grading_writing import extract, resolve_spec, verified_proof
 from grading_named_results import attribute, named_rubric
 from grading_notation import division_evidence, structured_evidence
+from grading_euclid import euclidean_calculation, euclidean_rubric
+from grading_translation import translation_claims, translation_rubric, verified_translation
 
 EVIDENCE = re.compile(r"crit[eè]re\s+([1-9][0-9]?)\s*:\s*(.+)", re.IGNORECASE)
 FRACTION = re.compile(r"(-?)\\(?:d?frac)\{(-?[0-9]+)\}\{([0-9]+)\}")
@@ -79,11 +82,24 @@ def division_claim(rules, working):
         return None
 
 
+def named_claims(named, working):
+    if not named:
+        return []
+    clauses = split_outside_groups(working, ";", 12)
+    if clauses:
+        claims = [attribute(named, clause) for clause in clauses]
+        return claims if all(claim is not None for claim in claims) else []
+    claim = attribute(named, working)
+    return [claim] if claim else []
+
+
 def grade(criteria, steps, context=None):
     evidence = defaultdict(list)
     rules = {criterion["step_number"]: criterion_rule(criterion) for criterion in criteria}
     writing_spec = resolve_spec(context, criteria)
     proof_spec = bound_proof(context, criteria)
+    euclidean = euclidean_rubric(context, criteria, rules)
+    translation = translation_rubric(context, criteria, rules)
     named = named_rubric(context, criteria)
     inferred = []
     unsupported_writing = False
@@ -98,10 +114,14 @@ def grade(criteria, steps, context=None):
                 number, value = attributed
                 inferred.append((number, line["line_number"], candidate(value)))
             else:
-                claimed = attribute(named, working) or division_claim(rules, working)
-                if claimed:
-                    number, value = claimed
-                    inferred.append((number, line["line_number"], value))
+                division = division_claim(rules, working)
+                claims = [division] if division else named_claims(named, working)
+                if translation and not claims:
+                    claims = translation_claims(working, translation)
+                if euclidean and not claims:
+                    claims = euclidean_calculation(working, euclidean)
+                if claims:
+                    inferred.extend((number, line["line_number"], value) for number, value in claims)
                 elif working:
                     unsupported_writing = True
     if not unsupported_writing:
@@ -118,7 +138,9 @@ def grade(criteria, steps, context=None):
         if verdicts == {"PASS"}:
             outcome, explanation = "EQUIVALENT", "Le résultat indiqué est équivalent au résultat attendu."
         elif rule is None and (proof_evidence(proof_spec, criterion["step_number"], entries, established)
-                               or verified_proof(writing_spec, criterion["step_number"], entries)):
+                               or verified_proof(writing_spec, criterion["step_number"], entries)
+                               or (translation and criterion["step_number"] == 2
+                                   and verified_translation(entries, established))):
             outcome, explanation = "EQUIVALENT", "Les hypothèses et l’étape de démonstration ont été vérifiées."
         elif verdicts == {"FAIL"}:
             outcome, explanation = "NOT_EQUIVALENT", "Le résultat indiqué diffère du résultat attendu. Vérifiez le calcul."
@@ -134,6 +156,6 @@ def grade(criteria, steps, context=None):
             established[criterion["step_number"]] = max(line for line, _ in entries)
         results.append({**criterion, "score": criterion["allocated_points"] if outcome == "EQUIVALENT" else Decimal(0),
                         "outcome": outcome, "explanation": explanation, "category": None,
-                        "lines": [line for line, _ in entries],
+                        "lines": list(dict.fromkeys(line for line, _ in entries)),
                         "sympy_verified": sympy and outcome in ("EQUIVALENT", "NOT_EQUIVALENT")})
     return results

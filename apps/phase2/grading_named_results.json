@@ -17,6 +17,21 @@
     ],
     "signature": "5c453594e0462479f244593ba946d8647b850a2a2cebb1e498c159f4c8bd5687"
   },
+  "curated-D06-02": {
+    "aliases": [
+      [
+        "pente",
+        "coefficient directeur"
+      ],
+      [
+        "ordonnee a l'origine"
+      ],
+      [
+        "y"
+      ]
+    ],
+    "signature": "e18b0d3e01608d013ca1e5a721a627e43e04d2c05f235e579378fa83b0f2f50f"
+  },
   "curated-E08-08": {
     "aliases": [
       [
@@ -33,6 +48,19 @@
       ]
     ],
     "signature": "232d1465df7b50b13d1d4629e8396252e9d5d0a2c8c2a0742b1e31795437069c"
+  },
+  "curated-F11-02": {
+    "aliases": [
+      [],
+      [
+        "racine negative"
+      ],
+      [
+        "antecedents",
+        "les antecedents"
+      ]
+    ],
+    "signature": "28f8d8777808c725cf8cea37daed9d639f92ef23fac54f44d09ed07cf42b9d07"
   },
   "curated-L07-10": {
     "aliases": [
@@ -51,6 +79,20 @@
     ],
     "signature": "1959b33a6411dd188401dc1270ad2ead677fcd10ff1bc8244daf1e7f961e1e19"
   },
+  "curated-N01-02": {
+    "aliases": [
+      [
+        "fraction reduite",
+        "fraction irreductible"
+      ],
+      [],
+      [
+        "ecriture decimale",
+        "valeur decimale"
+      ]
+    ],
+    "signature": "a675f29d614b37efe3f1b8e0b7be35fff49b8e9bf0339f7ddf8a6c1b9134eaa1"
+  },
   "curated-N01-05": {
     "aliases": [
       [
@@ -67,6 +109,34 @@
       ]
     ],
     "signature": "4d8e61503c262f51ebd065df2f4cdfbe289d056179425280dcac0141d21bf2aa"
+  },
+  "curated-P04-01": {
+    "aliases": [
+      [],
+      [
+        "a'",
+        "projete de a"
+      ],
+      [
+        "b'",
+        "projete de b"
+      ]
+    ],
+    "signature": "dc919105f3093dfb3551f6719799a72f532dd18f24c9449b8982afeeafee9ed2"
+  },
+  "curated-P13-01": {
+    "aliases": [
+      [],
+      [
+        "produits",
+        "produits des composantes"
+      ],
+      [
+        "u·v",
+        "produit scalaire"
+      ]
+    ],
+    "signature": "3de6ee1fd4771a5d5b5999b1b1a8685b3b8a37c7ec5e5b7f7f3a274404b67850"
   },
   "curated-P13-05": {
     "aliases": [
@@ -241,6 +311,34 @@
     ],
     "signature": "aae60a541f4d5e01263eb469a615ae183dddd9d26019734e644b15fc293e3f3c"
   },
+  "curated-T10-05": {
+    "aliases": [
+      [
+        "representant et periode en unites de pi"
+      ],
+      [
+        "premier angle en unites de pi"
+      ],
+      [
+        "second angle en unites de pi"
+      ]
+    ],
+    "signature": "953a63ec213f880babaad63fcc0275c9180ffad72f739b5093030dde073b36fc"
+  },
+  "curated-T10-06": {
+    "aliases": [
+      [
+        "decalage et periode en unites de pi"
+      ],
+      [
+        "borne inferieure en unites de pi"
+      ],
+      [
+        "borne superieure en unites de pi"
+      ]
+    ],
+    "signature": "804947d108de88bb784a5cf6a16c0c3eb00bc9a1d58b93e0b772da0fbf4f92d8"
+  },
   "curated-V03-01": {
     "aliases": [
       [
@@ -312,6 +410,19 @@
       []
     ],
     "signature": "10ea33371776e2ddd64740addb83028ac88fd98a7948daf654d5fb8ad864f333"
+  },
+  "curated-X12-01": {
+    "aliases": [
+      [],
+      [
+        "a'",
+        "image de a"
+      ],
+      [
+        "a'-a"
+      ]
+    ],
+    "signature": "f674b640614051f29e018801e70aa86f1ca2bb696edbac27d0b75278c644bba7"
   },
   "curated-X12-07": {
     "aliases": [

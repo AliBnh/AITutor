@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from grading_algebra import exact_rational, verified_chain
+from grading_clauses import split_outside_groups
 from grading_writing import normalize
 
 MANIFEST = json.loads(Path(__file__).with_name("grading_named_results.json").read_text(encoding="utf-8"))
@@ -67,6 +68,20 @@ def tuple_components(raw):
     raise ValueError("use a semicolon to separate components containing decimal commas")
 
 
+def numeric_tuple(raw, degrees):
+    def components(expression):
+        return [number(part.strip().removesuffix("°").strip() if degrees else part.strip())
+                for part in tuple_components(expression)]
+
+    terms = split_outside_groups(raw, "=", 6) or [raw]
+    if len(raw) > 1000:
+        raise ValueError("tuple derivation too long")
+    first = components(terms[0])
+    if any(components(term) != first for term in terms[1:]):
+        raise ValueError("tuple derivation contains an invalid equality")
+    return first
+
+
 def attribute(names, working):
     if not names:
         return None
@@ -84,9 +99,10 @@ def attribute(names, working):
     if "°" in raw and not degrees:
         return number_index, None
     try:
+        if kind in {"polynomial", "interval", "interval_union", "rational_set"}:
+            return number_index, raw
         if kind == "rational_tuple":
-            values = tuple_components(raw)
-            return number_index, [number(value.strip().removesuffix("°").strip()) for value in values]
+            return number_index, numeric_tuple(raw, degrees)
         return number_index, number(raw.removesuffix("°").strip())
     except (ValueError, TypeError, ZeroDivisionError):
         return number_index, None
