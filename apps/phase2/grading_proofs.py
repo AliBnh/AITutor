@@ -90,7 +90,7 @@ FIRST_RULES = {
 }
 
 
-def proof_evidence(context, criteria, criterion, entries, established):
+def bound_proof(context, criteria):
     spec = PROOFS.get(context.get("import_key")) if context else None
     if not spec or context.get("exercise_version") != 1 or context.get("rubric_version") != "draft-v0":
         return False
@@ -114,6 +114,14 @@ def proof_evidence(context, criteria, criterion, entries, established):
                 return False
         except (TypeError, ValueError):
             return False
+    return spec
+
+
+def proof_evidence(context, criteria, criterion, entries, established):
+    spec = bound_proof(context, criteria)
+    if not spec:
+        return False
+    _, rules, check, _ = spec
     step = criterion["step_number"]
     if step not in rules or not entries:
         return False

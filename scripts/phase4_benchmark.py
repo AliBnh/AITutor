@@ -18,7 +18,7 @@ from review_reference_rubrics import review_reference_rubrics
 def rubric(exercise, reviews):
     return [
         {**criterion, "scoring_guidance": review["expected_evidence"],
-         "sympy_validation_rule": json.dumps(review.get("rule"))}
+         "sympy_validation_rule": json.dumps(review["rule"]) if "rule" in review else None}
         for criterion, review in zip(exercise["criteria"], reviews, strict=True)
     ]
 

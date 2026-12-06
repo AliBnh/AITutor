@@ -6,10 +6,11 @@ import re
 
 import pipeline  # noqa: F401
 from typed_math_rules import verify_rule
-from grading_algebra import coefficients, exact_rational
+from grading_algebra import coefficients, exact_rational, verified_chain
 from grading_proofs import proof_evidence
 from grading_writing import extract, resolve_spec, verified_proof
 from grading_named_results import attribute, named_rubric
+from grading_notation import structured_evidence
 
 EVIDENCE = re.compile(r"crit[eè]re\s+([1-9][0-9]?)\s*:\s*(.+)", re.IGNORECASE)
 FRACTION = re.compile(r"(-?)\\(?:d?frac)\{(-?[0-9]+)\}\{([0-9]+)\}")
@@ -34,7 +35,7 @@ def candidate(raw):
 
 def symbolic_rational(rule, value):
     try:
-        return ("PASS" if exact_rational(value) == exact_rational(rule["expected"]) else "FAIL")
+        return ("PASS" if verified_chain(value, exact_rational) == exact_rational(rule["expected"]) else "FAIL")
     except (TypeError, ValueError, KeyError, ZeroDivisionError):
         return "INCONCLUSIVE"
 
@@ -42,7 +43,12 @@ def symbolic_rational(rule, value):
 def verify_evidence(rule, value):
     if rule.get("operation") in {"polynomial", "polynomial_product"} and isinstance(value, str):
         try:
-            value = [str(term) for term in coefficients(value)]
+            value = [str(term) for term in verified_chain(value, coefficients)]
+        except (ValueError, ZeroDivisionError):
+            return "INCONCLUSIVE"
+    elif rule.get("operation") in {"interval", "interval_union", "rational_tuple", "rational_set"} and isinstance(value, str):
+        try:
+            value = structured_evidence(rule["operation"], value)
         except (ValueError, ZeroDivisionError):
             return "INCONCLUSIVE"
     return verify_rule(rule, value)

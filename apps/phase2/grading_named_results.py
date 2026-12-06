@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from grading_algebra import exact_rational
+from grading_algebra import exact_rational, verified_chain
 from grading_writing import normalize
 
 MANIFEST = json.loads(Path(__file__).with_name("grading_named_results.json").read_text(encoding="utf-8"))
@@ -42,12 +42,16 @@ def named_rubric(context, criteria):
     return names
 
 
-def number(expression):
+def scalar(expression):
     decimal = re.fullmatch(r"(-?)([0-9]{1,10})[,.]([0-9]{1,8})", expression)
     if decimal:
         sign, integer, fraction = decimal.groups()
         expression = f"{sign}{int(integer + fraction)}/{10 ** len(fraction)}"
-    return str(exact_rational(expression))
+    return exact_rational(expression)
+
+
+def number(expression):
+    return str(verified_chain(expression, scalar))
 
 
 def attribute(names, working):

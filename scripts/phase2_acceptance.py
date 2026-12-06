@@ -365,10 +365,10 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
     assert len(missed) <= 3, missed
     print(f"PASS: chapter-stratified retrieval recall@5 {len(cohort)-len(missed)}/{len(cohort)}; misses {missed}", flush=True)
     if browser:
-        browser_check(origin, gateway, reset_limit, student_email, admin_email, teacher_email)
+        browser_check(origin, gateway, reset_limit, student_email, admin_email, teacher_email, env)
 
 
-def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_email):
+def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_email, env):
     from phase1_browser import serve
     from playwright.sync_api import expect, sync_playwright
     reset_limit()
@@ -403,6 +403,19 @@ def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_emai
             expect(page.get_by_text("Votre démarche est enregistrée.")).to_be_visible()
             page.get_by_role("button", name="Voir le corrigé").click()
             expect(page.get_by_label("Corrigé")).to_be_visible()
+            feedback_link = page.get_by_role("link", name="Ouvrir la correction séparément")
+            attempt = feedback_link.get_attribute("href").rsplit("/", 1)[1]
+            command(env, "-c", "import sys; from uuid import UUID; from common import engine; "
+                    "from grading_worker import evaluate\n"
+                    "with engine().begin() as db: evaluate(db, UUID(sys.argv[1]), 1)", attempt)
+            feedback_link.click()
+            expect(page.get_by_text("Résultat provisoire", exact=False)).to_be_visible()
+            expect(page.get_by_label("Démarche clarifiée")).to_have_value("P(x)=ax^2+bx+c\nP(0)=c")
+            page.get_by_role("button", name="Comparer avec le corrigé sans note").click()
+            expect(page.get_by_label("Auto-vérification")).to_contain_text("Votre résultat reste provisoire.")
+            expect(page.get_by_label("Auto-vérification").locator(".math-content")).to_be_visible()
+            expect(page.get_by_text("Note finale", exact=False)).to_have_count(0)
+            page.go_back()
             page.reload()
             page.get_by_role("button", name="Abandonner", exact=True).click()
             page.get_by_role("button", name="Confirmer l’abandon").click()
