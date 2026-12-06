@@ -56,6 +56,8 @@ jobs:
           path: /tmp/fastembed_cache
           key: phase2-nomic-bge-int8-v1
       - run: python -B -m pytest apps/phase2/tests -q
+      - name: Verify grading evidence across the published curriculum
+        run: python -B scripts/phase4_benchmark.py
       - run: python -B apps/phase2/provision_models.py
         env:
           HF_HUB_DISABLE_XET: '1'

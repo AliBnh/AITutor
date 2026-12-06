@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { api } from "./session";
+import { api, useAuthStore } from "./session";
 
 type Criterion = {
   stepNumber: number;
@@ -39,13 +39,19 @@ export function FeedbackPanel({
   id: string;
   renderMath: (text: string) => ReactNode;
 }) {
-  const [working, setWorking] = useState("");
+  const [draft, updateDraft] = useState<{
+    revision: number;
+    working: string;
+  }>();
   const [requestId, setRequestId] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [selfCheck, setSelfCheck] = useState(false);
+  const owner = useAuthStore((state) => state.user?.id);
   const endpoint = `/submissions/${id}`;
   const feedback = useQuery({
-    queryKey: ["feedback", id],
+    queryKey: ["feedback", owner, id],
+    enabled: Boolean(owner),
     queryFn: ({ signal }) =>
       api
         .get<Feedback>(endpoint + "/feedback", { signal })
@@ -62,6 +68,18 @@ export function FeedbackPanel({
   });
   const report = feedback.data;
   const provisional = report?.status === "FLAGGED";
+  const working =
+    draft && draft.revision === report?.revision
+      ? draft.working
+      : (report?.steps?.map((step) => step.workingLatex).join("\n") ?? "");
+  const solution = useQuery({
+    queryKey: ["self-check", owner, id],
+    enabled: Boolean(owner) && provisional && selfCheck,
+    queryFn: ({ signal }) =>
+      api
+        .get<{ solutionLatex: string }>(endpoint + "/solution", { signal })
+        .then(({ data }) => data.solutionLatex),
+  });
   const lines = working
     .split("\n")
     .map((line) => line.trim())
@@ -138,7 +156,7 @@ export function FeedbackPanel({
                 })),
               })
               .then(() => {
-                setWorking("");
+                updateDraft(undefined);
                 setRequestId(undefined);
                 return feedback.refetch();
               })
@@ -152,7 +170,12 @@ export function FeedbackPanel({
               rows={4}
               value={working}
               disabled={busy || !!requestId}
-              onChange={(event) => setWorking(event.target.value)}
+              onChange={(event) =>
+                updateDraft({
+                  revision: report.revision,
+                  working: event.target.value,
+                })
+              }
             />
           </label>
           <p>
@@ -186,6 +209,39 @@ export function FeedbackPanel({
             </button>
           )}
         </form>
+      )}
+      {provisional && (
+        <section aria-label="Auto-vérification">
+          <button
+            type="button"
+            aria-expanded={selfCheck}
+            onClick={() => setSelfCheck(!selfCheck)}
+          >
+            {selfCheck
+              ? "Masquer l’auto-vérification"
+              : "Comparer avec le corrigé sans note"}
+          </button>
+          {selfCheck && (
+            <>
+              <p>
+                Comparez votre démarche au corrigé. Votre résultat reste
+                provisoire.
+              </p>
+              {solution.isPending && (
+                <p role="status">Chargement du corrigé…</p>
+              )}
+              {solution.isError && (
+                <p role="alert">
+                  Le corrigé est indisponible.{" "}
+                  <button type="button" onClick={() => void solution.refetch()}>
+                    Réessayer
+                  </button>
+                </p>
+              )}
+              {solution.data && renderMath(solution.data)}
+            </>
+          )}
+        </section>
       )}
     </section>
   );
