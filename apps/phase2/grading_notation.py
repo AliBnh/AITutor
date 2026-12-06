@@ -22,6 +22,24 @@ def interval_literal(value):
     }
 
 
+def division_evidence(rule, value):
+    """Read an explicit quotient, remainder and justification from one criterion."""
+    if len(value) > 1000:
+        raise ValueError("division evidence too long")
+    value = value.replace("≤", "<=").replace(r"\leq", "<=").replace("−", "-")
+    match = re.fullmatch(
+        r"q\s*=\s*(-?\d{1,12})\s*[,;]\s*r\s*=\s*(-?\d{1,12})"
+        r"\s*;\s*0\s*<=\s*(r|-?\d{1,12})\s*<\s*(\d{1,12})",
+        value, re.IGNORECASE | re.ASCII,
+    )
+    if not match:
+        raise ValueError("expected quotient, remainder and bounds")
+    quotient, remainder, middle, upper = match.groups()
+    if int(upper) != int(rule["divisor"]) or (middle.lower() != "r" and int(middle) != int(remainder)):
+        raise ValueError("bounds refer to a different division")
+    return [quotient, remainder]
+
+
 def structured_evidence(operation, value):
     if not isinstance(value, str) or len(value) > 1000:
         return value

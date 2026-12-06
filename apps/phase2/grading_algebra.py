@@ -57,7 +57,9 @@ def coefficients(value):
     if not isinstance(value, str):
         raise ValueError("expected written expression")
     value = _FRACTION.sub(r"(\1/\2)", value)
-    value = value.replace(r"\cdot", "*").replace("^", "**")
+    value = (value.replace(r"\cdot", "*").replace(r"\times", "*").replace("×", "*")
+             .replace("−", "-").replace("÷", "/").replace("²", "^2").replace("³", "^3")
+             .replace("^", "**"))
     value = re.sub(r"(?<=[0-9)])(?=x|\()", "*", value)
     value = re.sub(r"(?<=x)(?=\()", "*", value)
     if not _EXPRESSION.fullmatch(value):

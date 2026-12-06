@@ -45,6 +45,7 @@ def measure():
     held_out = json.loads((BASE / "reference_cases.json").read_text(encoding="utf-8-sig"))
     chapters = defaultdict(Counter)
     errors = []
+    unresolved = []
     for chapter in compile_catalog():
         metrics = chapters[chapter["chapter"]]
         for exercise in chapter["exercises"]:
@@ -70,6 +71,17 @@ def measure():
                             metrics["held_out_expected_abstentions"] += 1
                         else:
                             metrics["held_out_unresolved"] += 1
+                            missing = []
+                            for result, expected in zip(results, marks, strict=True):
+                                number = result["step_number"]
+                                if result["outcome"] == "INCONCLUSIVE":
+                                    missing.append(number)
+                                elif result["score"] != expected:
+                                    errors.append({"exercise": identifier, "variant": variant,
+                                                   "criterion": number, "expected": expected,
+                                                   "observed": result["score"]})
+                            unresolved.append({"exercise": identifier, "variant": variant,
+                                               "inconclusive_criteria": missing})
                 continue
             metrics["published_rubric_criteria"] += len(criteria)
             if named_rubric(context, criteria) or resolve_spec(context, criteria):
@@ -92,6 +104,7 @@ def measure():
         "held_out_scope": "Original source-checked examples; free-form coverage, not exact-rule development fixtures",
         "exact_scope": "Published rubric reference and adversarial format regression; not free-form score accuracy",
         "errors": errors,
+        "unresolved_responses": unresolved,
     }
 
 
@@ -101,6 +114,6 @@ if __name__ == "__main__":
                         help="Require matching scores or the expected abstention for held-out cases")
     options = parser.parse_args()
     report = measure()
-    print(json.dumps(report, ensure_ascii=True, indent=2))
+    print(json.dumps(report, ensure_ascii=True, indent=2, default=float))
     coverage_gap = report["totals"].get("held_out_unresolved", 0)
     raise SystemExit(1 if report["errors"] or (options.require_free_form and coverage_gap) else 0)

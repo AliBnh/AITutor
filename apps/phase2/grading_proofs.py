@@ -9,6 +9,7 @@ from grading_algebra import exact_rational
 PLAN_STATEMENT = "A et B sont distincts; C n’est pas sur (AB). Un plan P contient (AB) et C. Un plan Q contient A, B et C. Montrer que P=Q."
 MIDPOINT_STATEMENT = "A et B se projettent sur une droite d en A′ et B′ distincts, selon une même direction autorisée. I est le milieu de [AB]. Prouver que son projeté est le milieu de [A′B′]."
 MINIMUM_STATEMENT = "Dans un repère orthonormé, M=(2,5) et d est l’axe horizontal. Montrer que la distance de M à un point P quelconque de d est au moins 5, avec égalité pour un seul P."
+OPPOSITE_STATEMENT = "A=(−2,3) et B=(4,1). Calculer AB et BA et donner leur relation."
 PLAN_RULES = {
     1: ("A et B appartiennent à P puisque (AB) y est incluse, et C appartient à P. Q contient les trois par hypothèse.", ()),
     2: ("C est extérieur à (AB), donc A,B,C ne sont pas alignés.", ()),
@@ -24,6 +25,7 @@ MINIMUM_RULES = {
     3: ("Si P≠H alors HP²>0 et donc MP>5.", (2,)),
     4: ("Pour P=H, MP=5 et ce cas est unique.", (3,)),
 }
+OPPOSITE_RULES = {3: ("Les deux différences s’opposent composante par composante.", (1, 2))}
 
 
 def tokens(value):
@@ -79,14 +81,24 @@ def minimum(step, value):
     return len(clauses) == 4 and set(clauses) == {"p=h", "mp=mh", "mh=5", "minimum_unique(h)"}
 
 
+def opposite(step, value):
+    if not isinstance(value, str):
+        return False
+    sides = re.sub(r"\s+", "", value.casefold().replace("−", "-")).split("=")
+    return len(sides) == 2 and set(sides) in ({"ba", "-ab"}, {"ab", "-ba"})
+
+
 PROOFS = {
     "curated-G14-01": (PLAN_STATEMENT, PLAN_RULES, plane, 3),
     "curated-P04-05": (MIDPOINT_STATEMENT, MIDPOINT_RULES, midpoint, 4),
     "curated-P04-08": (MINIMUM_STATEMENT, MINIMUM_RULES, minimum, 4),
+    "curated-V03-01": (OPPOSITE_STATEMENT, OPPOSITE_RULES, opposite, 3),
 }
-FIRST_RULES = {
-    midpoint: ("Rapport AI/AB", {"operation": "rational", "expected": "1/2"}),
-    minimum: ("Pied orthogonal", {"operation": "rational_tuple", "expected": ["2", "0"]}),
+NUMERIC_PREMISES = {
+    midpoint: {1: ("Rapport AI/AB", {"operation": "rational", "expected": "1/2"})},
+    minimum: {1: ("Pied orthogonal", {"operation": "rational_tuple", "expected": ["2", "0"]})},
+    opposite: {1: ("B moins A", {"operation": "rational_tuple", "expected": ["6", "-2"]}),
+               2: ("A moins B", {"operation": "rational_tuple", "expected": ["-6", "2"]})},
 }
 
 
@@ -103,28 +115,33 @@ def bound_proof(context, criteria):
            or indexed[number].get("sympy_validation_rule")
            for number, (expected, _) in rules.items()):
         return False
-    if check in FIRST_RULES:
-        guidance, rule = FIRST_RULES[check]
-        first = indexed.get(1, {})
-        if (first.get("scoring_guidance") != guidance
-                or first.get("allocated_points") != Decimal(1)):
+    for number, (guidance, rule) in NUMERIC_PREMISES.get(check, {}).items():
+        premise = indexed.get(number, {})
+        if (premise.get("scoring_guidance") != guidance
+                or premise.get("allocated_points") != Decimal(1)):
             return False
         try:
-            if json.loads(first.get("sympy_validation_rule") or "null") != rule:
+            if json.loads(premise.get("sympy_validation_rule") or "null") != rule:
                 return False
         except (TypeError, ValueError):
             return False
     return spec
 
 
-def proof_evidence(context, criteria, criterion, entries, established):
-    spec = bound_proof(context, criteria)
+def proof_evidence(spec, step, entries, established):
     if not spec:
         return False
     _, rules, check, _ = spec
-    step = criterion["step_number"]
     if step not in rules or not entries:
         return False
     _, dependencies = rules[step]
     return (all(dep in established and established[dep] < entries[0][0] for dep in dependencies)
             and all(check(step, value) for _, value in entries))
+
+
+def unlabelled_proof(spec, value):
+    if spec and spec[2] is opposite:
+        claim = re.sub(r"^(?:donc|ainsi)\s+", "", value, flags=re.IGNORECASE)
+        if opposite(3, claim):
+            return 3, claim
+    return None

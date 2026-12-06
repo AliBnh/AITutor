@@ -30,11 +30,15 @@ CASES = [
 
 
 @pytest.fixture(scope="module")
-def source_rubrics():
+def source_exercises():
+    return {exercise["record_id"]: exercise for chapter in compile_catalog() for exercise in chapter["exercises"]}
+
+
+@pytest.fixture(scope="module")
+def source_rubrics(source_exercises):
     reviewed, _ = review_reference_rubrics()
     return {
-        exercise["record_id"]: rubric(exercise, reviewed[exercise["record_id"]])
-        for chapter in compile_catalog() for exercise in chapter["exercises"]
+        identifier: rubric(exercise, reviewed[identifier]) for identifier, exercise in source_exercises.items()
     }
 
 
@@ -50,6 +54,7 @@ def test_fresh_evidence_results_and_abstention(source_rubrics, exercise, index, 
 @pytest.mark.parametrize("raw,expected", [
     ("1/3 = 1/2", "INCONCLUSIVE"),
     ("(2-1)/2 = 1/2", "EQUIVALENT"),
+    ("(3×2−4)÷2² = 1/2", "EQUIVALENT"),
     ("1/0 = 1/2", "INCONCLUSIVE"),
     ("x/x = 1/2", "INCONCLUSIVE"),
 ])
@@ -64,7 +69,7 @@ def test_every_published_criterion_has_a_release_path_and_provenance():
     assert len(rows) == len({(row["exercise"], row["criterion"]) for row in rows}) == 527
     assert {row["chapter"] for row in rows} == set(range(1, 16))
     assert all(row["evidence_required"].strip() and len(row["source_sha256"]) == 64 for row in rows)
-    assert sum(row["path"] == "verified_certificate" for row in rows) == 9
+    assert sum(row["path"] == "verified_certificate" for row in rows) == 10
 
 
 @pytest.mark.parametrize("working,expected", [
@@ -82,3 +87,42 @@ def test_interval_proof_keeps_boundary_inclusion_and_domains(working, expected):
     criterion = {"step_number": 1, "allocated_points": 1, "sympy_validation_rule": json.dumps(rule)}
     actual = grade([criterion], [{"line_number": 1, "working_latex": f"Critère 1: {working}"}])[0]
     assert actual["outcome"] == expected
+
+
+@pytest.mark.parametrize("working,expected,lines", [
+    ("q=8, r=3; 0≤3<11", "EQUIVALENT", [1]),
+    ("q=8, r=3; 0<=r<11", "EQUIVALENT", [1]),
+    ("q=7, r=14; 0≤14<11", "NOT_EQUIVALENT", [1]),
+    ("q=8, r=3; 0≤4<11", "INCONCLUSIVE", []),
+    ("q=8, r=3; 0≤3<12", "INCONCLUSIVE", []),
+    ("q=8, r=3", "INCONCLUSIVE", []),
+    ("q=8, r=3; 0≤3<11\nMais je donne r=4.", "INCONCLUSIVE", []),
+])
+def test_unlabelled_euclidean_reasoning_requires_matching_bounds(working, expected, lines):
+    rule = {"operation": "euclidean_division", "dividend": "91", "divisor": "11"}
+    criterion = {"step_number": 2, "allocated_points": 1, "sympy_validation_rule": json.dumps(rule)}
+    steps = [{"line_number": n, "working_latex": line} for n, line in enumerate(working.splitlines(), 1)]
+    result = grade([criterion], steps)[0]
+    assert (result["outcome"], result["lines"]) == (expected, lines)
+
+
+@pytest.mark.parametrize("exercise,answer,verified", [
+    ("V03-01", ["AB=(4+2,1-3)", "BA=(−6;2)"], {1, 2}),
+    ("V03-01", ["AB=(4+2,1-3)", "BA=(−6;2)", "Donc BA=−AB"], {1, 2, 3}),
+    ("V03-01", ["BA=−AB", "AB=(4+2,1-3)", "BA=(−6;2)"], {1, 2}),
+    ("V03-04", ["BC=(1,4)", "D=(2;4)"], {2, 3}),
+    ("V03-05", ["AM=(6,−4)", "B=(8,−5)"], {1, 3}),
+    ("V03-09", ["AP=(4;2)", "P=(6,1)"], {2, 3}),
+    ("V03-11", ["AB=(2,1)", "C=(5,5)"], {1, 2}),
+])
+def test_named_coordinates_preserve_unverified_method_marks(source_exercises, source_rubrics, exercise, answer, verified):
+    statement = source_exercises[exercise]["statement"]
+    context = {"import_key": "curated-" + exercise, "statement_latex": statement,
+               "exercise_version": 1, "rubric_version": "draft-v0"}
+    steps = [{"line_number": n, "working_latex": line} for n, line in enumerate(answer, 1)]
+    results = grade(source_rubrics[exercise], steps, context)
+    assert {r["step_number"] for r in results if r["outcome"] == "EQUIVALENT"} == verified
+    assert all(r["lines"] for r in results if r["step_number"] in verified)
+    assert all(r["outcome"] == "INCONCLUSIVE" for r in results if r["step_number"] not in verified)
+    assert all(r["outcome"] == "INCONCLUSIVE" for r in grade(
+        source_rubrics[exercise], steps, {**context, "statement_latex": statement + " Translaté."}))

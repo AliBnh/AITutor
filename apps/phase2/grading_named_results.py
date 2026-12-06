@@ -34,6 +34,8 @@ def named_rubric(context, criteria):
         return {}
     names = {}
     for criterion, aliases in zip(criteria, spec["aliases"], strict=True):
+        if not aliases:
+            continue
         kind = json.loads(criterion["sympy_validation_rule"])["operation"]
         for alias in aliases:
             if alias in names:
@@ -54,6 +56,17 @@ def number(expression):
     return str(verified_chain(expression, scalar))
 
 
+def tuple_components(raw):
+    if not (raw.startswith("(") and raw.endswith(")")):
+        raise ValueError("expected an ordered tuple")
+    body = raw[1:-1]
+    if ";" in body:
+        return body.split(";")
+    if body.count(",") <= 1:
+        return body.split(",")
+    raise ValueError("use a semicolon to separate components containing decimal commas")
+
+
 def attribute(names, working):
     if not names:
         return None
@@ -72,9 +85,7 @@ def attribute(names, working):
         return number_index, None
     try:
         if kind == "rational_tuple":
-            if not (raw.startswith("(") and raw.endswith(")")):
-                return number_index, None
-            values = raw[1:-1].split(";")
+            values = tuple_components(raw)
             return number_index, [number(value.strip().removesuffix("°").strip()) for value in values]
         return number_index, number(raw.removesuffix("°").strip())
     except (ValueError, TypeError, ZeroDivisionError):

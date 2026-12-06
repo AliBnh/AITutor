@@ -241,6 +241,78 @@
     ],
     "signature": "aae60a541f4d5e01263eb469a615ae183dddd9d26019734e644b15fc293e3f3c"
   },
+  "curated-V03-01": {
+    "aliases": [
+      [
+        "ab",
+        "vecteur ab"
+      ],
+      [
+        "ba",
+        "vecteur ba"
+      ],
+      []
+    ],
+    "signature": "600ac53c809a05a8c7c6f15f79d10f6060a6b57c9dd84b6bde135cf7b4fea7a4"
+  },
+  "curated-V03-04": {
+    "aliases": [
+      [],
+      [
+        "bc",
+        "vecteur bc"
+      ],
+      [
+        "d",
+        "coordonnees de d"
+      ],
+      []
+    ],
+    "signature": "b1bc316b46f426f572678056feef3169e88709bf4936b9a657a190991733b588"
+  },
+  "curated-V03-05": {
+    "aliases": [
+      [
+        "am",
+        "vecteur am"
+      ],
+      [],
+      [
+        "b",
+        "coordonnees de b"
+      ]
+    ],
+    "signature": "31d4db23bf204aa57a4a663b96a2e5f54930fd943b98ca67b4060f04bd6b9413"
+  },
+  "curated-V03-09": {
+    "aliases": [
+      [],
+      [
+        "ap",
+        "vecteur ap"
+      ],
+      [
+        "p",
+        "coordonnees de p"
+      ],
+      []
+    ],
+    "signature": "e7315e4cdaa54a6dceaa64707c3876316a653e297e3171d3c19dd2c24dca1203"
+  },
+  "curated-V03-11": {
+    "aliases": [
+      [
+        "ab",
+        "vecteur ab"
+      ],
+      [
+        "c",
+        "coordonnees de c"
+      ],
+      []
+    ],
+    "signature": "10ea33371776e2ddd64740addb83028ac88fd98a7948daf654d5fb8ad864f333"
+  },
   "curated-X12-07": {
     "aliases": [
       [
