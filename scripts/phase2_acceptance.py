@@ -201,6 +201,19 @@ def practice_checks(call, student, exercise, env, teacher):
     result = assert_response(call(f"/submissions/{working_id}/feedback", token=student), 200)
     assert result["status"] == "GRADED" and result["totalScore"] == 4
     assert [criterion["evidenceLines"] for criterion in result["criteria"]] == [[1], [2], [3], [4]]
+    statistics = assert_response(call("/content/exercises?skill=CH15_STATISTICS", token=student), 200)
+    average = next(item for item in statistics["items"] if item["title"] == "Moyenne pondérée")
+    stats_id = str(uuid4())
+    working = ["Effectif total = 3+5+2", "Les produits = (24;60;32)",
+               "La somme des produits vaut 116", "La moyenne est de 11,6"]
+    assert_response(call("/submissions", "POST", token=student, payload={
+        "attemptId": stats_id, "exerciseId": average["id"], "exerciseVersion": average["version"],
+        "steps": [{"lineNumber": i, "workingLatex": line} for i, line in enumerate(working, 1)],
+    }), 202)
+    deliver("evaluate", 1, stats_id)
+    result = assert_response(call(f"/submissions/{stats_id}/feedback", token=student), 200)
+    assert result["status"] == "GRADED" and result["totalScore"] == 4
+    assert [criterion["evidenceLines"] for criterion in result["criteria"]] == [[1], [2], [3], [4]]
     second = str(uuid4())
     surrendered = assert_response(call("/submissions/surrender", "POST", token=student,
                                        payload={**body, "attemptId": second, "steps": []}), 200)

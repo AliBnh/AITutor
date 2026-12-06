@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "apps/phase2"))
 
 from grading_rules import grade
+from grading_named_results import named_rubric
+from grading_writing import resolve_spec
 from compile_curated import BASE, compile_catalog
 from review_reference_rubrics import review_reference_rubrics
 
@@ -49,9 +51,11 @@ def measure():
             identifier = exercise["record_id"]
             review = reviews[identifier]
             criteria = rubric(exercise, review)
+            context = {"import_key": "curated-" + identifier, "exercise_version": 1,
+                       "rubric_version": "draft-v0", "statement_latex": exercise["statement"]}
             if exercise["evaluation_only"]:
                 for variant, working, marks in held_out[identifier]:
-                    results = grade(criteria, steps(working.splitlines()))
+                    results = grade(criteria, steps(working.splitlines()), context)
                     metrics["held_out_free_form"] += 1
                     if all(result["outcome"] != "INCONCLUSIVE" for result in results):
                         metrics["held_out_finalized"] += 1
@@ -68,6 +72,8 @@ def measure():
                             metrics["held_out_unresolved"] += 1
                 continue
             metrics["published_rubric_criteria"] += len(criteria)
+            if named_rubric(context, criteria) or resolve_spec(context, criteria):
+                metrics["published_named_response_exercises"] += 1
             for criterion, expected in zip(criteria, review, strict=True):
                 if expected["applicability"] != "SYMBOLIC":
                     metrics["narrative_criteria"] += 1

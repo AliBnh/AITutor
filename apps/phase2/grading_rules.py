@@ -9,6 +9,7 @@ from typed_math_rules import verify_rule
 from grading_algebra import coefficients, exact_rational
 from grading_proofs import proof_evidence
 from grading_writing import extract, resolve_spec, verified_proof
+from grading_named_results import attribute, named_rubric
 
 EVIDENCE = re.compile(r"crit[eè]re\s+([1-9][0-9]?)\s*:\s*(.+)", re.IGNORECASE)
 FRACTION = re.compile(r"(-?)\\(?:d?frac)\{(-?[0-9]+)\}\{([0-9]+)\}")
@@ -50,6 +51,7 @@ def verify_evidence(rule, value):
 def grade(criteria, steps, context=None):
     evidence = defaultdict(list)
     writing_spec = resolve_spec(context, criteria)
+    named = named_rubric(context, criteria)
     inferred = []
     unsupported_writing = False
     for line in steps:
@@ -62,8 +64,13 @@ def grade(criteria, steps, context=None):
             if attributed:
                 number, value = attributed
                 inferred.append((number, line["line_number"], candidate(value)))
-            elif working:
-                unsupported_writing = True
+            else:
+                claimed = attribute(named, working)
+                if claimed:
+                    number, value = claimed
+                    inferred.append((number, line["line_number"], value))
+                elif working:
+                    unsupported_writing = True
     if not unsupported_writing:
         for number, line_number, value in inferred:
             evidence[number].append((line_number, value))
@@ -91,6 +98,10 @@ def grade(criteria, steps, context=None):
             outcome = "INCONCLUSIVE"
             explanation = ("Précisez le résultat associé à ce critère et indiquez votre raisonnement."
                            if rule else "Ce critère demande une vérification du raisonnement.")
+            label = next((alias for alias, (number, _) in named.items()
+                          if number == criterion["step_number"]), None)
+            if label:
+                explanation += f" Vous pouvez écrire « {label} = … » sur une ligne."
         if outcome == "EQUIVALENT":
             established[criterion["step_number"]] = max(line for line, _ in entries)
         results.append({**criterion, "score": criterion["allocated_points"] if outcome == "EQUIVALENT" else Decimal(0),
