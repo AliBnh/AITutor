@@ -12,7 +12,7 @@ services:
       dockerfile: infra/docker/Dockerfile.java
       args: {SERVICE: user-service}
     environment:
-      AITUTOR_DB_JDBC: jdbc:postgresql://postgres:5432/aitutor
+      AITUTOR_DB_JDBC: jdbc:postgresql://postgres:5432/${AITUTOR_DB_NAME:-aitutor}
       AITUTOR_DB_USER: aitutor
       AITUTOR_DB_PASSWORD: ${AITUTOR_DB_PASSWORD:?required}
       AITUTOR_REDIS_URL: redis://redis:6379

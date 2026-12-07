@@ -34,14 +34,54 @@ function load<T>(path: string) {
   return api.get<T>(path).then(({ data }) => data);
 }
 
-function MathContent({ children }: { children: string }) {
+const courseMath =
+  /[ℕℤ𝔻ℚℝ](?:[⊂⊆][ℕℤ𝔻ℚℝ])*|√[0-9]+|\b[0-9]+\/[1-9][0-9]*\b|\b[\w]+[²³⁴ⁿ]/gu;
+
+function formatCourseMath(text: string) {
+  const symbols: Record<string, string> = {
+    ℕ: "\\mathbb{N}",
+    ℤ: "\\mathbb{Z}",
+    𝔻: "\\mathbb{D}",
+    ℚ: "\\mathbb{Q}",
+    ℝ: "\\mathbb{R}",
+    "⊂": "\\subset ",
+    "⊆": "\\subseteq ",
+    "²": "^2",
+    "³": "^3",
+    "⁴": "^4",
+    ⁿ: "^n",
+  };
+  return text
+    .split(/(\${1,2}[\s\S]*?\${1,2}|`[^`]*`)/g)
+    .map((part, index) =>
+      index % 2
+        ? part
+        : part.replace(courseMath, (token) => {
+            if (token.startsWith("√")) return `$\\sqrt{${token.slice(1)}}$`;
+            if (token.includes("/")) {
+              const [numerator, denominator] = token.split("/");
+              return `$\\frac{${numerator}}{${denominator}}$`;
+            }
+            return `$${Array.from(token, (character) => symbols[character] ?? character).join("")}$`;
+          }),
+    )
+    .join("");
+}
+
+function MathContent({
+  children,
+  course = false,
+}: {
+  children: string;
+  course?: boolean;
+}) {
   return (
     <div className="math-content">
       <ReactMarkdown
         remarkPlugins={[remarkMath]}
         rehypePlugins={[[rehypeKatex, { trust: false }]]}
       >
-        {children}
+        {course ? formatCourseMath(children) : children}
       </ReactMarkdown>
     </div>
   );
@@ -304,18 +344,22 @@ export function SkillPage() {
               <Status failed={course.isError} loading={course.isPending} />
               {course.data && (
                 <>
-                  <MathContent>{course.data.conceptSummaryLatex}</MathContent>
+                  <MathContent course>
+                    {course.data.conceptSummaryLatex}
+                  </MathContent>
                   <ConceptHelp key={id} skillId={id} />
                   {course.data.keyTheoremsLatex && (
                     <details>
                       <summary>Théorèmes</summary>
-                      <MathContent>{course.data.keyTheoremsLatex}</MathContent>
+                      <MathContent course>
+                        {course.data.keyTheoremsLatex}
+                      </MathContent>
                     </details>
                   )}
                   {course.data.workedExamplesLatex && (
                     <details>
                       <summary>Exemples corrigés</summary>
-                      <MathContent>
+                      <MathContent course>
                         {course.data.workedExamplesLatex}
                       </MathContent>
                     </details>
@@ -370,7 +414,7 @@ export function ExercisePage() {
                   <ol>
                     {rubric.data.steps.map((step) => (
                       <li key={step.stepNumber}>
-                        {step.allocatedPoints}{" "}
+                        Critère {step.stepNumber} : {step.allocatedPoints}{" "}
                         {step.allocatedPoints === 1 ? "point" : "points"}
                       </li>
                     ))}
