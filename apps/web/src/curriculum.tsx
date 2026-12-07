@@ -35,7 +35,7 @@ function load<T>(path: string) {
 }
 
 const courseMath =
-  /[ℕℤ𝔻ℚℝ](?:[⊂⊆][ℕℤ𝔻ℚℝ])*|√[0-9]+|\b[0-9]+\/[1-9][0-9]*\b|\b[\w]+[²³⁴ⁿ]/gu;
+  /[ℕℤ𝔻ℚℝ](?:[⊂⊆][ℕℤ𝔻ℚℝ])*|√[0-9]+|\b[0-9]+\/[1-9][0-9]*\b|\b[\w]+[²³⁴ⁿ]|(?:\b(?:sin|cos|tan) )?[\wαπθ|]+(?:[=≤≥≠+−][\wαπθ|]+)+|[\w]*[απθ]/gu;
 
 function formatCourseMath(text: string) {
   const symbols: Record<string, string> = {
@@ -50,6 +50,13 @@ function formatCourseMath(text: string) {
     "³": "^3",
     "⁴": "^4",
     ⁿ: "^n",
+    α: "\\alpha ",
+    π: "\\pi ",
+    θ: "\\theta ",
+    "≤": "\\le ",
+    "≥": "\\ge ",
+    "≠": "\\ne ",
+    "−": "-",
   };
   return text
     .split(/(\${1,2}[\s\S]*?\${1,2}|`[^`]*`)/g)
@@ -62,7 +69,11 @@ function formatCourseMath(text: string) {
               const [numerator, denominator] = token.split("/");
               return `$\\frac{${numerator}}{${denominator}}$`;
             }
-            return `$${Array.from(token, (character) => symbols[character] ?? character).join("")}$`;
+            const formula = Array.from(
+              token,
+              (character) => symbols[character] ?? character,
+            ).join("");
+            return `$${formula.replace(/^(sin|cos|tan) /, "\\$1 ").trimEnd()}$`;
           }),
     )
     .join("");
