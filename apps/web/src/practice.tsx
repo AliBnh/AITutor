@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { api } from "./session";
 import { FeedbackPanel } from "./feedback";
@@ -21,11 +21,51 @@ export function Practice({
   const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [pendingFinish, setPendingFinish] = useState<"submit" | "surrender">();
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const mathKeys: Array<{ label: string; insert: string; title: string }> = [
+    { label: "a/b", insert: "⁄", title: "Fraction" },
+    { label: "x²", insert: "²", title: "Carré" },
+    { label: "xⁿ", insert: "^()", title: "Puissance" },
+    { label: "√", insert: "√()", title: "Racine carrée" },
+    { label: "×", insert: "×", title: "Multiplication" },
+    { label: "÷", insert: "÷", title: "Division" },
+    { label: "±", insert: "±", title: "Plus ou moins" },
+    { label: "≤", insert: "≤", title: "Inférieur ou égal" },
+    { label: "≥", insert: "≥", title: "Supérieur ou égal" },
+    { label: "≠", insert: "≠", title: "Différent" },
+    { label: "π", insert: "π", title: "Pi" },
+    { label: "∈", insert: "∈", title: "Appartient à" },
+    { label: "∪", insert: "∪", title: "Union" },
+    { label: "→", insert: "⇒", title: "Implique" },
+  ];
+
+  function insertSymbol(snippet: string) {
+    const el = textareaRef.current;
+    if (!el) {
+      setWorking((prev) => prev + snippet);
+      return;
+    }
+    const start = el.selectionStart ?? working.length;
+    const end = el.selectionEnd ?? working.length;
+    const next = working.slice(0, start) + snippet + working.slice(end);
+    setWorking(next);
+    const cursorPos = snippet.includes("()")
+      ? start + snippet.indexOf("()") + 1
+      : start + snippet.length;
+    requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(cursorPos, cursorPos);
+    });
+  }
   const steps = working
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean)
-    .map((workingLatex, index) => ({ lineNumber: index + 1, workingLatex }));
+    .map((line, index) => ({
+      lineNumber: index + 1,
+      workingLatex: line.replaceAll("⁄", "/"),
+    }));
   const valid =
     steps.length <= 30 &&
     steps.every((line) => line.workingLatex.length <= 1000);
@@ -57,15 +97,42 @@ export function Practice({
   return (
     <section aria-label="Votre démarche">
       <h2>Votre démarche</h2>
-      <label htmlFor="working">Une étape par ligne (LaTeX)</label>
+      <label htmlFor="working">Votre démarche (une étape par ligne)</label>
       <p className="hint">
-        Vous pouvez préciser un résultat exact par critère, par exemple «
-        Critère 1: 1/2 ».
+        Écrivez vos calculs normalement ou utilisez les boutons ci-dessous. Vous
+        pouvez préciser un critère, par exemple « Critère 1: 1/2 ».
       </p>
+      <div
+        role="toolbar"
+        aria-label="Clavier mathématique"
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "0.35rem",
+          marginBottom: "0.5rem",
+        }}
+      >
+        {mathKeys.map((key) => (
+          <button
+            key={key.label}
+            type="button"
+            className="secondary"
+            title={key.title}
+            aria-label={key.title}
+            disabled={busy || !!result || !!pendingFinish}
+            onClick={() => insertSymbol(key.insert)}
+            style={{ padding: "0.25rem 0.55rem", fontSize: "0.95rem" }}
+          >
+            {key.label}
+          </button>
+        ))}
+      </div>
       <textarea
+        ref={textareaRef}
         id="working"
         rows={8}
         maxLength={30029}
+        placeholder="Ex : x^2 - 9 = (x - 3)(x + 3)"
         value={working}
         disabled={busy || !!result || !!pendingFinish}
         onChange={(event) => setWorking(event.target.value)}

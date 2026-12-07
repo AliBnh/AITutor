@@ -38,12 +38,14 @@ class AccessFilter implements GlobalFilter, Ordered {
     private final Tokens tokens;
     private final ReactiveStringRedisTemplate redis;
     private final WebClient user;
-    private final String key, origin;
+    private final String key;
+    private final List<String> origins;
     private final boolean trustEdgeAddress;
     AccessFilter(Tokens tokens, ReactiveStringRedisTemplate redis, WebClient user,
                  @Value("${AITUTOR_INTERNAL_KEY}") String key, @Value("${AITUTOR_WEB_ORIGIN}") String origin,
                  @Value("${AITUTOR_TRUST_EDGE_ADDRESS:false}") boolean trustEdgeAddress) {
-        this.tokens=tokens; this.redis=redis; this.user=user; this.key=key; this.origin=origin;
+        this.tokens=tokens; this.redis=redis; this.user=user; this.key=key;
+        this.origins=Arrays.stream(origin.split(",")).map(String::trim).filter(s -> !s.isEmpty()).toList();
         this.trustEdgeAddress=trustEdgeAddress;
     }
     @Override public int getOrder() { return -20; }
@@ -82,7 +84,7 @@ class AccessFilter implements GlobalFilter, Ordered {
                 }
                 if (open) {
                     String caller = request.getHeaders().getOrigin();
-                    if (caller != null && !origin.equals(caller) || COOKIE_ROUTES.contains(path) && !origin.equals(caller))
+                    if (caller == null ? COOKIE_ROUTES.contains(path) : !origins.contains(caller))
                         return error(exchange,403,"origin_denied");
                     return chain.filter(next);
                 }

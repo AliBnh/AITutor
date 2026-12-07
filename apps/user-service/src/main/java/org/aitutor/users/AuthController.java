@@ -120,6 +120,8 @@ class AuthController {
             .path("/api/v1/auth").maxAge(Duration.ofSeconds(ttl)).build().toString();
     }
     private void checkOrigin(String requestOrigin) {
-        if (!origin.equals(requestOrigin)) throw Accounts.error(HttpStatus.FORBIDDEN, "origin_denied");
+        if (requestOrigin == null || requestOrigin.isBlank() || java.util.Arrays.stream(origin.split(","))
+                .map(String::trim).noneMatch(requestOrigin::equals))
+            throw Accounts.error(HttpStatus.FORBIDDEN, "origin_denied");
     }
 }

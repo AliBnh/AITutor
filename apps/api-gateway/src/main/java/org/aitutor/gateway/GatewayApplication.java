@@ -43,7 +43,7 @@ public class GatewayApplication {
     }
     @Bean CorsWebFilter cors(@Value("${AITUTOR_WEB_ORIGIN}") String origin) {
         var config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of(origin));
+        config.setAllowedOrigins(java.util.Arrays.stream(origin.split(",")).map(String::trim).toList());
         config.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));
         config.setAllowedHeaders(List.of("Content-Type","Authorization"));
         config.setExposedHeaders(List.of("X-Request-ID","Retry-After"));
