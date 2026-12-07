@@ -25,9 +25,7 @@ TRACK = "TRONC_COMMUN_BIOF"
 STOP = set("une les des est sont dans avec pour que sur par aux ses son mes ces soit quelle quel quelles quels "
            "exercice expliquer montrer comment calculer trouver donner resoudre faire peux peux tu moi vous "
            "voudrais aide besoin cours chapitre et de du la le un en ne si ce ou il on plus x y".split())
-OUTSIDE = re.compile(r"\b(?:integrales?|primitives?|derivee?s?|equations? differentielles?|"
-                     r"transformation de fourier|transformee de fourier|matrices?|nombres complexes|"
-                     r"series de taylor|limite d une suite)\b")
+from course_lessons import OUTSIDE
 
 
 def normalize(value):

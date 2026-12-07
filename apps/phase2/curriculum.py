@@ -8,6 +8,7 @@ from sqlalchemy import text
 
 from common import configure, engine, identity, one, professor, rows
 from graph import prerequisite_graph
+from course_lessons import LESSONS
 
 app = FastAPI(title="AITutor curriculum")
 configure(app)
@@ -89,11 +90,14 @@ def course(skill: UUID):
         target = find_skill(db, skill)
         if not target["inProgram"]:
             raise HTTPException(404, "unavailable")
-        return one(db, """SELECT cs.public_id AS id, cs.version,
+        summary = one(db, """SELECT cs.public_id AS id, cs.version,
             cs.concept_summary_latex AS "conceptSummaryLatex", cs.key_theorems_latex AS "keyTheoremsLatex",
             cs.worked_examples_latex AS "workedExamplesLatex", cs.last_updated_at AS "lastUpdatedAt"
             FROM curriculum.course_summaries cs JOIN curriculum.course_summary_skills link ON link.summary_id=cs.id
             WHERE link.skill_id=:skill""", skill=target["internal_id"])
+        summary["lessonSections"] = [{"title": title, "body": body}
+                                     for title, _, body in LESSONS.get(target["code"], ())]
+        return summary
 
 
 @app.get(CUR + "/skills/{skill}/prerequisites", dependencies=[Depends(identity)])

@@ -24,20 +24,20 @@ export function Practice({
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const mathKeys: Array<{ label: string; insert: string; title: string }> = [
-    { label: "a/b", insert: "\\frac{}{}", title: "Fraction" },
-    { label: "x²", insert: "^2", title: "Carré" },
-    { label: "xⁿ", insert: "^{}", title: "Puissance" },
-    { label: "√", insert: "\\sqrt{}", title: "Racine carrée" },
-    { label: "×", insert: "\\times ", title: "Multiplication" },
-    { label: "÷", insert: "\\div ", title: "Division" },
-    { label: "±", insert: "\\pm ", title: "Plus ou moins" },
-    { label: "≤", insert: "\\le ", title: "Inférieur ou égal" },
-    { label: "≥", insert: "\\ge ", title: "Supérieur ou égal" },
-    { label: "≠", insert: "\\neq ", title: "Différent" },
-    { label: "π", insert: "\\pi ", title: "Pi" },
-    { label: "∈", insert: "\\in ", title: "Appartient à" },
-    { label: "∪", insert: "\\cup ", title: "Union" },
-    { label: "→", insert: "\\Rightarrow ", title: "Implique" },
+    { label: "a/b", insert: "⁄", title: "Fraction" },
+    { label: "x²", insert: "²", title: "Carré" },
+    { label: "xⁿ", insert: "^()", title: "Puissance" },
+    { label: "√", insert: "√()", title: "Racine carrée" },
+    { label: "×", insert: "×", title: "Multiplication" },
+    { label: "÷", insert: "÷", title: "Division" },
+    { label: "±", insert: "±", title: "Plus ou moins" },
+    { label: "≤", insert: "≤", title: "Inférieur ou égal" },
+    { label: "≥", insert: "≥", title: "Supérieur ou égal" },
+    { label: "≠", insert: "≠", title: "Différent" },
+    { label: "π", insert: "π", title: "Pi" },
+    { label: "∈", insert: "∈", title: "Appartient à" },
+    { label: "∪", insert: "∪", title: "Union" },
+    { label: "→", insert: "⇒", title: "Implique" },
   ];
 
   function insertSymbol(snippet: string) {
@@ -50,8 +50,8 @@ export function Practice({
     const end = el.selectionEnd ?? working.length;
     const next = working.slice(0, start) + snippet + working.slice(end);
     setWorking(next);
-    const cursorPos = snippet.includes("{}")
-      ? start + snippet.indexOf("{}") + 1
+    const cursorPos = snippet.includes("()")
+      ? start + snippet.indexOf("()") + 1
       : start + snippet.length;
     requestAnimationFrame(() => {
       el.focus();
@@ -62,7 +62,10 @@ export function Practice({
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean)
-    .map((workingLatex, index) => ({ lineNumber: index + 1, workingLatex }));
+    .map((line, index) => ({
+      lineNumber: index + 1,
+      workingLatex: line.replaceAll("⁄", "/"),
+    }));
   const valid =
     steps.length <= 30 &&
     steps.every((line) => line.workingLatex.length <= 1000);

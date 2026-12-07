@@ -11,6 +11,7 @@ import pipeline  # noqa: F401
 from common import configure, engine, identity, one, professor, rows
 from polynomial_verifier import rational, verify_quadratic
 from publication_transaction import _record_decision, withdraw
+from public_rubrics import rubric_labels
 
 app = FastAPI(title="AITutor content")
 configure(app)
@@ -68,8 +69,9 @@ class StepEdit(BaseModel):
 
 
 def eligible(db, exercise):
-    return one(db, f"""SELECT e.id AS internal_id, {PROJECTION}, e.total_points, e.rubric_version
+    return one(db, f"""SELECT e.id AS internal_id, {PROJECTION}, e.total_points, e.rubric_version, original.import_key
         FROM content.eligible_tc_exercises e
+        JOIN content.exercises original ON original.id=e.id
         WHERE e.public_id=:exercise""", exercise=exercise)
 
 
@@ -102,7 +104,8 @@ def rubric(exercise: UUID):
         result = rows(db, """SELECT step_number AS "stepNumber", allocated_points AS "allocatedPoints"
             FROM content.rubric_steps WHERE exercise_id=:id AND rubric_version=:version
             ORDER BY step_number""", id=row["internal_id"], version=row["rubric_version"])
-        return {"version": row["rubric_version"], "totalPoints": row["total_points"], "steps": result}
+        steps = [dict(step, description=label) for step, label in zip(result, rubric_labels(row, result), strict=True)]
+        return {"version": row["rubric_version"], "totalPoints": row["total_points"], "steps": steps}
 
 
 def locked(db, exercise):

@@ -277,6 +277,7 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
         skill, = chapter["skills"]
         summary = assert_response(call(f"/curriculum/skills/{skill['id']}/summary", token=student), 200)
         assert len(summary["conceptSummaryLatex"]) > 50
+        assert summary["lessonSections"] and all(len(section["body"]) > 100 for section in summary["lessonSections"])
         page = assert_response(call(f"/content/exercises?skill={skill['code']}", token=student), 200)
         assert len(page["items"]) == 10 and not page["hasMore"]
         assert all(set(row) == {"id", "title", "version", "difficulty", "statementLatex"} for row in page["items"])
@@ -291,6 +292,14 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
     concept = assert_response(call("/tutor/concept", "POST", token=student,
         payload={"skillId": seven, "question": "Déterminer les coefficients d’un polynôme du second degré"}), 200)
     assert len(concept["conceptLatex"]) > 50
+    numbered_skill = chapters[0]["skills"][0]["id"]
+    natural = assert_response(call("/tutor/concept", "POST", token=student,
+        payload={"skillId": numbered_skill, "question": "c est quoi ensemble n"}), 200)
+    assert "entiers naturels" in natural["conceptLatex"] and "0, 1, 2, 3" in natural["conceptLatex"]
+    first = references[1][1]["Classer des nombres"]
+    numbered_rubric = assert_response(call(f"/content/exercises/{first}/rubric", token=student), 200)
+    assert [part["description"] for part in numbered_rubric["steps"]] == [
+        "Classer 0", "Classer −7", "Classer 0,125", "Classer 2/3"]
     chapter = chapters[6]["id"]
     page = assert_response(call("/content/exercises?skill=CH7_POLYNOMIALS&limit=1", token=student), 200)
     sample = page["items"][0]["id"]
@@ -302,7 +311,7 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
                                   mode="lexical", anchor=sample), 200)
     assert refused == {"status": "INSUFFICIENT_CONTEXT", "items": []}
     rubric = assert_response(call(f"/content/exercises/{sample}/rubric", token=student), 200)
-    assert all(set(step) == {"stepNumber", "allocatedPoints"} for step in rubric["steps"])
+    assert all(set(step) == {"stepNumber", "allocatedPoints", "description"} for step in rubric["steps"])
     assert sum(item["allocatedPoints"] for item in rubric["steps"]) == rubric["totalPoints"]
     for token in (student, admin):
         assert_response(call(f"/admin/skills/{seven}", "PATCH", token=token, payload={"version":0,"inProgram":False}), 403)
@@ -380,11 +389,10 @@ def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_emai
             page.get_by_label("Mot de passe").fill(PASSWORD)
             page.get_by_role("button", name="Se connecter").click()
             page.get_by_role("link", name="Consulter le programme").click()
-            expect(page.locator("details.chapter")).to_have_count(15)
-            poly = page.locator("details.chapter").nth(6)
-            poly.locator("summary").click()
-            poly.get_by_role("link").click()
-            expect(page.locator(".math-content")).to_be_visible()
+            expect(page.locator("section.chapter")).to_have_count(15)
+            poly = page.locator("section.chapter").nth(6)
+            poly.get_by_role("link", name="Cours", exact=True).click()
+            expect(page.locator(".math-content").first).to_be_visible()
             page.get_by_role("button", name="Prérequis", exact=True).click()
             expect(page.get_by_label("Graphe des prérequis")).to_be_visible()
             page.get_by_role("button", name="Exercices", exact=True).click()
@@ -398,7 +406,7 @@ def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_emai
             expect(page.get_by_role("button", name="Voir le corrigé")).to_have_count(0)
             working = page.get_by_label("Votre démarche (une étape par ligne)")
             page.get_by_role("toolbar", name="Clavier mathématique").get_by_role("button", name="Fraction").click()
-            expect(working).to_have_value(r"\frac{}{}")
+            expect(working).to_have_value("⁄")
             working.fill("P(x)=ax^2+bx+c\nP(0)=c")
             expect(page.get_by_label("Aperçu de la démarche").locator("li")).to_have_count(2)
             submit.click()

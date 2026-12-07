@@ -17,6 +17,7 @@ from redis import Redis
 from redis.exceptions import LockError, RedisError
 
 from common import engine, one, rows
+from course_lessons import OUTSIDE, focused_answer, normalize
 
 logger = logging.getLogger("aitutor.tutor")
 
@@ -182,8 +183,10 @@ def mount_hints(app, student):
     def concept(body: ConceptRequest, actor=Depends(student)):
         if EXTERNAL_TEXT.search(body.question):
             raise HTTPException(422, "context_withheld")
+        if OUTSIDE.search(normalize(body.question)):
+            raise HTTPException(422, "out_of_program")
         with engine().connect() as db:
-            selected = one(db, """SELECT s.code,cs.concept_summary_latex
+            selected = one(db, """SELECT s.code
                 FROM curriculum.skills s
                 JOIN curriculum.course_summary_skills link ON link.skill_id=s.id
                 JOIN curriculum.course_summaries cs ON cs.id=link.summary_id
@@ -192,13 +195,15 @@ def mount_hints(app, student):
                     JOIN curriculum.chapters c ON c.id=mapping.chapter_id
                     WHERE mapping.skill_id=s.id AND c.target_track='TRONC_COMMUN_BIOF')""",
                 id=body.skillId)
+        answer = focused_answer(selected["code"], body.question)
+        if answer:
+            return {"conceptLatex": answer}
         try:
-            # Free-form questions go only to local retrieval. Use the current
-            # curriculum summary for the explanation; never send student text externally.
+            # Use local retrieval to distinguish unsupported from out-of-program questions.
             retrieve_context({"exercise": {"statement_latex": body.question, "skill": selected["code"]}})
         except (URLError, ValueError, KeyError, TypeError, IndexError, TimeoutError) as exc:
             raise HTTPException(503, "tutor_unavailable") from exc
-        return {"conceptLatex": selected["concept_summary_latex"]}
+        raise HTTPException(422, "insufficient_context")
 
     @app.post("/api/v1/exercises/{exercise_id}/hints/next")
     def next_hint(exercise_id: UUID, body: HintRequest, actor=Depends(student)):
