@@ -51,4 +51,6 @@ jobs:
           path: /tmp/fastembed_cache
           key: phase2-nomic-bge-int8-v1
       - run: make check-app
+      - name: Verify grading evidence across the published curriculum
+        run: python -B scripts/phase4_benchmark.py
       - run: make acceptance

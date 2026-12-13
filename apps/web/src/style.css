@@ -300,7 +300,58 @@ textarea {
 .dashboard-hero {
   padding: clamp(1.5rem, 5vw, 4rem);
   border-radius: var(--radius);
-  background: #ece8dc;
+  background:
+    radial-gradient(ellipse at 95% 5%, #cbded1, transparent 65%), #ece8dc;
+}
+.dashboard-library {
+  grid-column: 1 / -1;
+}
+.dashboard-chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+.dashboard-chapters li,
+.lesson-card {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.dashboard-chapters h3 {
+  margin-top: 0;
+}
+.lesson-card {
+  margin-block: 1rem;
+}
+.lesson-card h2,
+.lesson-card h3 {
+  margin-top: 0;
+}
+.chapter-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chapter-links a {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.chapter-skill {
+  display: grid;
+  gap: 0.5rem;
+}
+.chapter > ul {
+  list-style: none;
+  padding-left: 0;
+}
+.chapter > h2 {
+  font-size: 1.15rem;
+  margin: 0;
 }
 .dashboard-hero .button,
 .profile-panel button {

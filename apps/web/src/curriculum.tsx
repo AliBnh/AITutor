@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
@@ -17,6 +17,7 @@ type Course = {
   conceptSummaryLatex: string;
   keyTheoremsLatex: string | null;
   workedExamplesLatex: string | null;
+  lessonSections?: { title: string; body: string }[];
 };
 type Exercise = {
   id: string;
@@ -27,21 +28,82 @@ type Exercise = {
 };
 type Rubric = {
   totalPoints: number;
-  steps: { stepNumber: number; allocatedPoints: number }[];
+  steps: {
+    stepNumber: number;
+    allocatedPoints: number;
+    description: string | null;
+  }[];
 };
+
+const sections = {
+  cours: "Cours",
+  exercices: "Exercices",
+  prerequis: "Prérequis",
+} as const;
 
 function load<T>(path: string) {
   return api.get<T>(path).then(({ data }) => data);
 }
 
-function MathContent({ children }: { children: string }) {
+const courseMath =
+  /[ℕℤ𝔻ℚℝ](?:[⊂⊆][ℕℤ𝔻ℚℝ])*|√[0-9]+|\b[0-9]+\/[1-9][0-9]*\b|\b[\w]+[²³⁴ⁿ]|(?:\b(?:sin|cos|tan) )?[\wαπθ|]+(?:[=≤≥≠+−][\wαπθ|]+)+|[\w]*[απθ]/gu;
+
+function formatCourseMath(text: string) {
+  const symbols: Record<string, string> = {
+    ℕ: "\\mathbb{N}",
+    ℤ: "\\mathbb{Z}",
+    𝔻: "\\mathbb{D}",
+    ℚ: "\\mathbb{Q}",
+    ℝ: "\\mathbb{R}",
+    "⊂": "\\subset ",
+    "⊆": "\\subseteq ",
+    "²": "^2",
+    "³": "^3",
+    "⁴": "^4",
+    ⁿ: "^n",
+    α: "\\alpha ",
+    π: "\\pi ",
+    θ: "\\theta ",
+    "≤": "\\le ",
+    "≥": "\\ge ",
+    "≠": "\\ne ",
+    "−": "-",
+  };
+  return text
+    .split(/(\${1,2}[\s\S]*?\${1,2}|`[^`]*`)/g)
+    .map((part, index) =>
+      index % 2
+        ? part
+        : part.replace(courseMath, (token) => {
+            if (token.startsWith("√")) return `$\\sqrt{${token.slice(1)}}$`;
+            if (token.includes("/")) {
+              const [numerator, denominator] = token.split("/");
+              return `$\\frac{${numerator}}{${denominator}}$`;
+            }
+            const formula = Array.from(
+              token,
+              (character) => symbols[character] ?? character,
+            ).join("");
+            return `$${formula.replace(/^(sin|cos|tan) /, "\\$1 ").trimEnd()}$`;
+          }),
+    )
+    .join("");
+}
+
+function MathContent({
+  children,
+  course = false,
+}: {
+  children: string;
+  course?: boolean;
+}) {
   return (
     <div className="math-content">
       <ReactMarkdown
         remarkPlugins={[remarkMath]}
         rehypePlugins={[[rehypeKatex, { trust: false }]]}
       >
-        {children}
+        {course ? formatCourseMath(children) : children}
       </ReactMarkdown>
     </div>
   );
@@ -83,7 +145,9 @@ function ConceptHelp({ skillId }: { skillId: string }) {
           )
           .then(({ data }) => setAnswer(data.conceptLatex))
           .catch(() =>
-            setAnswer("Le tuteur n’a pas trouvé de réponse dans ce cours."),
+            setAnswer(
+              "Le tuteur n’a pas trouvé d’explication correspondante. Essayez de nommer une notion précise de ce chapitre.",
+            ),
           )
           .finally(() => setPending(false));
       }}
@@ -103,7 +167,12 @@ function ConceptHelp({ skillId }: { skillId: string }) {
       <div aria-live="polite">
         {isPending
           ? "Recherche dans le programme…"
-          : answer && <MathContent>{answer}</MathContent>}
+          : answer && (
+              <div className="lesson-card">
+                <h3>Explication du tuteur</h3>
+                <MathContent course>{answer}</MathContent>
+              </div>
+            )}
       </div>
     </form>
   );
@@ -144,9 +213,21 @@ function ChapterSkills({
         {skills.map((skill) => (
           <li key={skill.id}>
             {skill.inProgram ? (
-              <Link to={`/programme/competences/${skill.id}`}>
-                {skill.name}
-              </Link>
+              <div className="chapter-skill">
+                {(skills.length > 1 || skill.name !== chapter.title) && (
+                  <strong>{skill.name}</strong>
+                )}
+                <div className="chapter-links">
+                  {Object.entries(sections).map(([tab, label]) => (
+                    <Link
+                      key={tab}
+                      to={`/programme/competences/${skill.id}?section=${tab}`}
+                    >
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
             ) : (
               <>
                 <s>{skill.name}</s> <span className="hint">Hors programme</span>
@@ -197,10 +278,10 @@ export function CurriculumPage() {
       <Status failed={chapters.isError} loading={chapters.isPending} />
       {matching?.length === 0 && <p role="status">Aucun chapitre trouvé.</p>}
       {matching?.map((chapter) => (
-        <details key={chapter.id} className="chapter">
-          <summary>{chapter.title}</summary>
+        <section key={chapter.id} className="chapter">
+          <h2>{chapter.title}</h2>
           <ChapterSkills chapter={chapter} includeOutside={includeOutside} />
-        </details>
+        </section>
       ))}
     </section>
   );
@@ -263,9 +344,10 @@ function ExerciseList({ skill }: { skill: string }) {
 
 export function SkillPage() {
   const { id = "" } = useParams();
-  const [section, setSection] = useState<"Cours" | "Exercices" | "Prérequis">(
-    "Cours",
-  );
+  const [params, setParams] = useSearchParams();
+  const tab = params.get("section");
+  const section =
+    tab === "exercices" || tab === "prerequis" ? sections[tab] : sections.cours;
   const chapters = useQuery({
     queryKey: ["chapters"],
     queryFn: () => load<Chapter[]>("/curriculum/chapters"),
@@ -289,11 +371,11 @@ export function SkillPage() {
             aria-label="Contenu de la compétence"
             className="catalogue-controls"
           >
-            {(["Cours", "Exercices", "Prérequis"] as const).map((tab) => (
+            {Object.entries(sections).map(([key, tab]) => (
               <button
                 key={tab}
                 aria-pressed={section === tab}
-                onClick={() => setSection(tab)}
+                onClick={() => setParams({ section: key })}
               >
                 {tab}
               </button>
@@ -304,18 +386,31 @@ export function SkillPage() {
               <Status failed={course.isError} loading={course.isPending} />
               {course.data && (
                 <>
-                  <MathContent>{course.data.conceptSummaryLatex}</MathContent>
+                  <article className="lesson-card">
+                    <h2>Les notions essentielles</h2>
+                    <MathContent course>
+                      {course.data.conceptSummaryLatex}
+                    </MathContent>
+                  </article>
+                  {course.data.lessonSections?.map(({ title, body }) => (
+                    <article key={title} className="lesson-card">
+                      <h2>{title}</h2>
+                      <MathContent course>{body}</MathContent>
+                    </article>
+                  ))}
                   <ConceptHelp key={id} skillId={id} />
                   {course.data.keyTheoremsLatex && (
                     <details>
                       <summary>Théorèmes</summary>
-                      <MathContent>{course.data.keyTheoremsLatex}</MathContent>
+                      <MathContent course>
+                        {course.data.keyTheoremsLatex}
+                      </MathContent>
                     </details>
                   )}
                   {course.data.workedExamplesLatex && (
                     <details>
                       <summary>Exemples corrigés</summary>
-                      <MathContent>
+                      <MathContent course>
                         {course.data.workedExamplesLatex}
                       </MathContent>
                     </details>
@@ -370,8 +465,14 @@ export function ExercisePage() {
                   <ol>
                     {rubric.data.steps.map((step) => (
                       <li key={step.stepNumber}>
+                        <span>
+                          {step.description ?? `Critère ${step.stepNumber}`}
+                        </span>
+                        {" · "}
                         {step.allocatedPoints}{" "}
-                        {step.allocatedPoints === 1 ? "point" : "points"}
+                        {Number(step.allocatedPoints) === 1
+                          ? "point"
+                          : "points"}
                       </li>
                     ))}
                   </ol>
