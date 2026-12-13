@@ -118,11 +118,11 @@ def practice_checks(call, student, exercise, env, teacher):
     assert_response(call(feedback, token=other), 404)
     assert_response(call(review, token=student), 403)
 
-    def deliver(operation, revision):
+    def deliver(operation, revision, target=attempt):
         source = ("import sys; from uuid import UUID; from common import engine; "
                   f"from grading_worker import {operation}\n"
                   f"with engine().begin() as db: {operation}(db, UUID(sys.argv[1]), int(sys.argv[2]))")
-        command(env, "-c", source, attempt, str(revision))
+        command(env, "-c", source, target, str(revision))
 
     deliver("evaluate", 1)
     flagged = assert_response(call(feedback, token=student), 200)
@@ -152,6 +152,68 @@ def practice_checks(call, student, exercise, env, teacher):
             WHERE s.public_id=:attempt"""), {"attempt": attempt}).all()
         assert progress and all(tuple(row) == (1, 1) for row in progress)
     catalogue.dispose()
+    geometry = assert_response(call("/content/exercises?skill=CH14_SPACE_GEOMETRY", token=student), 200)
+    plane = next(item for item in geometry["items"] if item["title"] == "Déterminer un plan")
+    valid_proof = [
+        "Critère 1: {C,B,A} ∈ Q; {B,A,C} ∈ P",
+        "Critère 2: C notin (AB); B != A; nonalignes(A,B,C)",
+        "Critère 3: Q = P; plan_unique(A,B,C)",
+    ]
+    for evidence, expected in [(valid_proof, "GRADED"), ([valid_proof[-1]], "FLAGGED")]:
+        geometry_id = str(uuid4())
+        assert_response(call("/submissions", "POST", token=student, payload={
+            "attemptId": geometry_id, "exerciseId": plane["id"], "exerciseVersion": plane["version"],
+            "steps": [{"lineNumber": i, "workingLatex": line} for i, line in enumerate(evidence, 1)],
+        }), 202)
+        deliver("evaluate", 1, geometry_id)
+        result = assert_response(call(f"/submissions/{geometry_id}/feedback", token=student), 200)
+        assert result["status"] == expected
+        assert result["totalScore"] == (3 if expected == "GRADED" else 0)
+    projection = assert_response(call("/content/exercises?skill=CH4_PROJECTION", token=student), 200)
+    minimum = next(item for item in projection["items"] if item["title"] == "Projection et distance minimale")
+    minimum_id = str(uuid4())
+    evidence = [
+        "Critère 1: [2,0]",
+        "Critère 2: P≠H; rectangle(MHP,H); MP²=HP²+25",
+        "Critère 3: MP>5; HP²>0; P≠H",
+        "Critère 4: MH=5; MP=MH; P=H; minimum_unique(H)",
+    ]
+    assert_response(call("/submissions", "POST", token=student, payload={
+        "attemptId": minimum_id, "exerciseId": minimum["id"], "exerciseVersion": minimum["version"],
+        "steps": [{"lineNumber": i, "workingLatex": line} for i, line in enumerate(evidence, 1)],
+    }), 202)
+    deliver("evaluate", 1, minimum_id)
+    result = assert_response(call(f"/submissions/{minimum_id}/feedback", token=student), 200)
+    assert result["status"] == "GRADED" and result["totalScore"] == 4
+    distance = next(item for item in projection["items"] if item["title"] == "Rapport et distance")
+    working_id = str(uuid4())
+    working = [
+        "AM / AB = 3/12.",
+        "La projection parallèle conserve les rapports sur un segment.",
+        "Donc A′M′ = 8/4 cm.",
+        "Ainsi M′B′ = 8-2 cm.",
+    ]
+    assert_response(call("/submissions", "POST", token=student, payload={
+        "attemptId": working_id, "exerciseId": distance["id"], "exerciseVersion": distance["version"],
+        "steps": [{"lineNumber": i, "workingLatex": line} for i, line in enumerate(working, 1)],
+    }), 202)
+    deliver("evaluate", 1, working_id)
+    result = assert_response(call(f"/submissions/{working_id}/feedback", token=student), 200)
+    assert result["status"] == "GRADED" and result["totalScore"] == 4
+    assert [criterion["evidenceLines"] for criterion in result["criteria"]] == [[1], [2], [3], [4]]
+    statistics = assert_response(call("/content/exercises?skill=CH15_STATISTICS", token=student), 200)
+    average = next(item for item in statistics["items"] if item["title"] == "Moyenne pondérée")
+    stats_id = str(uuid4())
+    working = ["Effectif total = 3+5+2", "Les produits = (24;60;32)",
+               "La somme des produits vaut 116", "La moyenne est de 11,6"]
+    assert_response(call("/submissions", "POST", token=student, payload={
+        "attemptId": stats_id, "exerciseId": average["id"], "exerciseVersion": average["version"],
+        "steps": [{"lineNumber": i, "workingLatex": line} for i, line in enumerate(working, 1)],
+    }), 202)
+    deliver("evaluate", 1, stats_id)
+    result = assert_response(call(f"/submissions/{stats_id}/feedback", token=student), 200)
+    assert result["status"] == "GRADED" and result["totalScore"] == 4
+    assert [criterion["evidenceLines"] for criterion in result["criteria"]] == [[1], [2], [3], [4]]
     second = str(uuid4())
     surrendered = assert_response(call("/submissions/surrender", "POST", token=student,
                                        payload={**body, "attemptId": second, "steps": []}), 200)
@@ -215,6 +277,7 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
         skill, = chapter["skills"]
         summary = assert_response(call(f"/curriculum/skills/{skill['id']}/summary", token=student), 200)
         assert len(summary["conceptSummaryLatex"]) > 50
+        assert summary["lessonSections"] and all(len(section["body"]) > 100 for section in summary["lessonSections"])
         page = assert_response(call(f"/content/exercises?skill={skill['code']}", token=student), 200)
         assert len(page["items"]) == 10 and not page["hasMore"]
         assert all(set(row) == {"id", "title", "version", "difficulty", "statementLatex"} for row in page["items"])
@@ -229,6 +292,14 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
     concept = assert_response(call("/tutor/concept", "POST", token=student,
         payload={"skillId": seven, "question": "Déterminer les coefficients d’un polynôme du second degré"}), 200)
     assert len(concept["conceptLatex"]) > 50
+    numbered_skill = chapters[0]["skills"][0]["id"]
+    natural = assert_response(call("/tutor/concept", "POST", token=student,
+        payload={"skillId": numbered_skill, "question": "c est quoi ensemble n"}), 200)
+    assert "entiers naturels" in natural["conceptLatex"] and "0, 1, 2, 3" in natural["conceptLatex"]
+    first = references[1][1]["Classer des nombres"]
+    numbered_rubric = assert_response(call(f"/content/exercises/{first}/rubric", token=student), 200)
+    assert [part["description"] for part in numbered_rubric["steps"]] == [
+        "Classer 0", "Classer −7", "Classer 0,125", "Classer 2/3"]
     chapter = chapters[6]["id"]
     page = assert_response(call("/content/exercises?skill=CH7_POLYNOMIALS&limit=1", token=student), 200)
     sample = page["items"][0]["id"]
@@ -240,7 +311,7 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
                                   mode="lexical", anchor=sample), 200)
     assert refused == {"status": "INSUFFICIENT_CONTEXT", "items": []}
     rubric = assert_response(call(f"/content/exercises/{sample}/rubric", token=student), 200)
-    assert all(set(step) == {"stepNumber", "allocatedPoints"} for step in rubric["steps"])
+    assert all(set(step) == {"stepNumber", "allocatedPoints", "description"} for step in rubric["steps"])
     assert sum(item["allocatedPoints"] for item in rubric["steps"]) == rubric["totalPoints"]
     for token in (student, admin):
         assert_response(call(f"/admin/skills/{seven}", "PATCH", token=token, payload={"version":0,"inProgram":False}), 403)
@@ -303,10 +374,10 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
     assert len(missed) <= 3, missed
     print(f"PASS: chapter-stratified retrieval recall@5 {len(cohort)-len(missed)}/{len(cohort)}; misses {missed}", flush=True)
     if browser:
-        browser_check(origin, gateway, reset_limit, student_email, admin_email, teacher_email)
+        browser_check(origin, gateway, reset_limit, student_email, admin_email, teacher_email, env)
 
 
-def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_email):
+def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_email, env):
     from phase1_browser import serve
     from playwright.sync_api import expect, sync_playwright
     reset_limit()
@@ -318,11 +389,10 @@ def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_emai
             page.get_by_label("Mot de passe").fill(PASSWORD)
             page.get_by_role("button", name="Se connecter").click()
             page.get_by_role("link", name="Consulter le programme").click()
-            expect(page.locator("details.chapter")).to_have_count(15)
-            poly = page.locator("details.chapter").nth(6)
-            poly.locator("summary").click()
-            poly.get_by_role("link").click()
-            expect(page.locator(".math-content")).to_be_visible()
+            expect(page.locator("section.chapter")).to_have_count(15)
+            poly = page.locator("section.chapter").nth(6)
+            poly.get_by_role("link", name="Cours", exact=True).click()
+            expect(page.locator(".math-content").first).to_be_visible()
             page.get_by_role("button", name="Prérequis", exact=True).click()
             expect(page.get_by_label("Graphe des prérequis")).to_be_visible()
             page.get_by_role("button", name="Exercices", exact=True).click()
@@ -334,13 +404,28 @@ def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_emai
             submit = page.get_by_role("button", name="Envoyer ma démarche")
             expect(submit).to_be_disabled()
             expect(page.get_by_role("button", name="Voir le corrigé")).to_have_count(0)
-            working = page.get_by_label("Une étape par ligne (LaTeX)")
+            working = page.get_by_label("Votre démarche (une étape par ligne)")
+            page.get_by_role("toolbar", name="Clavier mathématique").get_by_role("button", name="Fraction").click()
+            expect(working).to_have_value("⁄")
             working.fill("P(x)=ax^2+bx+c\nP(0)=c")
             expect(page.get_by_label("Aperçu de la démarche").locator("li")).to_have_count(2)
             submit.click()
             expect(page.get_by_text("Votre démarche est enregistrée.")).to_be_visible()
             page.get_by_role("button", name="Voir le corrigé").click()
             expect(page.get_by_label("Corrigé")).to_be_visible()
+            feedback_link = page.get_by_role("link", name="Ouvrir la correction séparément")
+            attempt = feedback_link.get_attribute("href").rsplit("/", 1)[1]
+            command(env, "-c", "import sys; from uuid import UUID; from common import engine; "
+                    "from grading_worker import evaluate\n"
+                    "with engine().begin() as db: evaluate(db, UUID(sys.argv[1]), 1)", attempt)
+            feedback_link.click()
+            expect(page.get_by_text("Résultat provisoire", exact=False)).to_be_visible()
+            expect(page.get_by_label("Démarche clarifiée")).to_have_value("P(x)=ax^2+bx+c\nP(0)=c")
+            page.get_by_role("button", name="Comparer avec le corrigé sans note").click()
+            expect(page.get_by_label("Auto-vérification")).to_contain_text("Votre résultat reste provisoire.")
+            expect(page.get_by_label("Auto-vérification").locator(".math-content")).to_be_visible()
+            expect(page.get_by_text("Note finale", exact=False)).to_have_count(0)
+            page.go_back()
             page.reload()
             page.get_by_role("button", name="Abandonner", exact=True).click()
             page.get_by_role("button", name="Confirmer l’abandon").click()

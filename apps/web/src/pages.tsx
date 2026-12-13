@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { api, useAuthStore } from "./session";
 import { Landing } from "./landing";
+import { useQuery } from "@tanstack/react-query";
 
 const credentials = z.object({
   email: z.string().email().max(255),
@@ -119,17 +120,56 @@ export function AccountPage() {
   const [error, setError] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const chapters = useQuery({
+    queryKey: ["chapters"],
+    queryFn: () =>
+      api
+        .get<
+          {
+            id: string;
+            title: string;
+            skills: { id: string; inProgram: boolean }[];
+          }[]
+        >("/curriculum/chapters")
+        .then(({ data }) => data),
+  });
+  const featured = chapters.data
+    ?.filter((chapter) => chapter.skills.some((skill) => skill.inProgram))
+    .slice(0, 6);
   return (
     <section className="dashboard">
       <div className="dashboard-hero">
-        <p className="eyebrow">Votre espace de travail</p>
-        <h1>{t("account")}</h1>
-        <p>Bonjour {user?.firstName}.</p>
-        <p>Retrouvez les cours et exercices de votre programme.</p>
+        <p className="eyebrow">Mathématiques · Tronc commun BIOF</p>
+        <h1>Bonjour {user?.firstName}.</h1>
+        <p>
+          Choisissez un chapitre, lisez un exemple corrigé, puis essayez un
+          exercice à votre rythme.
+        </p>
         <Link className="button" to="/programme">
           Consulter le programme
         </Link>
       </div>
+      {featured && featured.length > 0 && (
+        <section className="dashboard-library">
+          <h2>Choisir un chapitre</h2>
+          <ul className="dashboard-chapters">
+            {featured.map((chapter) => {
+              const skill = chapter.skills.find((item) => item.inProgram);
+              if (!skill) return null;
+              const link = `/programme/competences/${skill.id}`;
+              return (
+                <li key={chapter.id}>
+                  <h3>{chapter.title}</h3>
+                  <div className="chapter-links">
+                    <Link to={link}>Cours</Link>
+                    <Link to={link + "?section=exercices"}>Exercices</Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       <div className="profile-panel">
         <h2>Compte</h2>
         <p>

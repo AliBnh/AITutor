@@ -1,0 +1,441 @@
+{
+  "curated-A02-12": {
+    "aliases": [
+      [
+        "bornes des multiples de 6"
+      ],
+      [
+        "nombre de multiples de 6"
+      ],
+      [
+        "nombre de multiples communs"
+      ],
+      [
+        "nombre recherche",
+        "le nombre recherche"
+      ]
+    ],
+    "signature": "5c453594e0462479f244593ba946d8647b850a2a2cebb1e498c159f4c8bd5687"
+  },
+  "curated-D06-02": {
+    "aliases": [
+      [
+        "pente",
+        "coefficient directeur"
+      ],
+      [
+        "ordonnee a l'origine"
+      ],
+      [
+        "y"
+      ]
+    ],
+    "signature": "e18b0d3e01608d013ca1e5a721a627e43e04d2c05f235e579378fa83b0f2f50f"
+  },
+  "curated-E08-08": {
+    "aliases": [
+      [
+        "coefficient et constante apres addition"
+      ],
+      [
+        "x"
+      ],
+      [
+        "y"
+      ],
+      [
+        "membres de droite verifies"
+      ]
+    ],
+    "signature": "232d1465df7b50b13d1d4629e8396252e9d5d0a2c8c2a0742b1e31795437069c"
+  },
+  "curated-F11-02": {
+    "aliases": [
+      [],
+      [
+        "racine negative"
+      ],
+      [
+        "antecedents",
+        "les antecedents"
+      ]
+    ],
+    "signature": "28f8d8777808c725cf8cea37daed9d639f92ef23fac54f44d09ed07cf42b9d07"
+  },
+  "curated-L07-10": {
+    "aliases": [
+      [
+        "c"
+      ],
+      [
+        "sommes a+b et a-b"
+      ],
+      [
+        "coefficients a et b"
+      ],
+      [
+        "images de 0, 1 et -1"
+      ]
+    ],
+    "signature": "1959b33a6411dd188401dc1270ad2ead677fcd10ff1bc8244daf1e7f961e1e19"
+  },
+  "curated-N01-02": {
+    "aliases": [
+      [
+        "fraction reduite",
+        "fraction irreductible"
+      ],
+      [],
+      [
+        "ecriture decimale",
+        "valeur decimale"
+      ]
+    ],
+    "signature": "a675f29d614b37efe3f1b8e0b7be35fff49b8e9bf0339f7ddf8a6c1b9134eaa1"
+  },
+  "curated-N01-05": {
+    "aliases": [
+      [
+        "mantisse",
+        "la mantisse"
+      ],
+      [
+        "exposant de dix",
+        "l'exposant de dix"
+      ],
+      [
+        "valeur",
+        "la valeur"
+      ]
+    ],
+    "signature": "4d8e61503c262f51ebd065df2f4cdfbe289d056179425280dcac0141d21bf2aa"
+  },
+  "curated-P04-01": {
+    "aliases": [
+      [],
+      [
+        "a'",
+        "projete de a"
+      ],
+      [
+        "b'",
+        "projete de b"
+      ]
+    ],
+    "signature": "dc919105f3093dfb3551f6719799a72f532dd18f24c9449b8982afeeafee9ed2"
+  },
+  "curated-P13-01": {
+    "aliases": [
+      [],
+      [
+        "produits",
+        "produits des composantes"
+      ],
+      [
+        "u·v",
+        "produit scalaire"
+      ]
+    ],
+    "signature": "3de6ee1fd4771a5d5b5999b1b1a8685b3b8a37c7ec5e5b7f7f3a274404b67850"
+  },
+  "curated-P13-05": {
+    "aliases": [
+      [
+        "produit scalaire",
+        "le produit scalaire"
+      ],
+      [
+        "normes",
+        "les normes"
+      ],
+      [
+        "cosinus"
+      ],
+      [
+        "angle en unites de pi"
+      ]
+    ],
+    "signature": "92c1ec679386ed6c7b8f5185a6c431795511d35a4d5993e5f6b45e53b779bcb4"
+  },
+  "curated-S15-01": {
+    "aliases": [
+      [
+        "effectif total",
+        "l'effectif total",
+        "total"
+      ],
+      [
+        "frequences",
+        "les frequences"
+      ],
+      [
+        "somme des frequences",
+        "la somme des frequences"
+      ]
+    ],
+    "signature": "0c0a60dd8084b89bb5820da543267d2a865df095123b859744a218d396397f43"
+  },
+  "curated-S15-03": {
+    "aliases": [
+      [
+        "effectif total",
+        "l'effectif total"
+      ],
+      [
+        "angle par unite",
+        "l'angle par unite"
+      ],
+      [
+        "angles",
+        "les angles"
+      ],
+      [
+        "somme des angles",
+        "la somme des angles"
+      ]
+    ],
+    "signature": "5e2b67d703a7f690248c33c2369a64e1efcbe5a5345b6a43af81c926255f754f"
+  },
+  "curated-S15-04": {
+    "aliases": [
+      [
+        "effectif total",
+        "l'effectif total"
+      ],
+      [
+        "produits",
+        "les produits"
+      ],
+      [
+        "somme des produits",
+        "la somme des produits"
+      ],
+      [
+        "moyenne",
+        "la moyenne"
+      ]
+    ],
+    "signature": "c42bd944a6c5c766d0f8890ebbb8ca084445571792999dfefeecf5f68f6d1eeb"
+  },
+  "curated-S15-05": {
+    "aliases": [
+      [
+        "serie ordonnee",
+        "la serie ordonnee"
+      ],
+      [
+        "rang central",
+        "le rang central"
+      ],
+      [
+        "mediane",
+        "la mediane"
+      ]
+    ],
+    "signature": "b22e56e632aaf94a1f8039734c21149aee835cc87951e9e3baac33c8f117a599"
+  },
+  "curated-S15-06": {
+    "aliases": [
+      [
+        "rangs centraux",
+        "les rangs centraux"
+      ],
+      [
+        "valeurs centrales",
+        "les valeurs centrales"
+      ],
+      [
+        "mediane",
+        "la mediane"
+      ],
+      [
+        "mode",
+        "le mode"
+      ]
+    ],
+    "signature": "c431fbe8fa4caca6b0fbea8ae74726c06c723f78788c37a2002980e58f71c104"
+  },
+  "curated-S15-08": {
+    "aliases": [
+      [
+        "somme du premier groupe",
+        "la somme du premier groupe"
+      ],
+      [
+        "somme du second groupe",
+        "la somme du second groupe"
+      ],
+      [
+        "effectif total",
+        "l'effectif total"
+      ],
+      [
+        "moyenne",
+        "la moyenne"
+      ]
+    ],
+    "signature": "5a58dba5a1fc61821bfe7d0c39dd01ed5a43e6608f05110ca516bbfb5e44a3eb"
+  },
+  "curated-S15-10": {
+    "aliases": [
+      [
+        "somme totale",
+        "la somme totale"
+      ],
+      [
+        "somme connue",
+        "la somme connue"
+      ],
+      [
+        "observation manquante",
+        "l'observation manquante"
+      ],
+      [
+        "mediane",
+        "la mediane"
+      ]
+    ],
+    "signature": "ffcb03480b8dbf4af1b0434ad27e9d0c8001b7b68185812deeddae91fb43655a"
+  },
+  "curated-T10-02": {
+    "aliases": [
+      [
+        "angle positif en unites de pi"
+      ],
+      [
+        "angle symetrique en unites de pi"
+      ],
+      [
+        "periode en unites de pi"
+      ]
+    ],
+    "signature": "aae60a541f4d5e01263eb469a615ae183dddd9d26019734e644b15fc293e3f3c"
+  },
+  "curated-T10-05": {
+    "aliases": [
+      [
+        "representant et periode en unites de pi"
+      ],
+      [
+        "premier angle en unites de pi"
+      ],
+      [
+        "second angle en unites de pi"
+      ]
+    ],
+    "signature": "953a63ec213f880babaad63fcc0275c9180ffad72f739b5093030dde073b36fc"
+  },
+  "curated-T10-06": {
+    "aliases": [
+      [
+        "decalage et periode en unites de pi"
+      ],
+      [
+        "borne inferieure en unites de pi"
+      ],
+      [
+        "borne superieure en unites de pi"
+      ]
+    ],
+    "signature": "804947d108de88bb784a5cf6a16c0c3eb00bc9a1d58b93e0b772da0fbf4f92d8"
+  },
+  "curated-V03-01": {
+    "aliases": [
+      [
+        "ab",
+        "vecteur ab"
+      ],
+      [
+        "ba",
+        "vecteur ba"
+      ],
+      []
+    ],
+    "signature": "600ac53c809a05a8c7c6f15f79d10f6060a6b57c9dd84b6bde135cf7b4fea7a4"
+  },
+  "curated-V03-04": {
+    "aliases": [
+      [],
+      [
+        "bc",
+        "vecteur bc"
+      ],
+      [
+        "d",
+        "coordonnees de d"
+      ],
+      []
+    ],
+    "signature": "b1bc316b46f426f572678056feef3169e88709bf4936b9a657a190991733b588"
+  },
+  "curated-V03-05": {
+    "aliases": [
+      [
+        "am",
+        "vecteur am"
+      ],
+      [],
+      [
+        "b",
+        "coordonnees de b"
+      ]
+    ],
+    "signature": "31d4db23bf204aa57a4a663b96a2e5f54930fd943b98ca67b4060f04bd6b9413"
+  },
+  "curated-V03-09": {
+    "aliases": [
+      [],
+      [
+        "ap",
+        "vecteur ap"
+      ],
+      [
+        "p",
+        "coordonnees de p"
+      ],
+      []
+    ],
+    "signature": "e7315e4cdaa54a6dceaa64707c3876316a653e297e3171d3c19dd2c24dca1203"
+  },
+  "curated-V03-11": {
+    "aliases": [
+      [
+        "ab",
+        "vecteur ab"
+      ],
+      [
+        "c",
+        "coordonnees de c"
+      ],
+      []
+    ],
+    "signature": "10ea33371776e2ddd64740addb83028ac88fd98a7948daf654d5fb8ad864f333"
+  },
+  "curated-X12-01": {
+    "aliases": [
+      [],
+      [
+        "a'",
+        "image de a"
+      ],
+      [
+        "a'-a"
+      ]
+    ],
+    "signature": "f674b640614051f29e018801e70aa86f1ca2bb696edbac27d0b75278c644bba7"
+  },
+  "curated-X12-07": {
+    "aliases": [
+      [
+        "facteurs de longueur et d'aire"
+      ],
+      [
+        "longueur en cm"
+      ],
+      [
+        "aire en cm2"
+      ]
+    ],
+    "signature": "e7bc66a52e7f5e3e4b4beae7f40fada8417b76a756b26e2c0ea5455770ec0d5e"
+  }
+}

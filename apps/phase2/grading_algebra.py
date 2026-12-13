@@ -57,7 +57,9 @@ def coefficients(value):
     if not isinstance(value, str):
         raise ValueError("expected written expression")
     value = _FRACTION.sub(r"(\1/\2)", value)
-    value = value.replace(r"\cdot", "*").replace("^", "**")
+    value = (value.replace(r"\cdot", "*").replace(r"\times", "*").replace("×", "*")
+             .replace("−", "-").replace("÷", "/").replace("²", "^2").replace("³", "^3")
+             .replace("^", "**"))
     value = re.sub(r"(?<=[0-9)])(?=x|\()", "*", value)
     value = re.sub(r"(?<=x)(?=\()", "*", value)
     if not _EXPRESSION.fullmatch(value):
@@ -77,3 +79,17 @@ def exact_rational(value):
         raise ValueError("expected a constant")
     term = terms[0]
     return Rational(term.numerator, term.denominator)
+
+
+def verified_chain(value, evaluate):
+    """Check every expression on an equality line before using its conclusion."""
+    if not isinstance(value, str) or len(value) > 1000:
+        raise ValueError("expected a bounded written equality")
+    expressions = value.split("=")
+    if len(expressions) > 6:
+        raise ValueError("too many transformations on one line")
+    first = evaluate(expressions[0].strip())
+    for expression in expressions[1:]:
+        if evaluate(expression.strip()) != first:
+            raise ValueError("an equality in the calculation does not hold")
+    return first

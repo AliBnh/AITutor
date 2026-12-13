@@ -23,14 +23,20 @@ class InvalidEnvelope(ValueError):
 
 def evaluate(db, attempt, revision):
     lock_attempt(db, attempt)
-    selected = rows(db, """SELECT id,public_id,revision,status,exercise_id,exercise_version,rubric_version
-        FROM progress.submissions WHERE public_id=:attempt""", attempt=attempt)
+    selected = rows(db, """SELECT s.id,s.public_id,s.revision,s.status,s.exercise_id,s.exercise_version,
+        s.rubric_version,e.import_key,
+        CASE WHEN e.version=s.exercise_version THEN e.statement_latex
+             ELSE snapshot.snapshot->>'statement_latex' END AS statement_latex
+        FROM progress.submissions s JOIN content.exercises e ON e.id=s.exercise_id
+        LEFT JOIN content.exercise_revision_snapshots snapshot
+          ON snapshot.exercise_id=e.id AND snapshot.exercise_version=s.exercise_version
+        WHERE s.public_id=:attempt""", attempt=attempt)
     if not selected:
         return
     submission = selected[0]
     if submission["revision"] != revision or submission["status"] not in ("SUBMITTED", "PROCESSING"):
         return
-    criteria = rows(db, """SELECT id,step_number,allocated_points,sympy_validation_rule
+    criteria = rows(db, """SELECT id,step_number,allocated_points,sympy_validation_rule,scoring_guidance
         FROM content.rubric_steps WHERE exercise_id=:exercise_id AND rubric_version=:rubric_version
         ORDER BY step_number""", **submission)
     if not criteria:
@@ -40,7 +46,7 @@ def evaluate(db, attempt, revision):
         return
     steps = rows(db, """SELECT line_number,working_latex FROM progress.submission_steps
         WHERE submission_id=:id AND revision=:revision ORDER BY line_number""", **submission)
-    store_grade(db, submission, grade(criteria, steps))
+    store_grade(db, submission, grade(criteria, steps, submission))
 
 
 def apply_finalization(db, attempt, revision):
