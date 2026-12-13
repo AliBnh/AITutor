@@ -226,8 +226,15 @@ def main():
                 start_phase2(stack, logs, env)
             wait_http(gateway, start(stack, logs, "api-gateway", env, java))
             if phase2:
-                from phase2_acceptance import phase2_checks
-                phase2_checks(env, admin_address, origin, gateway, reset_limit, browser="--browser" in sys.argv)
+                from phase2_acceptance import phase2_checks, start_grading_worker
+
+                def start_grader():
+                    env["AITUTOR_TEST_KAFKA_PORT"] = str(port())
+                    docker("up", "-d", "--wait", "kafka")
+                    start_grading_worker(stack, logs, env)
+
+                phase2_checks(env, admin_address, origin, gateway, reset_limit,
+                              start_grader, browser="--browser" in sys.argv)
             else:
                 fixtures(admin_address, origin, gateway, reset_limit)
             if "--browser" in sys.argv:
@@ -244,7 +251,7 @@ def main():
             assert_response(request(gateway, "/api/v1/users/me", token=admin["accessToken"]), 503)
             print("PASS: protected access fails closed when PostgreSQL is unavailable", flush=True)
     finally:
-        docker("down", "-v", "--remove-orphans")
+        docker("--profile", "*", "down", "-v", "--remove-orphans")
         print(f"Acceptance logs: {logs}", flush=True)
 
 

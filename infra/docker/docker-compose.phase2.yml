@@ -17,6 +17,9 @@ x-phase2: &phase2
   mem_limit: 256m
 
 services:
+  # The student application uses PostgreSQL and Qdrant; object storage is optional.
+  minio:
+    profiles: [object-storage]
   gateway:
     environment:
       AITUTOR_CURRICULUM_URL: http://curriculum-service:8082
