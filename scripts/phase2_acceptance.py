@@ -32,6 +32,25 @@ def drain(env):
     command(env, "index_worker.py", "--once", timeout=800)
 
 
+def stop_process(process):
+    if process.poll() is None:
+        process.terminate()
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait()
+
+
+def start_grading_worker(stack, logs, env):
+    stream = stack.enter_context((logs / "grading-worker.log").open("w", encoding="utf-8"))
+    worker_env = dict(env, AITUTOR_KAFKA_BOOTSTRAP=f"127.0.0.1:{env['AITUTOR_TEST_KAFKA_PORT']}",
+                      GROQ_API_KEY="")
+    process = subprocess.Popen([sys.executable, "-B", "grading_worker.py"], cwd=SERVICE,
+                               env=worker_env, stdout=stream, stderr=subprocess.STDOUT)
+    stack.callback(stop_process, process)
+
+
 def start_phase2(stack, logs, env):
     command(env, "seed.py")
     command(env, "seed.py")
@@ -41,15 +60,7 @@ def start_phase2(stack, logs, env):
         process = subprocess.Popen([sys.executable, "-B", "-m", "uvicorn", service + ":app", "--host",
                                     "127.0.0.1", "--port", address.rsplit(":", 1)[1]],
                                    cwd=SERVICE, env=env, stdout=stream, stderr=subprocess.STDOUT)
-        def stop(proc=process):
-            if proc.poll() is None:
-                proc.terminate()
-                try:
-                    proc.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    proc.kill()
-                    proc.wait()
-        stack.callback(stop)
+        stack.callback(stop_process, process)
         for _ in range(45):
             if process.poll() is not None:
                 raise RuntimeError(f"{service} exited unexpectedly")
@@ -252,7 +263,7 @@ def ask(env, query, skill=None, authenticated=True, **options):
         return answer.status, json.load(answer), answer.headers
 
 
-def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=False):
+def phase2_checks(env, admin_email, origin, gateway, reset_limit, start_grader, *, browser=False):
     def call(path, method="GET", **kwargs):
         return request(gateway, "/api/v1" + path, method, **kwargs)
     student_email = "phase2-student@example.test"
@@ -264,6 +275,9 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
     assert_response(call("/admin/users", "POST", token=admin,
                          payload={**account(teacher_email), "roles":["PROFESSOR"]}), 201)
     teacher = login(teacher_email)
+    browser_email = "phase2-browser@example.test"
+    if browser:
+        assert_response(call("/auth/register", "POST", payload=account(browser_email)), 201)
     practice_student = assert_response(call("/auth/register", "POST",
         payload=account("phase3-practice@example.test")), 201)["accessToken"]
     catalogue = assert_response(call("/content/exercises", token=practice_student), 200)
@@ -374,10 +388,11 @@ def phase2_checks(env, admin_email, origin, gateway, reset_limit, *, browser=Fal
     assert len(missed) <= 3, missed
     print(f"PASS: chapter-stratified retrieval recall@5 {len(cohort)-len(missed)}/{len(cohort)}; misses {missed}", flush=True)
     if browser:
-        browser_check(origin, gateway, reset_limit, student_email, admin_email, teacher_email, env)
+        start_grader()
+        browser_check(origin, gateway, reset_limit, student_email, admin_email, teacher_email, env, browser_email)
 
 
-def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_email, env):
+def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_email, env, grading_email):
     from phase1_browser import serve
     from playwright.sync_api import expect, sync_playwright
     reset_limit()
@@ -397,7 +412,7 @@ def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_emai
             expect(page.get_by_label("Graphe des prérequis")).to_be_visible()
             page.get_by_role("button", name="Exercices", exact=True).click()
             expect(page.locator(".catalogue li")).to_have_count(10)
-            page.locator(".catalogue li a").first.click()
+            page.get_by_role("link", name="Réduire et comparer", exact=False).click()
             expect(page.get_by_role("heading", name="Barème")).to_be_visible()
             expect(page.get_by_text("Total :", exact=False)).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth") == 390
@@ -430,6 +445,25 @@ def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_emai
             page.get_by_role("button", name="Abandonner", exact=True).click()
             page.get_by_role("button", name="Confirmer l’abandon").click()
             expect(page.get_by_text("Tentative abandonnée.")).to_be_visible()
+            graded_page = browser.new_page(viewport={"width":390,"height":844})
+            graded_page.goto(origin + "/connexion")
+            graded_page.get_by_label("Adresse e-mail").fill(grading_email)
+            graded_page.get_by_label("Mot de passe").fill(PASSWORD)
+            graded_page.get_by_role("button", name="Se connecter").click()
+            graded_page.get_by_role("link", name="Consulter le programme").click()
+            expect(graded_page.locator("section.chapter")).to_have_count(15)
+            graded_poly = graded_page.locator("section.chapter").nth(6)
+            graded_poly.get_by_role("link", name="Cours", exact=True).click()
+            graded_page.get_by_role("button", name="Exercices", exact=True).click()
+            graded_page.get_by_role("link", name="Réduire et comparer", exact=False).click()
+            graded_page.get_by_label("Votre démarche (une étape par ligne)").fill(
+                "Critère 1: (x-2)(x+3)\nCritère 2: x^2+x-6")
+            graded_page.get_by_role("button", name="Envoyer ma démarche").click()
+            graded_correction = graded_page.get_by_role("region", name="Correction", exact=True)
+            expect(graded_correction.get_by_text("Critère 1 · 1/1 · Vérifié")).to_be_visible(timeout=90000)
+            expect(graded_correction.get_by_text("Critère 2 · 1/1 · Vérifié")).to_be_visible()
+            graded_page.close()
+
             page.goto(origin + "/gestion")
             expect(page.get_by_text("Ce compte n’a pas accès à la gestion.")).to_be_visible()
             for account_email, expected_option in (
@@ -446,4 +480,4 @@ def browser_check(origin, gateway, reset_limit, email, admin_email, teacher_emai
                 expect(page.get_by_label("Opération").locator("option").first).to_have_text(expected_option)
                 page.close()
     reset_limit()
-    print("PASS: French browser course, graph, workspace, submission, solution reveal and surrender", flush=True)
+    print("PASS: French browser course, graph, workspace, Kafka-backed criterion feedback, solution reveal and surrender", flush=True)

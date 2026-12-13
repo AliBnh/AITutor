@@ -29,25 +29,20 @@ jobs:
         shell: bash
         run: |
           log="$RUNNER_TEMP/maven-verify.log"
-          if mvn --batch-mode --no-transfer-progress verify 2>&1 | tee "$log"; then
+          if make jvm-check MVN_ARGS=--no-transfer-progress 2>&1 | tee "$log"; then
             exit 0
           fi
           if grep -Eq 'Could not transfer artifact.*(429|503|timed out)' "$log"; then
-            mvn --batch-mode --no-transfer-progress --update-snapshots \
-              --settings .github/maven-central-mirror.xml verify
+            make jvm-check MVN_ARGS="--no-transfer-progress --update-snapshots --settings .github/maven-central-mirror.xml"
           else
             exit 1
           fi
       - run: npm ci --prefix apps/web
         env:
           HUSKY: '0'
-      - run: npm --prefix apps/web run lint
-      - run: npm --prefix apps/web run format:check
-      - run: npm --prefix apps/web run build
       - run: npm --prefix apps/web audit --omit=dev --audit-level=high
       - run: python -m pip install -r scripts/phase1-test-requirements.txt
       - run: python -m playwright install --with-deps chromium firefox webkit
-      - run: python -B scripts/phase1_acceptance.py --browser
       - name: Install Phase 2 and practice server dependencies
         run: python -m pip install -r apps/phase2/requirements.txt -r apps/phase2/practice-requirements.txt
       - name: Cache local retrieval models
@@ -55,13 +50,7 @@ jobs:
         with:
           path: /tmp/fastembed_cache
           key: phase2-nomic-bge-int8-v1
-      - run: python -B -m pytest apps/phase2/tests -q
+      - run: make check-app
       - name: Verify grading evidence across the published curriculum
         run: python -B scripts/phase4_benchmark.py
-      - run: python -B apps/phase2/provision_models.py
-        env:
-          HF_HUB_DISABLE_XET: '1'
-      - name: Verify the Phase 2 catalogue, publication and retrieval
-        run: python -B scripts/phase1_acceptance.py --phase2 --browser
-        env:
-          AITUTOR_MODELS_OFFLINE: '1'
+      - run: make acceptance
